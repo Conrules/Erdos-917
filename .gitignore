@@ -1,0 +1,7 @@
+/.lake/
+/Scratch.lean
+/Test*.lean
+*.olean
+*.ilean
+*.trace
+*.log

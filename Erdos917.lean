@@ -106,3 +106,6 @@ import Erdos917.GreedyPair
 import Erdos917.Nested
 import Erdos917.GreedyTotal
 import Erdos917.Density31851
+import Erdos917.CommonDegree
+import Erdos917.ExcessDegree
+import Erdos917.ShoreDegree

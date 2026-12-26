@@ -305,3 +305,14 @@ import Erdos917
 #print axioms Erdos917.Narrow.arcs_63702
 #print axioms Erdos917.density_31851
 #print axioms Erdos917.strict_density_31851
+#print axioms Erdos917.AnchorTriple.common_color
+#print axioms Erdos917.AnchorTriple.common_private
+#print axioms Erdos917.AnchorTriple.common_independent
+#print axioms Erdos917.AnchorTriple.common_degree
+#print axioms Erdos917.AnchorTriple.neighbor_cap
+#print axioms Erdos917.pair_excess
+#print axioms Erdos917.sum_internal_reverse
+#print axioms Erdos917.internal_degree_sum
+#print axioms Erdos917.charge_by_degree
+#print axioms Erdos917.AnchorTriple.internal_by_degree
+#print axioms Erdos917.AnchorTriple.payment_by_degree

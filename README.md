@@ -188,6 +188,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [ShoreCost](Erdos917/ShoreCost.lean) uses the same four-clique excess to charge each of the three shores.
 * [GreedyPair](Erdos917/GreedyPair.lean) obtains the first two minimizing vertices from a small total missing degree.
 * [Density31851](Erdos917/Density31851.lean) proves the general upper bound with coefficient 0.31851.
+* [CommonDegree](Erdos917/CommonDegree.lean) bounds the size of a triangle's common neighborhood by the original missing degree of each member, using private neighbors.
+* [ExcessDegree](Erdos917/ExcessDegree.lean) distributes the excess at each vertex over its incident internal edges and uses the opposite endpoint's cost.
+* [ShoreDegree](Erdos917/ShoreDegree.lean) applies this redistribution to the shores of a triangle, improving the payment factor when the four-clique excess is small.
 
 ## Verification
 

@@ -23,3 +23,9 @@ import Erdos917.Scheme
 import Erdos917.Tests
 import Erdos917.Grid
 import Erdos917.GridTests
+import Erdos917.Core
+import Erdos917.GridCore
+import Erdos917.TripleColors
+import Erdos917.Fibers
+import Erdos917.Family
+import Erdos917.TriangleTest

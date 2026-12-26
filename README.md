@@ -15,6 +15,14 @@ $$
 
 An empty shore contributes zero. This is a local estimate. A global extremal bound still requires control of the witness sets and of how the rectangles fit together.
 
+## A counterexample to an auxiliary hypothesis
+
+[TriangleTest](Erdos917/TriangleTest.lean) disproves the [ordered triangle hypothesis R3.H1](https://github.com/lefttosolve2/open-math-agents/blob/efa65011918a30565e3afcf9e2b2f982f4db8e89/reductions/Erdos917.erdos_917.parts.ii.R3.lean#L31-L46). The construction uses a square grid, two other vertex sets, and five path constraints. Taking a minimal obstruction preserves every edge between distinct parts. Both vertex and edge deletions lower the chromatic number.
+
+For $t\ge 1$ the order is between $1024t^2$ and $1824t^2$. In a family of ordered triangles with color pattern $(1,2,0,0,2,1)$, every pair of positions has at least $32t^2$ completions. The sum of the first two degrees is at least $2048t^2$ throughout. Thus the proposed test fails for $\delta=1/128$.
+
+The conditional implication proved in R3 remains valid. These graphs address the extra local hypothesis and do not refute the original edge-density conjecture.
+
 ## Checked results
 
 * [Critical](Erdos917/Critical.lean) works with mathlib's `SimpleGraph`. For a graph of chromatic number $k+1$ whose every edge deletion is $k$-colorable, every such coloring identifies the deleted endpoints. Each endpoint has a neighbor of every color in the original graph. The module also assembles the witnesses simultaneously for all ordered edges. The definition permits isolated vertices.
@@ -42,6 +50,12 @@ An empty shore contributes zero. This is a local estimate. A global extremal bou
 * [Tests](Erdos917/Tests.lean) adds path constraints to a deletion scheme, preserves the designated edges and counts the resulting vertices.
 * [Grid](Erdos917/Grid.lean) specifies a grid and two additional parts with explicit color maps for every deletion of a cross edge.
 * [GridTests](Erdos917/GridTests.lean) uses five paths to make the graph non-five-colorable while retaining all the designated deletion maps.
+* [Core](Erdos917/Core.lean) extracts an edge-minimal obstruction, removes isolated vertices and proves strict criticality for both vertex and edge deletions.
+* [GridCore](Erdos917/GridCore.lean) preserves the complete tripartite subgraph and the specified deletion maps when passing to a strict critical core.
+* [TripleColors](Erdos917/TripleColors.lean) gives a single six-coloring and simultaneous deletion maps with prescribed values on opposite vertices.
+* [Fibers](Erdos917/Fibers.lean) counts all three fibers of the ordered triangle family and gives two degree lower bounds.
+* [Family](Erdos917/Family.lean) constructs an unbounded family of strict six-critical graphs with explicit sizes of the three parts.
+* [TriangleTest](Erdos917/TriangleTest.lean) proves `triangleCounterexample` for arbitrarily large orders and `not_orderedTriangleHypothesis`.
 
 ## Verification
 

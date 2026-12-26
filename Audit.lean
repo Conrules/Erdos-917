@@ -5,3 +5,7 @@ import Erdos917
 #print axioms Erdos917.ProperOff.conflict
 #print axioms Erdos917.ProperOff.blocker
 #print axioms Erdos917.EdgeCritical.deletionWitnesses
+#print axioms Erdos917.Bridge.noBypass
+#print axioms Erdos917.Bridge.noRectangle
+#print axioms Erdos917.ProperOff.bridge
+#print axioms Erdos917.EdgeCritical.anchorBridge

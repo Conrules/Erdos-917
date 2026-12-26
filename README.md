@@ -2,6 +2,19 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
+## Rectangle bound
+
+Let a bipartite graph have shore sizes $a,b$ and $l,r$ witness sets on those shores. An edge is certified if it is a bridge in the rectangle induced by some pair of witness sets. Write $M$ for the number of missing pairs and $m$ for the number of uncertified edges. A set of points is private if each of its points is singled out by a witness set meeting it in just that point. Let $u,v$ bound the private set sizes on the two shores.
+
+For every positive integer $k$, [rectangleBound](Erdos917/Rectangle.lean) proves
+
+$$
+\frac{a^2}{a+l}\frac{b^2}{b+r}
+\le M + m + 2k(ub+av) + \frac{2ab}{k}.
+$$
+
+An empty shore contributes zero. This is a local estimate. A global extremal bound still requires control of the witness sets and of how the rectangles fit together.
+
 ## Checked results
 
 * [Critical](Erdos917/Critical.lean) works with mathlib's `SimpleGraph`. For a graph of chromatic number $k+1$ whose every edge deletion is $k$-colorable, every such coloring identifies the deleted endpoints. Each endpoint has a neighbor of every color in the original graph. The module also assembles the witnesses simultaneously for all ordered edges. The definition permits isolated vertices.
@@ -16,22 +29,12 @@
 * [Average](Erdos917/Average.lean) implements a finite threshold average and derives a lower bound for the sum of retention probabilities by Cauchy–Schwarz.
 * [Integrate](Erdos917/Integrate.lean) sums the two-threshold inequalities by finite telescoping. The load of every missing pair cancels up to the one-step shift.
 * [Product](Erdos917/Product.lean) combines the estimates in the finite product theorem `finiteProduct`. It works for empty shores and arbitrary numbers of uncovered edges.
-
-## Rectangle bound
-
-Let a bipartite graph have shore sizes $a,b$ and $l,r$ witness sets on those shores. An edge is certified if it is a bridge in the rectangle induced by some pair of witness sets. Write $M$ for the number of missing pairs and $m$ for the number of uncertified edges. A set of points is private if each of its points is singled out by a witness set meeting it in just that point. Let $u,v$ bound the private set sizes on the two shores.
-
-For every positive integer $k$, [rectangleBound](Erdos917/Rectangle.lean) proves
-
-$
-\frac{a^2}{a+l}\frac{b^2}{b+r}
-\le M + m + 2k(ub+av) + \frac{2ab}{k}.
-$
-
-An empty shore contributes zero. This is a local estimate. A global extremal bound still requires control of the witness sets and of how the rectangles fit together.
 * [Blocks](Erdos917/Blocks.lean) balances repeated families of rows, then uses only one copy per row in each application of the bridge count.
 * [Replicated](Erdos917/Replicated.lean) shows that replication preserves the normalized error term in the layer bound.
 * [Capacity](Erdos917/Capacity.lean) removes the shift by an Archimedean argument.
+* [Rectangle](Erdos917/Rectangle.lean) proves the unshifted product inequality `rectangleBound` and its local quarter bound `quarterRectangle`. The latter concerns missing cross pairs in a certified rectangle.
+* [Matching](Erdos917/Matching.lean) bounds the size of a private set of neighborhood traces by $k(k-1)$ times the maximum induced matching size in a $k$-colorable graph.
+* [Anchors](Erdos917/Anchors.lean) applies the rectangle theorem to two shores attached to a triangle in a six-critical graph. Each family uses only the potential blockers for that shore.
 
 ## Verification
 

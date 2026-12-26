@@ -45,3 +45,8 @@ import Erdos917
 #print axioms Erdos917.removeShift
 #print axioms Erdos917.rectangleBound
 #print axioms Erdos917.quarterRectangle
+#print axioms Erdos917.InducedMatching.endpoints
+#print axioms Erdos917.MatchingBound.card
+#print axioms Erdos917.MatchingBound.privateBound
+#print axioms Erdos917.Anchors.certified
+#print axioms Erdos917.Anchors.rectangle

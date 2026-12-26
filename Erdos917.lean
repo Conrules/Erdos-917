@@ -14,3 +14,5 @@ import Erdos917.Blocks
 import Erdos917.Replicated
 import Erdos917.Capacity
 import Erdos917.Rectangle
+import Erdos917.Matching
+import Erdos917.Anchors

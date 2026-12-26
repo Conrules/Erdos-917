@@ -61,6 +61,8 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Inside](Erdos917/Inside.lean) disproves the [induced low-degree proposal R2.H1.R1.H2](https://github.com/lefttosolve2/open-math-agents/pull/280409/files) by taking a balanced subset of the three parts.
 * [Prune](Erdos917/Prune.lean) maximizes a finite-set score to obtain a single color class with large fibers for several projections at once.
 * [AllColors](Erdos917/AllColors.lean) strengthens the ordered triangle counterexample to arbitrary choices of the coloring and deletion maps, with tolerance $10^{-9}$.
+* [Packing](Erdos917/Packing.lean) uses mathlib's triangle removal lemma to bound the total size of a packing of induced matchings in two copies of a relation.
+* [Trim](Erdos917/Trim.lean) maximizes a packing with one index per vertex. Removing its pairs controls private incidences for every subset simultaneously.
 
 ## Verification
 

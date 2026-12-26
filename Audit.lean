@@ -94,3 +94,8 @@ import Erdos917
 #print axioms Erdos917.Triple.triangleCount
 #print axioms Erdos917.Triple.allLabels
 #print axioms Erdos917.robustTriangleCounterexample
+#print axioms Erdos917.Packing.count
+#print axioms Erdos917.Packing.trivialBound
+#print axioms Erdos917.packingBound
+#print axioms Erdos917.private_average
+#print axioms Erdos917.trimPrivate

@@ -32,3 +32,5 @@ import Erdos917.TriangleTest
 import Erdos917.Inside
 import Erdos917.Prune
 import Erdos917.AllColors
+import Erdos917.Packing
+import Erdos917.Trim

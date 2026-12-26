@@ -219,3 +219,12 @@ import Erdos917
 #print axioms Erdos917.RecoverAt.drop
 #print axioms Erdos917.Anchors.wide_certified
 #print axioms Erdos917.Anchors.charge_bound
+#print axioms Erdos917.CoverMatch.unique_edge
+#print axioms Erdos917.CoverMatch.quiet_count
+#print axioms Erdos917.Preferred.quiet_bound
+#print axioms Erdos917.CoverMatch.bill
+#print axioms Erdos917.CoverMatch.charges
+#print axioms Erdos917.Anchors.additive
+#print axioms Erdos917.Anchors.additive_cover
+#print axioms Erdos917.Anchors.cover_product
+#print axioms Erdos917.Anchors.four_holes

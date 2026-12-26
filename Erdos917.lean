@@ -71,3 +71,6 @@ import Erdos917.Forced
 import Erdos917.CoverMatch
 import Erdos917.Preferred
 import Erdos917.Charge
+import Erdos917.Quiet
+import Erdos917.Bills
+import Erdos917.Additive

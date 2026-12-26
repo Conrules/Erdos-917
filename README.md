@@ -226,6 +226,17 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [RadixProduct](Erdos917/RadixProduct.lean) proves the product rule, conditional on compatibility for every pair of variable tags.
 * [QuadraticSlots](Erdos917/QuadraticSlots.lean) checks all ordered pairs of the seventeen marks and supplies seven additional slots for auxiliary variables.
 * [CheckedForms](Erdos917/CheckedForms.lean) connects the integer check on a residual to a bound on the real-valued objective.
+* [QuadraticPacket](Erdos917/QuadraticPacket.lean) checks integer combinations of quadratic inequalities, products of nonnegative linear forms and squares.
+* [ShoreProgram](Erdos917/ShoreProgram.lean) defines the finite constraints and verifies the rules for splitting on either a payment ratio or a linear form.
+* [Cases3800Part01](Erdos917/Cases3800Part01.lean) checks leaves 0 through 16 of the quadratic certificate.
+* [Cases3800Part02](Erdos917/Cases3800Part02.lean) checks leaves 17 through 37 of the quadratic certificate.
+* [Cases3800Part03](Erdos917/Cases3800Part03.lean) checks leaves 38 through 51 of the quadratic certificate.
+* [Cases3800Part04](Erdos917/Cases3800Part04.lean) checks leaves 52 through 58 of the quadratic certificate.
+* [Cases3800Part05](Erdos917/Cases3800Part05.lean) checks leaves 59 through 82 of the quadratic certificate.
+* [Cases3800Part06](Erdos917/Cases3800Part06.lean) checks leaves 83 through 85 of the quadratic certificate.
+* [Cases3800Part07](Erdos917/Cases3800Part07.lean) checks leaves 86 through 103 of the quadratic certificate.
+* [Cases3800Part08](Erdos917/Cases3800Part08.lean) checks leaves 104 through 105 of the quadratic certificate.
+* [Cases3800Total](Erdos917/Cases3800Total.lean) assembles the 106 leaves into the scalar inequality at 0.38.
 
 ## Verification
 

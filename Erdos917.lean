@@ -146,3 +146,14 @@ import Erdos917.RadixLinear
 import Erdos917.RadixProduct
 import Erdos917.QuadraticSlots
 import Erdos917.CheckedForms
+import Erdos917.QuadraticPacket
+import Erdos917.ShoreProgram
+import Erdos917.Cases3800Part01
+import Erdos917.Cases3800Part02
+import Erdos917.Cases3800Part03
+import Erdos917.Cases3800Part04
+import Erdos917.Cases3800Part05
+import Erdos917.Cases3800Part06
+import Erdos917.Cases3800Part07
+import Erdos917.Cases3800Part08
+import Erdos917.Cases3800Total

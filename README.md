@@ -2,19 +2,22 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
-## A bound of 0.3075
+## A bound of 0.305
 
-[Density3075](Erdos917/Density3075.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
+[Density3050](Erdos917/Density3050.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
 
-$$|E(G)| < (0.3075+\varepsilon)n^2.$$
+$$|E(G)| < (0.305+\varepsilon)n^2.$$
 
-The declarations `density_3075` and `strict_density_3075` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.0575$. No claim about priority or the best known bound is made.
+The declarations `density_305` and `strict_density_305` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.055$. No claim about priority or the best known bound is made.
 
 * [CoupledTrim](Erdos917/CoupledTrim.lean) retains a spanning graph $F$ at arbitrarily small quadratic cost. [CoupledCost](Erdos917/CoupledCost.lean) bounds the missing degrees around a retained four-clique.
 * [ShoreInteractions](Erdos917/ShoreInteractions.lean) keeps the two directional bounds on missing pairs between the three shores. [ShiftedShore](Erdos917/ShiftedShore.lean) uses the overlap of the two opposite anchors to charge internal edges.
 * [MarkedEdges](Erdos917/MarkedEdges.lean) bounds the number of edge deletions at one vertex by $2+\sum_v (|L_v|-2)_+$, where $L_v$ contains all colors at vertex $v$ in the normalized deletion colorings. [MarkedCost](Erdos917/MarkedCost.lean) applies this to four-cliques with five retained edges and to matchings in the original graph.
-* [FromTriangle](Erdos917/FromTriangle.lean) constructs the data for a greedy triangle. [MarkedTransfer](Erdos917/MarkedTransfer.lean) proves that these data satisfy every rule used by the scalar proof.
-* [Cases3850Total](Erdos917/Cases3850Total.lean) joins 122 cases. Each case supplies integer weights and squares in Lean. [CheckedForms](Erdos917/CheckedForms.lean) controls the rounding error using proved bounds for the coefficients. The kernel checks all arithmetic without running an external solver. This gives $2|E(F)|\le 0.615n^2+4n$.
+* [ContactCost](Erdos917/ContactCost.lean) counts the union of the neighborhoods of all common neighbors of the triangle. [CoverCap](Erdos917/CoverCap.lean) and [ShoreJoint](Erdos917/ShoreJoint.lean) constrain the number of internal edges.
+* [SharedColor](Erdos917/SharedColor.lean) uses one coloring to put exterior witnesses from two shores in a single independent set. [SharedBound](Erdos917/SharedBound.lean) accounts for this set in the total missing degree.
+* [FromTriangle](Erdos917/FromTriangle.lean) constructs the data for a greedy triangle. [ContactTransfer](Erdos917/ContactTransfer.lean) proves that these data satisfy every rule used by the scalar proof.
+* [Cases3900Total](Erdos917/Cases3900Total.lean) joins 340 cases. Each case supplies integer weights and squares in Lean. [CheckedForms](Erdos917/CheckedForms.lean) controls the rounding error using proved bounds for the coefficients. The kernel checks all arithmetic without running an external solver. This gives $2|E(F)|\le 0.61n^2+4n$.
+* [Density3075](Erdos917/Density3075.lean) proves 0.3075 using the marked deletion count and 122 cases.
 * [Density3100](Erdos917/Density3100.lean) proves the earlier 0.31 bound without the marked deletion estimate.
 * [Density3159](Erdos917/Density3159.lean) gives the earlier coefficient 0.3159 via a shorter cubic argument.
 
@@ -268,6 +271,20 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [ContactService](Erdos917/ContactService.lean) counts the exterior witnesses of the reached part of each shore.
 * [ContactPoint](Erdos917/ContactPoint.lean) charges the union of the three contact neighborhoods according to the visible anchors.
 * [ContactCost](Erdos917/ContactCost.lean) bounds the cost of every triple common neighbor in two ways using original edges.
+* [InternalRows](Erdos917/InternalRows.lean) measures the loss of internal degree due to a witness in the cover.
+* [JointPayment](Erdos917/JointPayment.lean) pays for the squares of the independent set and of the targets jointly.
+* [ShoreJoint](Erdos917/ShoreJoint.lean) deducts the internal degree loss from the demand bound.
+* [CoverDegree](Erdos917/CoverDegree.lean) matches a retained cover to observers with enough missing degree.
+* [CoverCap](Erdos917/CoverCap.lean) extends the cover bound to shores of size at most two.
+* [Assigned](Erdos917/Assigned.lean) selects the private witnesses seen by the opposite anchor.
+* [SharedCount](Erdos917/SharedCount.lean) counts both selected sets inside the neighborhood union.
+* [SharedGroup](Erdos917/SharedGroup.lean) counts missing neighbors in the two sets and the third reached shore.
+* [SharedBudget](Erdos917/SharedBudget.lean) preserves both exterior excesses in the nested greedy estimate.
+* [SharedQuadratic](Erdos917/SharedQuadratic.lean) eliminates the size of the two exterior sets using a square.
+* [SharedBound](Erdos917/SharedBound.lean) supplies the shared-color inequality at a cheapest common neighbor.
+* [ContactProgram](Erdos917/ContactProgram.lean) specifies the additional nine rows used in the 0.305 bound.
+* [ContactTransfer](Erdos917/ContactTransfer.lean) proves that one choice of the shore parameters satisfies all nine rows simultaneously.
+* [Density3050](Erdos917/Density3050.lean) proves the asymptotic coefficient 0.305 for the two criticality conventions.
 
 ## Verification
 

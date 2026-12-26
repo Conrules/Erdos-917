@@ -29,6 +29,8 @@ structure ShoreData (G F : SimpleGraph V) (a : V) (A : Finset V) (m b q : ℕ) :
   outside : (A.card - q)*(A.card - q) ≤ holes F A (absent F a \ A) +
     m*(A.card - q) + 2*A.card
   exactCover : 3 ≤ A.card → ∃ I, MaxStable G A I ∧ (A \ I).card = m
+  realized : 3 ≤ A.card → m < A.card - q →
+    ∃ T, WitnessSet G F a A T ∧ T.card = A.card - q
 
 omit [Fintype V] in
 theorem largest_targets (G F : SimpleGraph V) (a : V) (A : Finset V) :
@@ -76,8 +78,14 @@ theorem shore_data_exists (G F : SimpleGraph V) (a : V) (A : Finset V)
     have bound : T.card + A.card ≤ m + lack F a := hT.budget le miss hI
     have small : A.card ≤ lack F a := card_le_card miss
     have rb : r + b ≤ A.card := by unfold r b; omega
+    have attain : 3 ≤ A.card → m < A.card - q →
+        ∃ K, WitnessSet G F a A K ∧ K.card = A.card - q := by
+      intro _ lt
+      refine ⟨T,hT,?_⟩
+      unfold q r at lt ⊢
+      omega
     refine ⟨m,b,q,by unfold b; omega,by unfold q; omega,by unfold q r; omega,
-      by unfold b; omega,⟨I,hI,le_rfl,by unfold b; omega⟩,?_,?_,fun _ => ⟨I,hI,rfl⟩⟩
+      by unfold b; omega,⟨I,hI,le_rfl,by unfold b; omega⟩,?_,?_,fun _ => ⟨I,hI,rfl⟩,attain⟩
     · intro B _ ok
       have value := greatest B (ok large)
       unfold q r
@@ -90,7 +98,8 @@ theorem shore_data_exists (G F : SimpleGraph V) (a : V) (A : Finset V)
       exact (hT.external_missing le hI.ind).trans (Nat.add_le_add_left inc _)
     rw [show r = m from max_eq_left tm]
     omega
-  refine ⟨0,0,0,le_rfl,le_rfl,by omega,by omega,⟨I,hI,Nat.zero_le _,by omega⟩,?_,?_,fun h => (large h).elim⟩
+  refine ⟨0,0,0,le_rfl,le_rfl,by omega,by omega,⟨I,hI,Nat.zero_le _,by omega⟩,?_,?_,fun h => (large h).elim,
+    fun h => (large h).elim⟩
   · intro T sub _
     simpa using card_le_card sub
   have small : A.card ≤ 2 := by omega

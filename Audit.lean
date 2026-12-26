@@ -55,3 +55,10 @@ import Erdos917
 #print axioms Erdos917.Anchors.independentRectangle
 #print axioms Erdos917.smallAllowance
 #print axioms Erdos917.smallMatchingRectangles
+#print axioms Erdos917.PathTest.Valid.someTrue
+#print axioms Erdos917.PathTest.extend
+#print axioms Erdos917.Scheme.properOff
+#print axioms Erdos917.Scheme.normalize
+#print axioms Erdos917.Tests.card_space
+#print axioms Erdos917.Tests.retains
+#print axioms Erdos917.Tests.recover

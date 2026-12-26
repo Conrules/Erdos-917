@@ -37,6 +37,9 @@ An empty shore contributes zero. This is a local estimate. A global extremal bou
 * [Anchors](Erdos917/Anchors.lean) applies the rectangle theorem to two shores attached to a triangle in a six-critical graph. Each family uses only the potential blockers for that shore.
 * [Independent](Erdos917/Independent.lean) improves the private set bound from $30m$ to $5m$ on independent shores when induced matchings have at most $m$ edges.
 * [Uniform](Erdos917/Uniform.lean) proves a uniform small-error version on independent anchored shores when the induced matching number is sublinear.
+* [PathTest](Erdos917/PathTest.lean) implements a finite disjunction with an alternating path, with explicit colorings in both directions.
+* [Scheme](Erdos917/Scheme.lean) defines a graph from a family of deletion maps and recovers the allowed vertex colors via a common palette.
+* [Tests](Erdos917/Tests.lean) adds path constraints to a deletion scheme, preserves the designated edges and counts the resulting vertices.
 
 ## Verification
 

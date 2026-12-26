@@ -18,3 +18,6 @@ import Erdos917.Matching
 import Erdos917.Anchors
 import Erdos917.Independent
 import Erdos917.Uniform
+import Erdos917.PathTest
+import Erdos917.Scheme
+import Erdos917.Tests

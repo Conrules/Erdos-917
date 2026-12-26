@@ -207,3 +207,15 @@ import Erdos917
 #print axioms Erdos917.Certified.weighted_zero
 #print axioms Erdos917.marked_product
 #print axioms Erdos917.marked_holes
+#print axioms Erdos917.Anchors.binary
+#print axioms Erdos917.Anchors.forced
+#print axioms Erdos917.Anchors.private_active
+#print axioms Erdos917.Anchors.active_independent
+#print axioms Erdos917.maxStable_exists
+#print axioms Erdos917.MaxStable.matching
+#print axioms Erdos917.CoverMatch.preferred
+#print axioms Erdos917.Preferred.external
+#print axioms Erdos917.Preferred.free_bound
+#print axioms Erdos917.RecoverAt.drop
+#print axioms Erdos917.Anchors.wide_certified
+#print axioms Erdos917.Anchors.charge_bound

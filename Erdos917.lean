@@ -67,3 +67,7 @@ import Erdos917.StrictThird
 import Erdos917.Probe
 import Erdos917.Pivot
 import Erdos917.Marked
+import Erdos917.Forced
+import Erdos917.CoverMatch
+import Erdos917.Preferred
+import Erdos917.Charge

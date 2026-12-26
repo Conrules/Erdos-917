@@ -126,6 +126,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Probe](Erdos917/Probe.lean) proves matrix recovery for arbitrary weighted systems of row and column constraints.
 * [Pivot](Erdos917/Pivot.lean) recovers marked missing entries using a maximum absolute value argument on both shores simultaneously.
 * [Marked](Erdos917/Marked.lean) adds the count of recoverable entries to a product rank lower bound.
+* [Forced](Erdos917/Forced.lean) forces the colors of vertices seeing an edge on the other shore, with only one-endpoint narrowing.
+* [CoverMatch](Erdos917/CoverMatch.lean) matches each member of a minimum cover to a distinct vertex of the independent complement.
+* [Preferred](Erdos917/Preferred.lean) uses a single exchange to force external private witnesses for unmatched active vertices.
+* [Charge](Erdos917/Charge.lean) allows specified missing pairs both outside and inside the two independent sets to be charged separately.
 
 ## Verification
 

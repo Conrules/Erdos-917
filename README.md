@@ -2,6 +2,16 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
+## A strict bound below one third
+
+[StrictThird](Erdos917/StrictThird.lean) proves that for every $\varepsilon>0$, every sufficiently large six-critical graph has fewer than $(0.33295+\varepsilon)n^2$ edges. This holds even with isolated vertices. The proof uses edge criticality alone.
+
+* [TriangleLoss](Erdos917/TriangleLoss.lean) associates three shores to a triangle. Two shores give matching answers to a vertex cover test. Either their cover sizes or their large independent sets force many missing pairs.
+* [Score](Erdos917/Score.lean) controls degree deviations and the total number of incidences between edges and their common nonneighbors.
+* [Choice](Erdos917/Choice.lean) and [Forbid](Erdos917/Forbid.lean) extract a triangle where two of the three anchors cannot pay the required cost. The final bound on the retained subgraph is $2|E(F)|<0.6659(n+2)^2$ for $n+2\ge 10000$.
+
+The coefficient here records the reach of this proof. It is not a claim of a record upper bound.
+
 ## Common neighborhoods
 
 Given a six-critical graph $G$ on $n$ vertices, [narrowApproximation](Erdos917/NarrowTrim.lean) removes at most $o(n^2)$ edges and leaves a spanning subgraph $F$. For every edge $ab$ of $F$ and every subset $T$ of vertices, [Narrow.local_reciprocal](Erdos917/LocalCost.lean) gives
@@ -109,6 +119,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Deviation](Erdos917/Deviation.lean) bounds the total degree deviation and edge error together.
 * [Overlap](Erdos917/Overlap.lean) counts the same edge and common nonneighbor in two orders, with arbitrary weights.
 * [Score](Erdos917/Score.lean) charges the unweighted overlaps and degree deviation to the density deficit.
+* [Select](Erdos917/Select.lean) gives the averaging inequalities for choosing the next neighbor and the third vertex.
+* [Tangent](Erdos917/Tangent.lean) uses rational tangents to estimate shifted missing degrees from the score.
+* [Forbid](Erdos917/Forbid.lean) rules out a retained graph with at least 0.6659 times the shifted order squared in oriented edges.
+* [StrictThird](Erdos917/StrictThird.lean) restores removed edges to obtain a fixed gap below one third for the original graph.
 
 ## Verification
 

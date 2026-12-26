@@ -59,3 +59,8 @@ import Erdos917.TriangleLoss
 import Erdos917.Deviation
 import Erdos917.Overlap
 import Erdos917.Score
+import Erdos917.Select
+import Erdos917.Tangent
+import Erdos917.Choice
+import Erdos917.Forbid
+import Erdos917.StrictThird

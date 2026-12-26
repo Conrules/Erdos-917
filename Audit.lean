@@ -23,3 +23,8 @@ import Erdos917
 #print axioms Erdos917.sum_missing_augment
 #print axioms Erdos917.collision_le_one
 #print axioms Erdos917.sampledBridges
+#print axioms Erdos917.Bridge.restrict
+#print axioms Erdos917.Certified.restrict
+#print axioms Erdos917.Balanced.samples
+#print axioms Erdos917.uncovered_eq_zero
+#print axioms Erdos917.layerBound

@@ -5,3 +5,5 @@ import Erdos917.Private
 import Erdos917.Balanced
 import Erdos917.Multiplicity
 import Erdos917.Sampling
+import Erdos917.Active
+import Erdos917.Layer

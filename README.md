@@ -2,7 +2,20 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
-## A bound of 80/243
+## A bound of 0.31851
+
+[Density31851](Erdos917/Density31851.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
+
+$$|E(G)| < (0.31851+\varepsilon)n^2.$$
+
+The declarations `density_31851` and `strict_density_31851` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.06851$. No claim about priority or the best known bound is made.
+
+* [SecondCost](Erdos917/SecondCost.lean) proves that the sum of the four missing degrees on any retained four-clique is at least $(8n-44)/5$. Two successive counts of private neighbors suffice.
+* [Nested](Erdos917/Nested.lean) chooses a triangle by successively minimizing the shifted missing degree. It keeps the total excess above those minima on three disjoint shores and the common neighborhood.
+* [ShoreCost](Erdos917/ShoreCost.lean) combines the matching and rank argument with the missing pairs to the triple common neighborhood. Every retained edge inside a shore completes a four-clique, so its endpoints must pay a degree excess.
+* [GreedyTotal](Erdos917/GreedyTotal.lean) sums the three charges and applies a [rational cubic certificate](Erdos917/GreedyCubic.lean) to prove $2|E(F)|\le 0.63702n^2+4n$ for the retained graph. The proof uses no external numerical certificate.
+
+## An earlier bound of 80/243
 
 [Density80](Erdos917/Density80.lean) proves that for every $\varepsilon>0$, every sufficiently large six-critical graph satisfies
 
@@ -14,8 +27,6 @@ The coefficient is approximately $0.3292181$. The proof allows isolated vertices
 2. [EdgeLoss](Erdos917/EdgeLoss.lean) sums over triangles containing the same edge. In the common neighborhood the two overlap sums are reduced by a shared set of missing pairs between the exclusive neighborhoods.
 3. [Exchange](Erdos917/Exchange.lean) tracks the exact squared-difference correction when the weight in an overlap count moves from an endpoint to a common nonneighbor.
 4. [WeightedBudget](Erdos917/WeightedBudget.lean) combines this identity with the reciprocal inequalities and rational polynomial certificates. For $N=n+2$ the retained graph satisfies $2|E(F)|\le (160/243)N^2+0.35 N$.
-
-This is a partial result on the specific proof route formalized here. No priority or best-known-bound claim is made.
 
 ## An earlier bound below one third
 
@@ -167,6 +178,16 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Ports](Erdos917/Ports.lean) shows that a fixed witness can be private at no more than two centers per forced label.
 * [Relay](Erdos917/Relay.lean) counts the second witnesses at both centers simultaneously.
 * [SecondCost](Erdos917/SecondCost.lean) proves a missing degree sum of at least (8n − 44)/5 on every retained four-clique.
+* [GreedyCubic](Erdos917/GreedyCubic.lean) gives the cubic certificate and the square eliminating the common-neighborhood size.
+* [GreedyAlgebra](Erdos917/GreedyAlgebra.lean) proves the scalar estimate for the three ordered costs.
+* [Triple](Erdos917/Triple.lean) specializes the four-clique bound to common neighbors and edges inside a shore.
+* [Touch](Erdos917/Touch.lean) charges each vertex seeing the triple common neighborhood to a different private neighbor.
+* [Threshold](Erdos917/Threshold.lean) gives uniform missing-pair estimates including shores of size at most two.
+* [Internal](Erdos917/Internal.lean) pays for the internal edges using the excess over the reference degree.
+* [ThreeShores](Erdos917/ThreeShores.lean) counts the missing incidences at the three anchors.
+* [ShoreCost](Erdos917/ShoreCost.lean) uses the same four-clique excess to charge each of the three shores.
+* [GreedyPair](Erdos917/GreedyPair.lean) obtains the first two minimizing vertices from a small total missing degree.
+* [Density31851](Erdos917/Density31851.lean) proves the general upper bound with coefficient 0.31851.
 
 ## Verification
 

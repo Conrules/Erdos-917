@@ -95,3 +95,14 @@ import Erdos917.Spare
 import Erdos917.Ports
 import Erdos917.Relay
 import Erdos917.SecondCost
+import Erdos917.GreedyCubic
+import Erdos917.GreedyAlgebra
+import Erdos917.Touch
+import Erdos917.Threshold
+import Erdos917.Internal
+import Erdos917.ThreeShores
+import Erdos917.ShoreCost
+import Erdos917.GreedyPair
+import Erdos917.Nested
+import Erdos917.GreedyTotal
+import Erdos917.Density31851

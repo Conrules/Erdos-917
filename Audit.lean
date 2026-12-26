@@ -473,3 +473,15 @@ import Erdos917
 #print axioms Erdos917.Coupled.arcs_62
 #print axioms Erdos917.density_31
 #print axioms Erdos917.strict_density_31
+#print axioms Erdos917.Propagation.minimum
+#print axioms Erdos917.Propagation.unique_zero
+#print axioms Erdos917.Propagation.onto
+#print axioms Erdos917.Propagation.solve
+#print axioms Erdos917.Propagation.Solution.positive
+#print axioms Erdos917.Propagation.lump
+#print axioms Erdos917.Propagation.all_zero
+#print axioms Erdos917.Propagation.row_bound
+#print axioms Erdos917.Propagation.capacity
+#print axioms Erdos917.switch_diff
+#print axioms Erdos917.switch_target
+#print axioms Erdos917.marked_edges

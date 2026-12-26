@@ -244,6 +244,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [AccountEntries](Erdos917/AccountEntries.lean) identifies the program variables and proves its conditional payment rule.
 * [ProgramTransfer](Erdos917/ProgramTransfer.lean) transfers a bound from the quadratic system to the finite retained graph.
 * [Density3100](Erdos917/Density3100.lean) proves the asymptotic upper bound of 0.31 for six-critical graphs.
+* [Propagation](Erdos917/Propagation.lean) solves the finite rational transfer equations and characterizes positive support.
+* [ColorRows](Erdos917/ColorRows.lean) recovers a missing color row at every vertex by the homogeneous transfer equations.
+* [ObservedRows](Erdos917/ObservedRows.lean) bounds the number of privately marked colorings by the dimension of their observed rows.
+* [MarkedEdges](Erdos917/MarkedEdges.lean) bounds deletions at one vertex by two plus the sum of the list sizes in excess of two. The proof splices two edge-deletion colorings.
 
 ## Verification
 

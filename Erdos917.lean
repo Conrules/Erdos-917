@@ -164,3 +164,7 @@ import Erdos917.BoundedAccounts
 import Erdos917.AccountEntries
 import Erdos917.ProgramTransfer
 import Erdos917.Density3100
+import Erdos917.Propagation
+import Erdos917.ColorRows
+import Erdos917.ObservedRows
+import Erdos917.MarkedEdges

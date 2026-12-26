@@ -140,3 +140,9 @@ import Erdos917.ShoreInteractions
 import Erdos917.TriangleCounts
 import Erdos917.ShiftedShore
 import Erdos917.ShiftedGreedy
+import Erdos917.Radix
+import Erdos917.RadixBound
+import Erdos917.RadixLinear
+import Erdos917.RadixProduct
+import Erdos917.QuadraticSlots
+import Erdos917.CheckedForms

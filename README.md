@@ -220,6 +220,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [TriangleCounts](Erdos917/TriangleCounts.lean) gives exact pair, shore and triple counts with the size parameter shifted by two.
 * [ShiftedShore](Erdos917/ShiftedShore.lean) keeps the pair overlap in the cost of internal edges and combines the external and common-neighborhood charges.
 * [ShiftedGreedy](Erdos917/ShiftedGreedy.lean) recovers the contribution from the overlap of the first two greedy anchors.
+* [Radix](Erdos917/Radix.lean) proves how to test the high bits of non-overlapping integer digits.
+* [RadixBound](Erdos917/RadixBound.lean) bounds every coefficient and the resulting error on bounded real assignments.
+* [RadixLinear](Erdos917/RadixLinear.lean) checks representations of linear combinations by sums of tagged coefficients.
+* [RadixProduct](Erdos917/RadixProduct.lean) proves the product rule, conditional on compatibility for every pair of variable tags.
+* [QuadraticSlots](Erdos917/QuadraticSlots.lean) checks all ordered pairs of the seventeen marks and supplies seven additional slots for auxiliary variables.
+* [CheckedForms](Erdos917/CheckedForms.lean) connects the integer check on a residual to a bound on the real-valued objective.
 
 ## Verification
 

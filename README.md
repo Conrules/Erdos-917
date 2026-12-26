@@ -215,6 +215,8 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [CoupledAlgebra](Erdos917/CoupledAlgebra.lean) eliminates the all-missing correction by subtracting half its size from the common-neighborhood size.
 * [CoupledTransfer](Erdos917/CoupledTransfer.lean) transfers cost bounds that depend on the two-endpoint palette property to all six-critical graphs.
 * [Density3159](Erdos917/Density3159.lean) proves the unconditional asymptotic upper bound 0.3159, including the formulation allowing isolated vertices.
+* [ShoreData](Erdos917/ShoreData.lean) combines a cover size, a rank term and a bound on independent targets in a single shore.
+* [ShoreInteractions](Erdos917/ShoreInteractions.lean) keeps both directions of the matching and rank estimates on pairs of shores.
 
 ## Verification
 

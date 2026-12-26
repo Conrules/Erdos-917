@@ -393,3 +393,12 @@ import Erdos917
 #print axioms Erdos917.Coupled.arcs_6318
 #print axioms Erdos917.density_3159
 #print axioms Erdos917.strict_density_3159
+#print axioms Erdos917.largest_targets
+#print axioms Erdos917.CoverMatch.fits
+#print axioms Erdos917.WitnessSet.budget
+#print axioms Erdos917.shore_data_exists
+#print axioms Erdos917.AnchorTriple.data
+#print axioms Erdos917.ShoreData.quiet_lower
+#print axioms Erdos917.ShoreData.touch_lower
+#print axioms Erdos917.ShoreData.directed
+#print axioms Erdos917.ShoreData.pair_cost

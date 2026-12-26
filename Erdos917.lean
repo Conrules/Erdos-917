@@ -135,3 +135,5 @@ import Erdos917.CoupledAlgebra
 import Erdos917.CoupledTotal
 import Erdos917.CoupledTransfer
 import Erdos917.Density3159
+import Erdos917.ShoreData
+import Erdos917.ShoreInteractions

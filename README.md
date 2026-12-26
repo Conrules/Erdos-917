@@ -8,6 +8,7 @@
 * [Bridge](Erdos917/Bridge.lean) derives a bridge in a bipartite trace graph from an anchor triangle and six-criticality. A cut certificate excludes alternating bypasses of arbitrary length, including four-cycles.
 * [BridgeCount](Erdos917/BridgeCount.lean) proves a finite bound by linear algebra over $\mathbb Q$. With one representative per witness set, the number of certified targets avoiding their two representatives is at most the sum of three counts of missing cross pairs. Repeated representatives are allowed.
 * [Private](Erdos917/Private.lean) gives a deterministic selection lemma. If every private set has size at most $\mu$, at most $2k\mu$ points of any finite set can belong to a trace of size less than $k$.
+* [Balanced](Erdos917/Balanced.lean) constructs simultaneous lists of distinct representatives by minimizing the sum of squared loads. It proves a one-step exchange bound and a support bound at every load threshold.
 
 ## Verification
 

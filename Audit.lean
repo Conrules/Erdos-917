@@ -12,3 +12,8 @@ import Erdos917
 #print axioms Erdos917.bridgeCount
 #print axioms Erdos917.privateSelection
 #print axioms Erdos917.PrivateBound.short_card
+#print axioms Erdos917.load_le
+#print axioms Erdos917.sum_load
+#print axioms Erdos917.exists_balanced
+#print axioms Erdos917.Balanced.total
+#print axioms Erdos917.Balanced.support

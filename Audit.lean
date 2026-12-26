@@ -119,3 +119,15 @@ import Erdos917
 #print axioms Erdos917.lack_antitone
 #print axioms Erdos917.lack_pos
 #print axioms Erdos917.TwoOff.side_bound
+#print axioms Erdos917.BinaryOn.side_exchange
+#print axioms Erdos917.side_fractions
+#print axioms Erdos917.BinaryOn.component_bound
+#print axioms Erdos917.shift_reciprocals
+#print axioms Erdos917.BinaryOn.reciprocal
+#print axioms Erdos917.TwoOff.weighted
+#print axioms Erdos917.TwoOff.bipartite
+#print axioms Erdos917.TwoOff.reciprocal
+#print axioms Erdos917.BinaryOn.local_bound
+#print axioms Erdos917.TwoOff.local_reciprocal
+#print axioms Erdos917.Narrow.local_reciprocal
+#print axioms Erdos917.Narrow.reciprocal

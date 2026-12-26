@@ -42,3 +42,6 @@ import Erdos917.Common
 import Erdos917.Linked
 import Erdos917.Blockers
 import Erdos917.Lack
+import Erdos917.SideSum
+import Erdos917.Reciprocal
+import Erdos917.LocalCost

@@ -2,6 +2,17 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
+## Common neighborhoods
+
+Given a six-critical graph $G$ on $n$ vertices, [narrowApproximation](Erdos917/NarrowTrim.lean) removes at most $o(n^2)$ edges and leaves a spanning subgraph $F$. For every edge $ab$ of $F$ and every subset $T$ of vertices, [Narrow.local_reciprocal](Erdos917/LocalCost.lean) gives
+
+$$
+\sum_{x\in T\cap N_F(a)\cap N_F(b)}
+\frac{1}{\min\{n-d_G(x)+2,\;2(|T|-d_G(x,T))+1\}}\le 1.
+$$
+
+Here $d_G(x,T)$ counts neighbors of $x$ in $T$. The same $F$ works for all choices of $ab$ and $T$.
+
 ## Rectangle bound
 
 Let a bipartite graph have shore sizes $a,b$ and $l,r$ witness sets on those shores. An edge is certified if it is a bridge in the rectangle induced by some pair of witness sets. Write $M$ for the number of missing pairs and $m$ for the number of uncertified edges. A set of points is private if each of its points is singled out by a witness set meeting it in just that point. Let $u,v$ bound the private set sizes on the two shores.
@@ -71,6 +82,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Linked](Erdos917/Linked.lean) proves that two vertices cannot each separate the other from an observer.
 * [Blockers](Erdos917/Blockers.lean) proves that distinct vertices on one side require distinct blockers, including at cut vertices.
 * [Lack](Erdos917/Lack.lean) gives the corresponding pointwise nonneighbor count.
+* [SideSum](Erdos917/SideSum.lean) bounds the reciprocal mass of each bipartite component by its relative size.
+* [Reciprocal](Erdos917/Reciprocal.lean) removes the bipartiteness assumption by combining the inequalities for all one-point deletions.
+* [LocalCost](Erdos917/LocalCost.lean) proves the reciprocal bound using both global and local missing degrees.
 
 ## Verification
 

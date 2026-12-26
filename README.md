@@ -2,19 +2,18 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
-## A bound of 0.3178
+## A bound of 0.3159
 
-[Density3178](Erdos917/Density3178.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
+[Density3159](Erdos917/Density3159.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
 
-$$|E(G)| < (0.3178+\varepsilon)n^2.$$
+$$|E(G)| < (0.3159+\varepsilon)n^2.$$
 
-The declarations `density_3178` and `strict_density_3178` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.0678$. No claim about priority or the best known bound is made.
+The declarations `density_3159` and `strict_density_3159` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.0659$. No claim about priority or the best known bound is made.
 
-* [SecondCost](Erdos917/SecondCost.lean) proves that the sum of the four missing degrees on any retained four-clique is at least $(8n-44)/5$. Two successive counts of private neighbors suffice.
-* [Nested](Erdos917/Nested.lean) chooses a triangle by successively minimizing the shifted missing degree. It keeps the total excess above those minima on three disjoint shores and the common neighborhood.
-* [ShoreCost](Erdos917/ShoreCost.lean) combines the matching and rank argument with the missing pairs to the triple common neighborhood. Every retained edge inside a shore completes a four-clique, so its endpoints must pay a degree excess.
-* [ShoreDegree](Erdos917/ShoreDegree.lean) uses the missing degree at the other endpoint to bound the internal degree at each end of an edge. [Exterior](Erdos917/Exterior.lean) counts additional missing pairs to private neighbors outside all three shores and the common neighborhood.
-* [ExteriorTotal](Erdos917/ExteriorTotal.lean) sums the three charges. An [exact cubic certificate](Erdos917/ExteriorCubic.lean) yields $2|E(F)|\le 0.6356n^2+4n$ for the retained graph. The proof uses no external numerical certificate.
+* [CoupledTrim](Erdos917/CoupledTrim.lean) retains a spanning graph $F$ at arbitrarily small quadratic cost. When both retained neighborhoods are non-bipartite in $G$, the ends of a retained edge can be assigned distinct omitted colors in every five-coloring after its deletion.
+* [CoupledCost](Erdos917/CoupledCost.lean) proves that every retained four-clique has $3\sum_i(n-d_F(v_i))+z+24\ge 5n$, where $z$ counts the vertices missing all four anchors. The proof uses two rounds of private neighbors and compatible lists coming from anchor-edge deletions.
+* [Nested](Erdos917/Nested.lean) chooses a triangle by successively minimizing the shifted missing degree. [ShoreDegree](Erdos917/ShoreDegree.lean) uses the opposite endpoint's cost to pay for internal edges. [Exterior](Erdos917/Exterior.lean) counts additional missing pairs to external witnesses.
+* [CoupledTotal](Erdos917/CoupledTotal.lean) takes account of vertices missing all three anchors in both the four-clique correction and the total size of the three shores. An [exact cubic certificate](Erdos917/CoupledCubic.lean) yields $2|E(F)|\le 0.6318n^2+4n$. The proof uses no external numerical certificate.
 
 ## An earlier bound of 80/243
 
@@ -211,6 +210,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [SpareLimit](Erdos917/SpareLimit.lean) finds a label that cannot have been used for either of two successive private-neighbor assignments.
 * [CoupledCost](Erdos917/CoupledCost.lean) proves $5n\le 3\sum_i (n-d_F(v_i))+z+24$ on each retained four-clique, where $z$ counts vertices missing all four anchors.
 * [CoupledTriangle](Erdos917/CoupledTriangle.lean) bounds the correction by the number of vertices missing all three anchors and credits them in the total shore size.
+* [CoupledCubic](Erdos917/CoupledCubic.lean) gives the exact cubic certificate, using a linear change of variables to eliminate two mixed cubic terms.
+* [CoupledBoundary](Erdos917/CoupledBoundary.lean) settles the cases in which the substitution for the common neighborhood could lose its sign.
+* [CoupledAlgebra](Erdos917/CoupledAlgebra.lean) eliminates the all-missing correction by subtracting half its size from the common-neighborhood size.
+* [CoupledTransfer](Erdos917/CoupledTransfer.lean) transfers cost bounds that depend on the two-endpoint palette property to all six-critical graphs.
+* [Density3159](Erdos917/Density3159.lean) proves the unconditional asymptotic upper bound 0.3159, including the formulation allowing isolated vertices.
 
 ## Verification
 

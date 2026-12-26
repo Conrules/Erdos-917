@@ -379,3 +379,17 @@ import Erdos917
 #print axioms Erdos917.corrected_thresholds
 #print axioms Erdos917.AnchorTriple.coupled_cost
 #print axioms Erdos917.AnchorTriple.coupled_internal
+#print axioms Erdos917.coupled_cubic
+#print axioms Erdos917.coupled_small
+#print axioms Erdos917.coupled_boundary
+#print axioms Erdos917.coupled_bound
+#print axioms Erdos917.GreedyTriangle.strong_corrected
+#print axioms Erdos917.GreedyTriangle.exterior_corrected
+#print axioms Erdos917.GreedyTriangle.coupled_lower
+#print axioms Erdos917.CoupledTriangleCost.arcs
+#print axioms Erdos917.CoupledTriangleCost.density
+#print axioms Erdos917.CoupledTriangleCost.strict
+#print axioms Erdos917.triangle_3159
+#print axioms Erdos917.Coupled.arcs_6318
+#print axioms Erdos917.density_3159
+#print axioms Erdos917.strict_density_3159

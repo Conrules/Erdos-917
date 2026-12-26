@@ -129,3 +129,9 @@ import Erdos917.UsedSpare
 import Erdos917.SpareLimit
 import Erdos917.CoupledCost
 import Erdos917.CoupledTriangle
+import Erdos917.CoupledCubic
+import Erdos917.CoupledBoundary
+import Erdos917.CoupledAlgebra
+import Erdos917.CoupledTotal
+import Erdos917.CoupledTransfer
+import Erdos917.Density3159

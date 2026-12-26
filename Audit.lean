@@ -161,3 +161,12 @@ import Erdos917
 #print axioms Erdos917.holes_across
 #print axioms Erdos917.blockers_outside
 #print axioms Erdos917.Anchors.holes
+#print axioms Erdos917.cover_filter
+#print axioms Erdos917.Anchors.large_covers
+#print axioms Erdos917.Anchors.cover_test
+#print axioms Erdos917.shore_bound
+#print axioms Erdos917.holes_row
+#print axioms Erdos917.shore_anchors
+#print axioms Erdos917.Narrow.pair_loss
+#print axioms Erdos917.Narrow.triangle_loss
+#print axioms Erdos917.Narrow.two_rows

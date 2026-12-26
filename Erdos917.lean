@@ -53,3 +53,6 @@ import Erdos917.Third
 import Erdos917.Flow
 import Erdos917.Nullity
 import Erdos917.Holes
+import Erdos917.Cover
+import Erdos917.Shore
+import Erdos917.TriangleLoss

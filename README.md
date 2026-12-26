@@ -103,6 +103,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Flow](Erdos917/Flow.lean) shows that a matrix with zero row and column sums in a box vanishes on each bridge of its support there.
 * [Nullity](Erdos917/Nullity.lean) bounds the product of the two witness nullities by the number of missing cross pairs.
 * [Holes](Erdos917/Holes.lean) applies the rank bound to independent shores, with no assumption on induced matching size.
+* [Cover](Erdos917/Cover.lean) uses either the two cover numbers or their independent complements to force missing cross pairs.
+* [Shore](Erdos917/Shore.lean) counts pair overlaps and attaches three disjoint shores to a retained triangle.
+* [TriangleLoss](Erdos917/TriangleLoss.lean) forces a product loss at two of the three anchors, with arbitrary admissible thresholds.
 
 ## Verification
 

@@ -35,6 +35,8 @@ An empty shore contributes zero. This is a local estimate. A global extremal bou
 * [Rectangle](Erdos917/Rectangle.lean) proves the unshifted product inequality `rectangleBound` and its local quarter bound `quarterRectangle`. The latter concerns missing cross pairs in a certified rectangle.
 * [Matching](Erdos917/Matching.lean) bounds the size of a private set of neighborhood traces by $k(k-1)$ times the maximum induced matching size in a $k$-colorable graph.
 * [Anchors](Erdos917/Anchors.lean) applies the rectangle theorem to two shores attached to a triangle in a six-critical graph. Each family uses only the potential blockers for that shore.
+* [Independent](Erdos917/Independent.lean) improves the private set bound from $30m$ to $5m$ on independent shores when induced matchings have at most $m$ edges.
+* [Uniform](Erdos917/Uniform.lean) proves a uniform small-error version on independent anchored shores when the induced matching number is sublinear.
 
 ## Verification
 

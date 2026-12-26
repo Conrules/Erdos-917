@@ -50,3 +50,8 @@ import Erdos917
 #print axioms Erdos917.MatchingBound.privateBound
 #print axioms Erdos917.Anchors.certified
 #print axioms Erdos917.Anchors.rectangle
+#print axioms Erdos917.MatchingBound.independent
+#print axioms Erdos917.EdgeCritical.privateBlockers
+#print axioms Erdos917.Anchors.independentRectangle
+#print axioms Erdos917.smallAllowance
+#print axioms Erdos917.smallMatchingRectangles

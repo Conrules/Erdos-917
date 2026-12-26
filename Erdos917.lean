@@ -16,3 +16,5 @@ import Erdos917.Capacity
 import Erdos917.Rectangle
 import Erdos917.Matching
 import Erdos917.Anchors
+import Erdos917.Independent
+import Erdos917.Uniform

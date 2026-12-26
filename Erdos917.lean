@@ -34,3 +34,8 @@ import Erdos917.Prune
 import Erdos917.AllColors
 import Erdos917.Packing
 import Erdos917.Trim
+import Erdos917.Pinning
+import Erdos917.PinCount
+import Erdos917.Narrow
+import Erdos917.NarrowTrim
+import Erdos917.Common

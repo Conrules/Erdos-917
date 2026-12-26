@@ -99,3 +99,15 @@ import Erdos917
 #print axioms Erdos917.packingBound
 #print axioms Erdos917.private_average
 #print axioms Erdos917.trimPrivate
+#print axioms Erdos917.Exceptional.pins
+#print axioms Erdos917.countExceptions
+#print axioms Erdos917.fewExceptions
+#print axioms Erdos917.Thin.cut
+#print axioms Erdos917.vertexCuts
+#print axioms Erdos917.arcs_suppress
+#print axioms Erdos917.narrowFromBudget
+#print axioms Erdos917.narrowApproximation
+#print axioms Erdos917.same_alternative
+#print axioms Erdos917.TwoOn.link_independent
+#print axioms Erdos917.TwoOff.erase
+#print axioms Erdos917.Narrow.common

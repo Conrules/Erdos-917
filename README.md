@@ -2,18 +2,19 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
-## A bound of 0.31851
+## A bound of 0.3178
 
-[Density31851](Erdos917/Density31851.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
+[Density3178](Erdos917/Density3178.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
 
-$$|E(G)| < (0.31851+\varepsilon)n^2.$$
+$$|E(G)| < (0.3178+\varepsilon)n^2.$$
 
-The declarations `density_31851` and `strict_density_31851` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.06851$. No claim about priority or the best known bound is made.
+The declarations `density_3178` and `strict_density_3178` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.0678$. No claim about priority or the best known bound is made.
 
 * [SecondCost](Erdos917/SecondCost.lean) proves that the sum of the four missing degrees on any retained four-clique is at least $(8n-44)/5$. Two successive counts of private neighbors suffice.
 * [Nested](Erdos917/Nested.lean) chooses a triangle by successively minimizing the shifted missing degree. It keeps the total excess above those minima on three disjoint shores and the common neighborhood.
 * [ShoreCost](Erdos917/ShoreCost.lean) combines the matching and rank argument with the missing pairs to the triple common neighborhood. Every retained edge inside a shore completes a four-clique, so its endpoints must pay a degree excess.
-* [GreedyTotal](Erdos917/GreedyTotal.lean) sums the three charges and applies a [rational cubic certificate](Erdos917/GreedyCubic.lean) to prove $2|E(F)|\le 0.63702n^2+4n$ for the retained graph. The proof uses no external numerical certificate.
+* [ShoreDegree](Erdos917/ShoreDegree.lean) uses the missing degree at the other endpoint to bound the internal degree at each end of an edge. [Exterior](Erdos917/Exterior.lean) counts additional missing pairs to private neighbors outside all three shores and the common neighborhood.
+* [ExteriorTotal](Erdos917/ExteriorTotal.lean) sums the three charges. An [exact cubic certificate](Erdos917/ExteriorCubic.lean) yields $2|E(F)|\le 0.6356n^2+4n$ for the retained graph. The proof uses no external numerical certificate.
 
 ## An earlier bound of 80/243
 
@@ -191,6 +192,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [CommonDegree](Erdos917/CommonDegree.lean) bounds the size of a triangle's common neighborhood by the original missing degree of each member, using private neighbors.
 * [ExcessDegree](Erdos917/ExcessDegree.lean) distributes the excess at each vertex over its incident internal edges and uses the opposite endpoint's cost.
 * [ShoreDegree](Erdos917/ShoreDegree.lean) applies this redistribution to the shores of a triangle, improving the payment factor when the four-clique excess is small.
+* [OutsideRows](Erdos917/OutsideRows.lean) bounds the number of nonedges to external private witnesses in terms of an arbitrary vertex cover.
+* [Exterior](Erdos917/Exterior.lean) combines nonedges towards the triple common neighborhood with those to private witnesses outside the shores.
+* [ExteriorCubic](Erdos917/ExteriorCubic.lean) provides an exact rational cubic certificate for the bound using external witnesses.
+* [ExteriorAlgebra](Erdos917/ExteriorAlgebra.lean) deduces the scalar lower bound 0.3644 on the normalized shifted cost.
+* [CostTransfer](Erdos917/CostTransfer.lean) transfers bounds on the cost of a greedy triangle to general critical graphs.
+* [Density3178](Erdos917/Density3178.lean) proves the unconditional asymptotic upper bound 0.3178, including the formulation allowing isolated vertices.
 
 ## Verification
 

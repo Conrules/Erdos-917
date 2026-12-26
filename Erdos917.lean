@@ -109,3 +109,10 @@ import Erdos917.Density31851
 import Erdos917.CommonDegree
 import Erdos917.ExcessDegree
 import Erdos917.ShoreDegree
+import Erdos917.OutsideRows
+import Erdos917.Exterior
+import Erdos917.ExteriorCubic
+import Erdos917.ExteriorAlgebra
+import Erdos917.ExteriorTotal
+import Erdos917.CostTransfer
+import Erdos917.Density3178

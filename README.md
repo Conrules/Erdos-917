@@ -285,6 +285,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [ContactProgram](Erdos917/ContactProgram.lean) specifies the additional nine rows used in the 0.305 bound.
 * [ContactTransfer](Erdos917/ContactTransfer.lean) proves that one choice of the shore parameters satisfies all nine rows simultaneously.
 * [Density3050](Erdos917/Density3050.lean) proves the asymptotic coefficient 0.305 for the two criticality conventions.
+* [PrivateUnion](Erdos917/PrivateUnion.lean) uses distinct private neighbors to count the intersection of two independent sets a second time.
+* [CoverSum](Erdos917/CoverSum.lean) decomposes the oriented edge count using the minimum cover and bounds the sum of the two degrees.
+* [ObserverCost](Erdos917/ObserverCost.lean) sums the tangent estimate over the cover, including the empty case.
+* [Unmatched](Erdos917/Unmatched.lean) reserves the charge on matched pairs before counting the unmatched part of an independent set.
+* [UnmatchedCharge](Erdos917/UnmatchedCharge.lean) charges unmatched observers of a retained edge using their private neighbors.
+* [DegreeEstimates](Erdos917/DegreeEstimates.lean) gives two quadratic upper bounds for the demand of a shore at every nonnegative slope.
 
 ## Verification
 

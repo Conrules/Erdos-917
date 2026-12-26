@@ -234,3 +234,9 @@ import Erdos917.Cases3900Part30
 import Erdos917.Cases3900Part31
 import Erdos917.Cases3900Total
 import Erdos917.Density3050
+import Erdos917.PrivateUnion
+import Erdos917.CoverSum
+import Erdos917.ObserverCost
+import Erdos917.Unmatched
+import Erdos917.UnmatchedCharge
+import Erdos917.DegreeEstimates

@@ -28,3 +28,11 @@ import Erdos917
 #print axioms Erdos917.Balanced.samples
 #print axioms Erdos917.uncovered_eq_zero
 #print axioms Erdos917.layerBound
+#print axioms Erdos917.average_level
+#print axioms Erdos917.average_const_le
+#print axioms Erdos917.average_next
+#print axioms Erdos917.retention_sum
+#print axioms Erdos917.average_card
+#print axioms Erdos917.average_weight
+#print axioms Erdos917.integrateLevels
+#print axioms Erdos917.finiteProduct

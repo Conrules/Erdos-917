@@ -13,6 +13,9 @@
 * [Sampling](Erdos917/Sampling.lean) averages the bridge bound over $k$ representatives per row. At most $2k$ of the $k^2$ choices can collide with a fixed target.
 * [Active](Erdos917/Active.lean) shows how to restrict certificates and representative lists to any prescribed pair of load levels.
 * [Layer](Erdos917/Layer.lean) bounds the product of the sizes of two level sets by a weighted count of missing pairs with an explicit error term.
+* [Average](Erdos917/Average.lean) implements a finite threshold average and derives a lower bound for the sum of retention probabilities by Cauchy–Schwarz.
+* [Integrate](Erdos917/Integrate.lean) sums the two-threshold inequalities by finite telescoping. The load of every missing pair cancels up to the one-step shift.
+* [Product](Erdos917/Product.lean) combines the estimates in the finite product theorem `finiteProduct`. It works for empty shores and arbitrary numbers of uncovered edges.
 
 ## Verification
 

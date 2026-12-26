@@ -7,3 +7,6 @@ import Erdos917.Multiplicity
 import Erdos917.Sampling
 import Erdos917.Active
 import Erdos917.Layer
+import Erdos917.Average
+import Erdos917.Integrate
+import Erdos917.Product

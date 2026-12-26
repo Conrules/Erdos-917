@@ -36,3 +36,12 @@ import Erdos917
 #print axioms Erdos917.average_weight
 #print axioms Erdos917.integrateLevels
 #print axioms Erdos917.finiteProduct
+#print axioms Erdos917.cover_targets
+#print axioms Erdos917.Balanced.blocks
+#print axioms Erdos917.blockBridges
+#print axioms Erdos917.replicatedLevels
+#print axioms Erdos917.capacity_le
+#print axioms Erdos917.shift_bound
+#print axioms Erdos917.removeShift
+#print axioms Erdos917.rectangleBound
+#print axioms Erdos917.quarterRectangle

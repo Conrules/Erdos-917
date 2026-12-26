@@ -22,7 +22,9 @@ theorem uncovered_eq_zero {H : X → Y → Prop} {P : I → Set X} {Q : J → Se
     (all : ∀ x y, H x y → Certified H P Q x y) : uncovered H P Q = 0 := by
   exact card_eq_zero.mpr (filter_eq_empty_iff.mpr fun e _ h => h.2 (all _ _ h.1))
 
-private theorem cover_targets (H : X → Y → Prop) {P : I → Set X} {Q : J → Set Y}
+/-- Cover all pairs in a subrectangle by certified targets, missing
+pairs, uncovered edges and points of short traces. -/
+theorem cover_targets (H : X → Y → Prop) {P : I → Set X} {Q : J → Set Y}
     {μ ν : ℕ} (hp : PrivateBound P μ) (hq : PrivateBound Q ν)
     (S U : Finset X) (T W : Finset Y) (hs : S ⊆ U) (ht : T ⊆ W) (k : ℕ) :
     ∃ R : Finset (X × Y),

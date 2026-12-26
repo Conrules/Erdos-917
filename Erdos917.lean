@@ -10,3 +10,7 @@ import Erdos917.Layer
 import Erdos917.Average
 import Erdos917.Integrate
 import Erdos917.Product
+import Erdos917.Blocks
+import Erdos917.Replicated
+import Erdos917.Capacity
+import Erdos917.Rectangle

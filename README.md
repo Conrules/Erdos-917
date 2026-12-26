@@ -17,6 +17,22 @@
 * [Integrate](Erdos917/Integrate.lean) sums the two-threshold inequalities by finite telescoping. The load of every missing pair cancels up to the one-step shift.
 * [Product](Erdos917/Product.lean) combines the estimates in the finite product theorem `finiteProduct`. It works for empty shores and arbitrary numbers of uncovered edges.
 
+## Rectangle bound
+
+Let a bipartite graph have shore sizes $a,b$ and $l,r$ witness sets on those shores. An edge is certified if it is a bridge in the rectangle induced by some pair of witness sets. Write $M$ for the number of missing pairs and $m$ for the number of uncertified edges. A set of points is private if each of its points is singled out by a witness set meeting it in just that point. Let $u,v$ bound the private set sizes on the two shores.
+
+For every positive integer $k$, [rectangleBound](Erdos917/Rectangle.lean) proves
+
+$
+\frac{a^2}{a+l}\frac{b^2}{b+r}
+\le M + m + 2k(ub+av) + \frac{2ab}{k}.
+$
+
+An empty shore contributes zero. This is a local estimate. A global extremal bound still requires control of the witness sets and of how the rectangles fit together.
+* [Blocks](Erdos917/Blocks.lean) balances repeated families of rows, then uses only one copy per row in each application of the bridge count.
+* [Replicated](Erdos917/Replicated.lean) shows that replication preserves the normalized error term in the layer bound.
+* [Capacity](Erdos917/Capacity.lean) removes the shift by an Archimedean argument.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

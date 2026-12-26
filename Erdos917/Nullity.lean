@@ -1,5 +1,4 @@
-import Erdos917.Flow
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Erdos917.Probe
 
 /-!
 # A rank product bound without a private-set hypothesis
@@ -15,7 +14,7 @@ namespace Erdos917
 open Finset Module
 open scoped Classical
 
-variable {X Y I J K : Type*} [Fintype X] [Fintype Y]
+variable {X Y I J : Type*} [Fintype X] [Fintype Y]
 
 /-- Sum a vector over each witness set. -/
 noncomputable def witnessMap (P : I → Set X) : (X → ℚ) →ₗ[ℚ] (I → ℚ) where
@@ -40,62 +39,22 @@ theorem nullRows.lower [Fintype I] (P : I → Set X) :
 
 variable {P : I → Set X} {Q : J → Set Y} {H : X → Y → Prop}
 
-/-- Encode the coordinates by evaluating only on missing pairs. -/
-private noncomputable def encodeMissing (H : X → Y → Prop) (P : I → Set X)
-    (e : (K → ℚ) ≃ₗ[ℚ] nullRows Q) :
-    (K → nullRows P) →ₗ[ℚ] ({z : X × Y // ¬H z.1 z.2} → ℚ) where
-  toFun c z := (e (fun i => (c i).val z.val.1)).val z.val.2
-  map_add' c d := by
-    funext z
-    change (e ((fun i => (c i).val z.val.1) + (fun i => (d i).val z.val.1))).val z.val.2 = _
-    rw [map_add]
-    rfl
-  map_smul' r c := by
-    funext z
-    change (e (r • (fun i => (c i).val z.val.1))).val z.val.2 = _
-    rw [map_smul]
-    rfl
-
-private theorem encode_injective (cert : ∀ x y, H x y → Certified H P Q x y)
-    (e : (K → ℚ) ≃ₗ[ℚ] nullRows Q) :
-    Function.Injective (encodeMissing H P e) := by
-  apply LinearMap.ker_eq_bot.mp
-  apply LinearMap.ker_eq_bot'.mpr
-  intro c hc
-  let v (x : X) (i : K) := (c i).val x
-  let w (x : X) := e (v x)
-  have off (x : X) (y : Y) (no : ¬H x y) : (w x).val y = 0 :=
-    congrFun hc ⟨(x,y),no⟩
-  have col (i : I) (y : Y) : ∑ x ∈ univ.filter (· ∈ P i), (w x).val y = 0 := by
-    have hv : ∑ x ∈ univ.filter (· ∈ P i), v x = 0 := by
-      funext k
-      rw [sum_apply]
-      exact nullRows.sum (c k) i
-    have hw : ∑ x ∈ univ.filter (· ∈ P i), w x = 0 := by
-      unfold w
-      rw [← map_sum,hv,map_zero]
-    rw [← sum_apply,← Submodule.coe_sum,hw]
-    rfl
-  have all (x : X) : w x = 0 := by
-    apply Subtype.ext
-    funext y
-    by_cases h : H x y
-    · obtain ⟨i,j,br⟩ := cert x y h
-      exact br.zero_flow (fun u => (w u).val) (fun u => nullRows.sum (w u) j) (col i) off
-    · exact off x y h
-  funext k
-  apply Subtype.ext
-  funext x
-  have van : v x = 0 := e.injective ((all x).trans (map_zero e).symm)
-  exact congrFun van k
+private theorem probe_one (P : I → Set X) :
+    probeMap P (fun _ _ => 1) = witnessMap P := by
+  ext
+  simp [probeMap,witnessMap]
 
 theorem nullity_product (cert : ∀ x y, H x y → Certified H P Q x y) :
     finrank ℚ (nullRows P) * finrank ℚ (nullRows Q) ≤ missing H := by
-  let e := (finBasis ℚ (nullRows Q)).equivFun.symm
-  have bound := LinearMap.finrank_le_finrank_of_injective (encode_injective cert e)
-  rw [finrank_pi,finrank_pi_fintype,sum_const,card_univ,Fintype.card_fin,smul_eq_mul,
-    mul_comm] at bound
-  exact bound
+  unfold nullRows
+  rw [← probe_one,← probe_one]
+  apply probe_product (P := P) (Q := Q) (r := fun _ _ => 1) (s := fun _ _ => 1)
+  intro w rows cols off x y
+  by_cases h : H x y
+  · obtain ⟨i,j,br⟩ := cert x y h
+    simp only [one_mul] at rows cols
+    exact br.zero_flow w (fun u => rows u j) (cols i) off
+  · exact off x y h
 
 /-- A bound using only the numbers of witnesses, with truncated subtraction. -/
 theorem witness_product [Fintype I] [Fintype J]

@@ -199,3 +199,11 @@ import Erdos917
 #print axioms Erdos917.density_33295
 #print axioms Erdos917.below_one_third
 #print axioms Erdos917.strict_density_33295
+#print axioms Erdos917.probeKer.sum
+#print axioms Erdos917.probeKer.lower
+#print axioms Erdos917.probe_product
+#print axioms Erdos917.CanDrop.at_max
+#print axioms Erdos917.recover_off
+#print axioms Erdos917.Certified.weighted_zero
+#print axioms Erdos917.marked_product
+#print axioms Erdos917.marked_holes

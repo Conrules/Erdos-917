@@ -64,3 +64,6 @@ import Erdos917.Tangent
 import Erdos917.Choice
 import Erdos917.Forbid
 import Erdos917.StrictThird
+import Erdos917.Probe
+import Erdos917.Pivot
+import Erdos917.Marked

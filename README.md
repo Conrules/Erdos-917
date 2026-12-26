@@ -123,6 +123,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Tangent](Erdos917/Tangent.lean) uses rational tangents to estimate shifted missing degrees from the score.
 * [Forbid](Erdos917/Forbid.lean) rules out a retained graph with at least 0.6659 times the shifted order squared in oriented edges.
 * [StrictThird](Erdos917/StrictThird.lean) restores removed edges to obtain a fixed gap below one third for the original graph.
+* [Probe](Erdos917/Probe.lean) proves matrix recovery for arbitrary weighted systems of row and column constraints.
+* [Pivot](Erdos917/Pivot.lean) recovers marked missing entries using a maximum absolute value argument on both shores simultaneously.
+* [Marked](Erdos917/Marked.lean) adds the count of recoverable entries to a product rank lower bound.
 
 ## Verification
 

@@ -40,6 +40,8 @@ An empty shore contributes zero. This is a local estimate. A global extremal bou
 * [PathTest](Erdos917/PathTest.lean) implements a finite disjunction with an alternating path, with explicit colorings in both directions.
 * [Scheme](Erdos917/Scheme.lean) defines a graph from a family of deletion maps and recovers the allowed vertex colors via a common palette.
 * [Tests](Erdos917/Tests.lean) adds path constraints to a deletion scheme, preserves the designated edges and counts the resulting vertices.
+* [Grid](Erdos917/Grid.lean) specifies a grid and two additional parts with explicit color maps for every deletion of a cross edge.
+* [GridTests](Erdos917/GridTests.lean) uses five paths to make the graph non-five-colorable while retaining all the designated deletion maps.
 
 ## Verification
 

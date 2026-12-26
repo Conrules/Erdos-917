@@ -62,3 +62,10 @@ import Erdos917
 #print axioms Erdos917.Tests.card_space
 #print axioms Erdos917.Tests.retains
 #print axioms Erdos917.Tests.recover
+#print axioms Erdos917.Grid.card_site
+#print axioms Erdos917.Grid.retains
+#print axioms Erdos917.Grid.paint_allowed
+#print axioms Erdos917.Grid.forced_cell
+#print axioms Erdos917.Grid.pass_paint
+#print axioms Erdos917.Grid.impossible
+#print axioms Erdos917.Grid.obstruction

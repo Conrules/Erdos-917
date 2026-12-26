@@ -116,3 +116,10 @@ import Erdos917.ExteriorAlgebra
 import Erdos917.ExteriorTotal
 import Erdos917.CostTransfer
 import Erdos917.Density3178
+import Erdos917.FixedBridges
+import Erdos917.SamplePair
+import Erdos917.Collision
+import Erdos917.HeavyRows
+import Erdos917.Coupled
+import Erdos917.CoupledBuild
+import Erdos917.CoupledTrim

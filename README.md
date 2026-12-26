@@ -198,6 +198,13 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [ExteriorAlgebra](Erdos917/ExteriorAlgebra.lean) deduces the scalar lower bound 0.3644 on the normalized shifted cost.
 * [CostTransfer](Erdos917/CostTransfer.lean) transfers bounds on the cost of a greedy triangle to general critical graphs.
 * [Density3178](Erdos917/Density3178.lean) proves the unconditional asymptotic upper bound 0.3178, including the formulation allowing isolated vertices.
+* [FixedBridges](Erdos917/FixedBridges.lean) counts every bridge of a fixed bipartite relation by potential differences on its vertices.
+* [SamplePair](Erdos917/SamplePair.lean) uses two triples of sampled neighbors and an ordering of the vertices to build a bridge in a fixed relation.
+* [Collision](Erdos917/Collision.lean) bounds the number of edges admitting three common frequent colors by $2n^7/k^6$ for a frequency threshold $k>0$.
+* [HeavyRows](Erdos917/HeavyRows.lean) keeps a representative of every frequent color after the first removal step at all but a controlled set of centers.
+* [Coupled](Erdos917/Coupled.lean) obtains distinct omitted colors for a deletion map when both retained neighborhoods are non-bipartite in the original graph.
+* [CoupledBuild](Erdos917/CoupledBuild.lean) constructs the simultaneous spanning subgraph by removing five exceptional sets.
+* [CoupledTrim](Erdos917/CoupledTrim.lean) proves the stronger uniform approximation theorem with different omitted colors at opposite non-bipartite ends.
 
 ## Verification
 

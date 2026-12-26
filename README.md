@@ -2,15 +2,28 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
-## A strict bound below one third
+## A bound of 80/243
+
+[Density80](Erdos917/Density80.lean) proves that for every $\varepsilon>0$, every sufficiently large six-critical graph satisfies
+
+$$|E(G)| < (80/243 + \varepsilon)n^2.$$
+
+The coefficient is approximately $0.3292181$. The proof allows isolated vertices. The declarations `density_80_243` and `strict_density_80_243` cover edge criticality and the stronger formulation with vertex criticality, respectively.
+
+1. [Additive](Erdos917/Additive.lean) combines an independent-set rank bound with two disjoint counts from matchings. For any two shores of an anchor triangle this forces a product of missing pairs.
+2. [EdgeLoss](Erdos917/EdgeLoss.lean) sums over triangles containing the same edge. In the common neighborhood the two overlap sums are reduced by a shared set of missing pairs between the exclusive neighborhoods.
+3. [Exchange](Erdos917/Exchange.lean) tracks the exact squared-difference correction when the weight in an overlap count moves from an endpoint to a common nonneighbor.
+4. [WeightedBudget](Erdos917/WeightedBudget.lean) combines this identity with the reciprocal inequalities and rational polynomial certificates. For $N=n+2$ the retained graph satisfies $2|E(F)|\le (160/243)N^2+0.35 N$.
+
+This is a partial result on the specific proof route formalized here. No priority or best-known-bound claim is made.
+
+## An earlier bound below one third
 
 [StrictThird](Erdos917/StrictThird.lean) proves that for every $\varepsilon>0$, every sufficiently large six-critical graph has fewer than $(0.33295+\varepsilon)n^2$ edges. This holds even with isolated vertices. The proof uses edge criticality alone.
 
 * [TriangleLoss](Erdos917/TriangleLoss.lean) associates three shores to a triangle. Two shores give matching answers to a vertex cover test. Either their cover sizes or their large independent sets force many missing pairs.
 * [Score](Erdos917/Score.lean) controls degree deviations and the total number of incidences between edges and their common nonneighbors.
 * [Choice](Erdos917/Choice.lean) and [Forbid](Erdos917/Forbid.lean) extract a triangle where two of the three anchors cannot pay the required cost. The final bound on the retained subgraph is $2|E(F)|<0.6659(n+2)^2$ for $n+2\ge 10000$.
-
-The coefficient here records the reach of this proof. It is not a claim of a record upper bound.
 
 ## Common neighborhoods
 
@@ -136,6 +149,13 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Wing](Erdos917/Wing.lean) separates the cost of an edge's two exclusive neighborhoods from the common-neighbor sum.
 * [WingLinear](Erdos917/WingLinear.lean) sums the triangle constraints over all possible third vertices of a fixed edge.
 * [EdgeLoss](Erdos917/EdgeLoss.lean) derives a two-vertex product obstruction and linear lower supports.
+* [Exchange](Erdos917/Exchange.lean) computes the exact cost of changing the order of counting in a degree-weighted overlap sum.
+* [PairedGap](Erdos917/PairedGap.lean) controls squared degree differences on nonedges by ratios and deviations.
+* [Joint](Erdos917/Joint.lean) retains both edge and nonedge errors with coefficient three halves.
+* [DistanceCost](Erdos917/DistanceCost.lean) certifies a piecewise linear penalty by polynomial inequalities.
+* [Endpoint](Erdos917/Endpoint.lean) sums the edge constraints with penalties at both endpoints.
+* [WeightedBudget](Erdos917/WeightedBudget.lean) deduces a finite upper bound for the number of retained arcs.
+* [Density80](Erdos917/Density80.lean) proves the asymptotic upper bound with coefficient 80/243.
 
 ## Verification
 

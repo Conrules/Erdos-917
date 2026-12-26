@@ -77,3 +77,10 @@ import Erdos917.Additive
 import Erdos917.Wing
 import Erdos917.WingLinear
 import Erdos917.EdgeLoss
+import Erdos917.Exchange
+import Erdos917.PairedGap
+import Erdos917.Joint
+import Erdos917.DistanceCost
+import Erdos917.Endpoint
+import Erdos917.WeightedBudget
+import Erdos917.Density80

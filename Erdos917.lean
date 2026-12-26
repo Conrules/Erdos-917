@@ -157,3 +157,10 @@ import Erdos917.Cases3800Part06
 import Erdos917.Cases3800Part07
 import Erdos917.Cases3800Part08
 import Erdos917.Cases3800Total
+import Erdos917.RealAccounts
+import Erdos917.GraphAccounts
+import Erdos917.FromTriangle
+import Erdos917.BoundedAccounts
+import Erdos917.AccountEntries
+import Erdos917.ProgramTransfer
+import Erdos917.Density3100

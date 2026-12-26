@@ -2,18 +2,19 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
-## A bound of 0.3159
+## A bound of 0.31
 
-[Density3159](Erdos917/Density3159.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
+[Density3100](Erdos917/Density3100.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
 
-$$|E(G)| < (0.3159+\varepsilon)n^2.$$
+$$|E(G)| < (0.31+\varepsilon)n^2.$$
 
-The declarations `density_3159` and `strict_density_3159` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.0659$. No claim about priority or the best known bound is made.
+The declarations `density_31` and `strict_density_31` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.06$. No claim about priority or the best known bound is made.
 
-* [CoupledTrim](Erdos917/CoupledTrim.lean) retains a spanning graph $F$ at arbitrarily small quadratic cost. When both retained neighborhoods are non-bipartite in $G$, the ends of a retained edge can be assigned distinct omitted colors in every five-coloring after its deletion.
-* [CoupledCost](Erdos917/CoupledCost.lean) proves that every retained four-clique has $3\sum_i(n-d_F(v_i))+z+24\ge 5n$, where $z$ counts the vertices missing all four anchors. The proof uses two rounds of private neighbors and compatible lists coming from anchor-edge deletions.
-* [Nested](Erdos917/Nested.lean) chooses a triangle by successively minimizing the shifted missing degree. [ShoreDegree](Erdos917/ShoreDegree.lean) uses the opposite endpoint's cost to pay for internal edges. [Exterior](Erdos917/Exterior.lean) counts additional missing pairs to external witnesses.
-* [CoupledTotal](Erdos917/CoupledTotal.lean) takes account of vertices missing all three anchors in both the four-clique correction and the total size of the three shores. An [exact cubic certificate](Erdos917/CoupledCubic.lean) yields $2|E(F)|\le 0.6318n^2+4n$. The proof uses no external numerical certificate.
+* [CoupledTrim](Erdos917/CoupledTrim.lean) retains a spanning graph $F$ at arbitrarily small quadratic cost. [CoupledCost](Erdos917/CoupledCost.lean) bounds the missing degrees around a retained four-clique.
+* [ShoreInteractions](Erdos917/ShoreInteractions.lean) keeps the two directional bounds on missing pairs between the three shores. [ShiftedShore](Erdos917/ShiftedShore.lean) uses the overlap of the two opposite anchors to charge internal edges.
+* [FromTriangle](Erdos917/FromTriangle.lean) constructs the data for a greedy triangle. [ProgramTransfer](Erdos917/ProgramTransfer.lean) proves that these data satisfy every rule used by the scalar proof.
+* [Cases3800Total](Erdos917/Cases3800Total.lean) joins 106 cases. Each case supplies integer weights and squares in Lean. [CheckedForms](Erdos917/CheckedForms.lean) controls the rounding error using proved bounds for the coefficients. The kernel checks all arithmetic without running an external solver. This gives $2|E(F)|\le 0.62n^2+4n$.
+* [Density3159](Erdos917/Density3159.lean) gives the previous coefficient 0.3159 via a shorter cubic argument.
 
 ## An earlier bound of 80/243
 
@@ -237,6 +238,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cases3800Part07](Erdos917/Cases3800Part07.lean) checks leaves 86 through 103 of the quadratic certificate.
 * [Cases3800Part08](Erdos917/Cases3800Part08.lean) checks leaves 104 through 105 of the quadratic certificate.
 * [Cases3800Total](Erdos917/Cases3800Total.lean) assembles the 106 leaves into the scalar inequality at 0.38.
+* [RealAccounts](Erdos917/RealAccounts.lean) specifies the numerical data and proves the implication for rational test points.
+* [GraphAccounts](Erdos917/GraphAccounts.lean) supplies the single-shore and pair inequalities in the scalar formulation.
+* [BoundedAccounts](Erdos917/BoundedAccounts.lean) checks the ranges of all 24 quantities used by the residual estimate.
+* [AccountEntries](Erdos917/AccountEntries.lean) identifies the program variables and proves its conditional payment rule.
+* [ProgramTransfer](Erdos917/ProgramTransfer.lean) transfers a bound from the quadratic system to the finite retained graph.
+* [Density3100](Erdos917/Density3100.lean) proves the asymptotic upper bound of 0.31 for six-critical graphs.
 
 ## Verification
 

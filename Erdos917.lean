@@ -45,3 +45,8 @@ import Erdos917.Lack
 import Erdos917.SideSum
 import Erdos917.Reciprocal
 import Erdos917.LocalCost
+import Erdos917.PairSum
+import Erdos917.ArcCount
+import Erdos917.Mass
+import Erdos917.Slack
+import Erdos917.Third

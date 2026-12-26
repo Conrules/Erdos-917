@@ -13,6 +13,8 @@ $$
 
 Here $d_G(x,T)$ counts neighbors of $x$ in $T$. The same $F$ works for all choices of $ab$ and $T$.
 
+The [finite density identity](Erdos917/Slack.lean) then gives $3|E(F)|\le n(n+1)$. Restoring the removed edges yields a preliminary [global upper bound](Erdos917/Third.lean) of $(1/3+o(1))n^2$, including for edge-critical graphs with isolated vertices. This is weaker than the conjectured quarter bound.
+
 ## Rectangle bound
 
 Let a bipartite graph have shore sizes $a,b$ and $l,r$ witness sets on those shores. An edge is certified if it is a bridge in the rectangle induced by some pair of witness sets. Write $M$ for the number of missing pairs and $m$ for the number of uncertified edges. A set of points is private if each of its points is singled out by a witness set meeting it in just that point. Let $u,v$ bound the private set sizes on the two shores.
@@ -85,6 +87,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [SideSum](Erdos917/SideSum.lean) bounds the reciprocal mass of each bipartite component by its relative size.
 * [Reciprocal](Erdos917/Reciprocal.lean) removes the bipartiteness assumption by combining the inequalities for all one-point deletions.
 * [LocalCost](Erdos917/LocalCost.lean) proves the reciprocal bound using both global and local missing degrees.
+* [PairSum](Erdos917/PairSum.lean) uses reversal of ordered pairs to estimate sums of weight ratios.
+* [ArcCount](Erdos917/ArcCount.lean) relates oriented edges to the usual graph edge count and sums inequalities over all orientations.
+* [Mass](Erdos917/Mass.lean) converts a reciprocal bound on links into endpoint inequalities.
+* [Slack](Erdos917/Slack.lean) decomposes the density gap into three nonnegative terms.
+* [Third](Erdos917/Third.lean) proves a preliminary one-third bound under edge criticality alone and specializes it to the vertex-and-edge formulation.
 
 ## Verification
 

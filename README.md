@@ -161,6 +161,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [FrameCapacity](Erdos917/FrameCapacity.lean) bounds the number of missing labels that a single vertex can serve.
 * [FramePoint](Erdos917/FramePoint.lean) charges each vertex according to its list of missing anchors.
 * [FrameDegree](Erdos917/FrameDegree.lean) bounds the missing degree sum for a clique with five or six retained edges.
+* [Lock](Erdos917/Lock.lean) forces one of the two missing labels when the vertex sees a large cell of the other label.
+* [LockStable](Erdos917/LockStable.lean) uses a third deletion to rule out an edge between vertices forced to the same label.
+* [Spare](Erdos917/Spare.lean) gives private neighbors for these additional targets.
+* [Ports](Erdos917/Ports.lean) shows that a fixed witness can be private at no more than two centers per forced label.
+* [Relay](Erdos917/Relay.lean) counts the second witnesses at both centers simultaneously.
+* [SecondCost](Erdos917/SecondCost.lean) proves a missing degree sum of at least (8n − 44)/5 on every retained four-clique.
 
 ## Verification
 

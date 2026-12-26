@@ -264,3 +264,17 @@ import Erdos917
 #print axioms Erdos917.FourFrame.degree_cost
 #print axioms Erdos917.two_center_cost
 #print axioms Erdos917.four_center_cost
+#print axioms Erdos917.Locked.out
+#print axioms Erdos917.FourFrame.lock_color
+#print axioms Erdos917.FourFrame.lock_other
+#print axioms Erdos917.FourFrame.lock_stable
+#print axioms Erdos917.FourFrame.lock_single
+#print axioms Erdos917.FourFrame.spare_mem
+#print axioms Erdos917.FourFrame.next_private
+#print axioms Erdos917.Locked.visible_two
+#print axioms Erdos917.ports_bound
+#print axioms Erdos917.FourFrame.ports_injection
+#print axioms Erdos917.FourFrame.lock_count
+#print axioms Erdos917.FourFrame.spare_total
+#print axioms Erdos917.FourFrame.lock_point
+#print axioms Erdos917.retained_four_cost

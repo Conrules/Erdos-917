@@ -89,3 +89,9 @@ import Erdos917.Cells
 import Erdos917.FrameCapacity
 import Erdos917.FramePoint
 import Erdos917.FrameDegree
+import Erdos917.Lock
+import Erdos917.LockStable
+import Erdos917.Spare
+import Erdos917.Ports
+import Erdos917.Relay
+import Erdos917.SecondCost

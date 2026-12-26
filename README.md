@@ -106,6 +106,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cover](Erdos917/Cover.lean) uses either the two cover numbers or their independent complements to force missing cross pairs.
 * [Shore](Erdos917/Shore.lean) counts pair overlaps and attaches three disjoint shores to a retained triangle.
 * [TriangleLoss](Erdos917/TriangleLoss.lean) forces a product loss at two of the three anchors, with arbitrary admissible thresholds.
+* [Deviation](Erdos917/Deviation.lean) bounds the total degree deviation and edge error together.
+* [Overlap](Erdos917/Overlap.lean) counts the same edge and common nonneighbor in two orders, with arbitrary weights.
+* [Score](Erdos917/Score.lean) charges the unweighted overlaps and degree deviation to the density deficit.
 
 ## Verification
 

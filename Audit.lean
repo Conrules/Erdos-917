@@ -170,3 +170,14 @@ import Erdos917
 #print axioms Erdos917.Narrow.pair_loss
 #print axioms Erdos917.Narrow.triangle_loss
 #print axioms Erdos917.Narrow.two_rows
+#print axioms Erdos917.deviation_sum
+#print axioms Erdos917.ReciprocalLinks.mass_error
+#print axioms Erdos917.ReciprocalLinks.deviation_budget
+#print axioms Erdos917.insideArcs_le
+#print axioms Erdos917.overlap_double
+#print axioms Erdos917.rowLoss_total
+#print axioms Erdos917.ReciprocalLinks.edge_overlap
+#print axioms Erdos917.ReciprocalLinks.weighted_inside
+#print axioms Erdos917.remove_reciprocal
+#print axioms Erdos917.inside_unweight
+#print axioms Erdos917.ReciprocalLinks.score_bound

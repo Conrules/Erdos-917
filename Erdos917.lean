@@ -56,3 +56,6 @@ import Erdos917.Holes
 import Erdos917.Cover
 import Erdos917.Shore
 import Erdos917.TriangleLoss
+import Erdos917.Deviation
+import Erdos917.Overlap
+import Erdos917.Score

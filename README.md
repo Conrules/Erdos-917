@@ -6,6 +6,7 @@
 
 * [Critical](Erdos917/Critical.lean) works with mathlib's `SimpleGraph`. For a graph of chromatic number $k+1$ whose every edge deletion is $k$-colorable, every such coloring identifies the deleted endpoints. Each endpoint has a neighbor of every color in the original graph. The module also assembles the witnesses simultaneously for all ordered edges. The definition permits isolated vertices.
 * [Bridge](Erdos917/Bridge.lean) derives a bridge in a bipartite trace graph from an anchor triangle and six-criticality. A cut certificate excludes alternating bypasses of arbitrary length, including four-cycles.
+* [BridgeCount](Erdos917/BridgeCount.lean) proves a finite bound by linear algebra over $\mathbb Q$. With one representative per witness set, the number of certified targets avoiding their two representatives is at most the sum of three counts of missing cross pairs. Repeated representatives are allowed.
 
 ## Verification
 

@@ -9,3 +9,4 @@ import Erdos917
 #print axioms Erdos917.Bridge.noRectangle
 #print axioms Erdos917.ProperOff.bridge
 #print axioms Erdos917.EdgeCritical.anchorBridge
+#print axioms Erdos917.bridgeCount

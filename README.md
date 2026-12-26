@@ -205,6 +205,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Coupled](Erdos917/Coupled.lean) obtains distinct omitted colors for a deletion map when both retained neighborhoods are non-bipartite in the original graph.
 * [CoupledBuild](Erdos917/CoupledBuild.lean) constructs the simultaneous spanning subgraph by removing five exceptional sets.
 * [CoupledTrim](Erdos917/CoupledTrim.lean) proves the stronger uniform approximation theorem with different omitted colors at opposite non-bipartite ends.
+* [FourColors](Erdos917/FourColors.lean) uses the two omitted colors and the two unchanged anchor colors as four representatives.
+* [AnchorLists](Erdos917/AnchorLists.lean) produces list colorings on the union of neighborhoods of the two anchors. It determines all visible locked vertices.
+* [UsedSpare](Erdos917/UsedSpare.lean) counts a spare label only when some center can use it to witness a locked vertex.
+* [SpareLimit](Erdos917/SpareLimit.lean) finds a label that cannot have been used for either of two successive private-neighbor assignments.
+* [CoupledCost](Erdos917/CoupledCost.lean) proves $5n\le 3\sum_i (n-d_F(v_i))+z+24$ on each retained four-clique, where $z$ counts vertices missing all four anchors.
+* [CoupledTriangle](Erdos917/CoupledTriangle.lean) bounds the correction by the number of vertices missing all three anchors and credits them in the total shore size.
 
 ## Verification
 

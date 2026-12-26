@@ -123,3 +123,9 @@ import Erdos917.HeavyRows
 import Erdos917.Coupled
 import Erdos917.CoupledBuild
 import Erdos917.CoupledTrim
+import Erdos917.FourColors
+import Erdos917.AnchorLists
+import Erdos917.UsedSpare
+import Erdos917.SpareLimit
+import Erdos917.CoupledCost
+import Erdos917.CoupledTriangle

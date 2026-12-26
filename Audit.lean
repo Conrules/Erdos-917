@@ -10,3 +10,5 @@ import Erdos917
 #print axioms Erdos917.ProperOff.bridge
 #print axioms Erdos917.EdgeCritical.anchorBridge
 #print axioms Erdos917.bridgeCount
+#print axioms Erdos917.privateSelection
+#print axioms Erdos917.PrivateBound.short_card

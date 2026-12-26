@@ -137,3 +137,6 @@ import Erdos917.CoupledTransfer
 import Erdos917.Density3159
 import Erdos917.ShoreData
 import Erdos917.ShoreInteractions
+import Erdos917.TriangleCounts
+import Erdos917.ShiftedShore
+import Erdos917.ShiftedGreedy

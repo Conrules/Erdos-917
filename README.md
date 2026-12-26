@@ -217,6 +217,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Density3159](Erdos917/Density3159.lean) proves the unconditional asymptotic upper bound 0.3159, including the formulation allowing isolated vertices.
 * [ShoreData](Erdos917/ShoreData.lean) combines a cover size, a rank term and a bound on independent targets in a single shore.
 * [ShoreInteractions](Erdos917/ShoreInteractions.lean) keeps both directions of the matching and rank estimates on pairs of shores.
+* [TriangleCounts](Erdos917/TriangleCounts.lean) gives exact pair, shore and triple counts with the size parameter shifted by two.
+* [ShiftedShore](Erdos917/ShiftedShore.lean) keeps the pair overlap in the cost of internal edges and combines the external and common-neighborhood charges.
+* [ShiftedGreedy](Erdos917/ShiftedGreedy.lean) recovers the contribution from the overlap of the first two greedy anchors.
 
 ## Verification
 

@@ -111,3 +111,11 @@ import Erdos917
 #print axioms Erdos917.TwoOn.link_independent
 #print axioms Erdos917.TwoOff.erase
 #print axioms Erdos917.Narrow.common
+#print axioms Erdos917.Linked.avoid_one
+#print axioms Erdos917.BinaryOn.parity
+#print axioms Erdos917.TwoOff.blocks
+#print axioms Erdos917.Blocks.misses
+#print axioms Erdos917.Blocks.unique
+#print axioms Erdos917.lack_antitone
+#print axioms Erdos917.lack_pos
+#print axioms Erdos917.TwoOff.side_bound

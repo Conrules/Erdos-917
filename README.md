@@ -68,6 +68,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Narrow](Erdos917/Narrow.lean) cuts off rare color classes at centers with two or fewer frequent colors.
 * [NarrowTrim](Erdos917/NarrowTrim.lean) produces one spanning subgraph simultaneously controlling every retained edge and all deletion maps, at an arbitrarily small quadratic loss.
 * [Common](Erdos917/Common.lean) gives the independent or two-color alternatives on every common neighborhood of a retained edge.
+* [Linked](Erdos917/Linked.lean) proves that two vertices cannot each separate the other from an observer.
+* [Blockers](Erdos917/Blockers.lean) proves that distinct vertices on one side require distinct blockers, including at cut vertices.
+* [Lack](Erdos917/Lack.lean) gives the corresponding pointwise nonneighbor count.
 
 ## Verification
 

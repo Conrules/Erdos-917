@@ -39,3 +39,6 @@ import Erdos917.PinCount
 import Erdos917.Narrow
 import Erdos917.NarrowTrim
 import Erdos917.Common
+import Erdos917.Linked
+import Erdos917.Blockers
+import Erdos917.Lack

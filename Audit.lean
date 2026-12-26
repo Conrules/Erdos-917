@@ -228,3 +228,10 @@ import Erdos917
 #print axioms Erdos917.Anchors.additive_cover
 #print axioms Erdos917.Anchors.cover_product
 #print axioms Erdos917.Anchors.four_holes
+#print axioms Erdos917.crossLoss_budget
+#print axioms Erdos917.crossLoss_sum
+#print axioms Erdos917.Narrow.cross_product
+#print axioms Erdos917.Narrow.wing_linear
+#print axioms Erdos917.Narrow.wing_total
+#print axioms Erdos917.Narrow.edge_product
+#print axioms Erdos917.Narrow.edge_line

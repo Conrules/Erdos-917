@@ -133,6 +133,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Quiet](Erdos917/Quiet.lean) counts how many vertices see no edge on the opposite shore.
 * [Bills](Erdos917/Bills.lean) selects disjoint missing pairs from two cover matchings.
 * [Additive](Erdos917/Additive.lean) adds the two matching counts to the rank product, using only rational weights.
+* [Wing](Erdos917/Wing.lean) separates the cost of an edge's two exclusive neighborhoods from the common-neighbor sum.
+* [WingLinear](Erdos917/WingLinear.lean) sums the triangle constraints over all possible third vertices of a fixed edge.
+* [EdgeLoss](Erdos917/EdgeLoss.lean) derives a two-vertex product obstruction and linear lower supports.
 
 ## Verification
 

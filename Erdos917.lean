@@ -74,3 +74,6 @@ import Erdos917.Charge
 import Erdos917.Quiet
 import Erdos917.Bills
 import Erdos917.Additive
+import Erdos917.Wing
+import Erdos917.WingLinear
+import Erdos917.EdgeLoss

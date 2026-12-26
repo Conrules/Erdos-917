@@ -251,3 +251,16 @@ import Erdos917
 #print axioms Erdos917.Narrow.arcs_160_243
 #print axioms Erdos917.density_80_243
 #print axioms Erdos917.strict_density_80_243
+#print axioms Erdos917.frame_of_two
+#print axioms Erdos917.FourFrame.palette
+#print axioms Erdos917.FourFrame.fixed
+#print axioms Erdos917.FourFrame.private_cell
+#print axioms Erdos917.FourFrame.cell_count
+#print axioms Erdos917.FourFrame.capacity
+#print axioms Erdos917.FourFrame.blank_unique
+#print axioms Erdos917.FourFrame.single_label
+#print axioms Erdos917.FourFrame.point_cost
+#print axioms Erdos917.FourFrame.serves_total
+#print axioms Erdos917.FourFrame.degree_cost
+#print axioms Erdos917.two_center_cost
+#print axioms Erdos917.four_center_cost

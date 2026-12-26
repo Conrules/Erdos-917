@@ -156,6 +156,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Endpoint](Erdos917/Endpoint.lean) sums the edge constraints with penalties at both endpoints.
 * [WeightedBudget](Erdos917/WeightedBudget.lean) deduces a finite upper bound for the number of retained arcs.
 * [Density80](Erdos917/Density80.lean) proves the asymptotic upper bound with coefficient 80/243.
+* [Frame](Erdos917/Frame.lean) fixes the colors at a four-clique when at least two anchors retain all three incident clique edges.
+* [Cells](Erdos917/Cells.lean) selects private neighbors for vertices seeing all but one anchor.
+* [FrameCapacity](Erdos917/FrameCapacity.lean) bounds the number of missing labels that a single vertex can serve.
+* [FramePoint](Erdos917/FramePoint.lean) charges each vertex according to its list of missing anchors.
+* [FrameDegree](Erdos917/FrameDegree.lean) bounds the missing degree sum for a clique with five or six retained edges.
 
 ## Verification
 

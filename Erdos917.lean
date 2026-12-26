@@ -84,3 +84,8 @@ import Erdos917.DistanceCost
 import Erdos917.Endpoint
 import Erdos917.WeightedBudget
 import Erdos917.Density80
+import Erdos917.Frame
+import Erdos917.Cells
+import Erdos917.FrameCapacity
+import Erdos917.FramePoint
+import Erdos917.FrameDegree

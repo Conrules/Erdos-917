@@ -21,6 +21,8 @@ An empty shore contributes zero. This is a local estimate. A global extremal bou
 
 For $t\ge 1$ the order is between $1024t^2$ and $1824t^2$. In a family of ordered triangles with color pattern $(1,2,0,0,2,1)$, every pair of positions has at least $32t^2$ completions. The sum of the first two degrees is at least $2048t^2$ throughout. Thus the proposed test fails for $\delta=1/128$.
 
+The stronger result [robustTriangleCounterexample](Erdos917/AllColors.lean) fixes the graph first and works for every subsequent choice of the coloring and deletion maps. The tolerance in this version is $10^{-9}$. The same graphs also disprove a [proposed induced minimum-degree bound](Erdos917/Inside.lean).
+
 The conditional implication proved in R3 remains valid. These graphs address the extra local hypothesis and do not refute the original edge-density conjecture.
 
 ## Checked results
@@ -56,6 +58,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Fibers](Erdos917/Fibers.lean) counts all three fibers of the ordered triangle family and gives two degree lower bounds.
 * [Family](Erdos917/Family.lean) constructs an unbounded family of strict six-critical graphs with explicit sizes of the three parts.
 * [TriangleTest](Erdos917/TriangleTest.lean) proves `triangleCounterexample` for arbitrarily large orders and `not_orderedTriangleHypothesis`.
+* [Inside](Erdos917/Inside.lean) disproves the [induced low-degree proposal R2.H1.R1.H2](https://github.com/lefttosolve2/open-math-agents/pull/280409/files) by taking a balanced subset of the three parts.
+* [Prune](Erdos917/Prune.lean) maximizes a finite-set score to obtain a single color class with large fibers for several projections at once.
+* [AllColors](Erdos917/AllColors.lean) strengthens the ordered triangle counterexample to arbitrary choices of the coloring and deletion maps, with tolerance $10^{-9}$.
 
 ## Verification
 

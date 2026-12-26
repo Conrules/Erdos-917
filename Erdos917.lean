@@ -29,3 +29,6 @@ import Erdos917.TripleColors
 import Erdos917.Fibers
 import Erdos917.Family
 import Erdos917.TriangleTest
+import Erdos917.Inside
+import Erdos917.Prune
+import Erdos917.AllColors

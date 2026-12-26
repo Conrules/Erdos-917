@@ -87,3 +87,10 @@ import Erdos917
 #print axioms Erdos917.Triple.fails_test
 #print axioms Erdos917.triangleCounterexample
 #print axioms Erdos917.not_orderedTriangleHypothesis
+#print axioms Erdos917.Triple.denseSubset
+#print axioms Erdos917.not_inducedDegreeHypothesis
+#print axioms Erdos917.prune
+#print axioms Erdos917.monochromePrune
+#print axioms Erdos917.Triple.triangleCount
+#print axioms Erdos917.Triple.allLabels
+#print axioms Erdos917.robustTriangleCounterexample

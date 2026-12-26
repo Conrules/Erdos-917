@@ -152,3 +152,12 @@ import Erdos917
 #print axioms Erdos917.Narrow.edge_bound
 #print axioms Erdos917.oneThird
 #print axioms Erdos917.strict_oneThird
+#print axioms Erdos917.Bridge.zero_flow
+#print axioms Erdos917.nullRows.lower
+#print axioms Erdos917.nullity_product
+#print axioms Erdos917.witness_product
+#print axioms Erdos917.holes_mono
+#print axioms Erdos917.holes_reverse
+#print axioms Erdos917.holes_across
+#print axioms Erdos917.blockers_outside
+#print axioms Erdos917.Anchors.holes

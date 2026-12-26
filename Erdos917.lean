@@ -50,3 +50,6 @@ import Erdos917.ArcCount
 import Erdos917.Mass
 import Erdos917.Slack
 import Erdos917.Third
+import Erdos917.Flow
+import Erdos917.Nullity
+import Erdos917.Holes

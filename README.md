@@ -28,6 +28,14 @@ $$
 
 An empty shore contributes zero. This is a local estimate. A global extremal bound still requires control of the witness sets and of how the rectangles fit together.
 
+When every edge is certified, [nullity_product](Erdos917/Nullity.lean) gives a second bound without private sets. If $P,Q$ are the two witness incidence matrices with points indexing columns, then
+
+$$
+M\;\ge\;\dim\ker P\cdot\dim\ker Q\;\ge\;(a-l)_+(b-r)_+.
+$$
+
+The proof works over the rationals. A matrix with all columns in $\ker P$ and all rows in $\ker Q$ is determined by its entries on the missing pairs. Subtracting two matrices with those entries identical gives zero flow across the cut isolating each certified edge.
+
 ## A counterexample to an auxiliary hypothesis
 
 [TriangleTest](Erdos917/TriangleTest.lean) disproves the [ordered triangle hypothesis R3.H1](https://github.com/lefttosolve2/open-math-agents/blob/efa65011918a30565e3afcf9e2b2f982f4db8e89/reductions/Erdos917.erdos_917.parts.ii.R3.lean#L31-L46). The construction uses a square grid, two other vertex sets, and five path constraints. Taking a minimal obstruction preserves every edge between distinct parts. Both vertex and edge deletions lower the chromatic number.
@@ -92,6 +100,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Mass](Erdos917/Mass.lean) converts a reciprocal bound on links into endpoint inequalities.
 * [Slack](Erdos917/Slack.lean) decomposes the density gap into three nonnegative terms.
 * [Third](Erdos917/Third.lean) proves a preliminary one-third bound under edge criticality alone and specializes it to the vertex-and-edge formulation.
+* [Flow](Erdos917/Flow.lean) shows that a matrix with zero row and column sums in a box vanishes on each bridge of its support there.
+* [Nullity](Erdos917/Nullity.lean) bounds the product of the two witness nullities by the number of missing cross pairs.
+* [Holes](Erdos917/Holes.lean) applies the rank bound to independent shores, with no assumption on induced matching size.
 
 ## Verification
 

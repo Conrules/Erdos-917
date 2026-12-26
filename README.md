@@ -263,6 +263,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cases3850Part07](Erdos917/Cases3850Part07.lean) checks leaves 104 through 114 of the quadratic certificate.
 * [Cases3850Part08](Erdos917/Cases3850Part08.lean) checks leaves 115 through 121 of the quadratic certificate.
 * [Density3075](Erdos917/Density3075.lean) proves the upper bound with coefficient 0.3075 for both criticality conventions.
+* [Contact](Erdos917/Contact.lean) counts all original neighbors of a triple common set, including private witnesses on discarded edges.
+* [ContactColors](Erdos917/ContactColors.lean) uses one deletion coloring to exclude a contact serving two opposite shores.
+* [ContactService](Erdos917/ContactService.lean) counts the exterior witnesses of the reached part of each shore.
+* [ContactPoint](Erdos917/ContactPoint.lean) charges the union of the three contact neighborhoods according to the visible anchors.
+* [ContactCost](Erdos917/ContactCost.lean) bounds the cost of every triple common neighbor in two ways using original edges.
 
 ## Verification
 

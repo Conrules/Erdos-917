@@ -182,3 +182,8 @@ import Erdos917.Cases3850Part07
 import Erdos917.Cases3850Part08
 import Erdos917.Cases3850Total
 import Erdos917.Density3075
+import Erdos917.Contact
+import Erdos917.ContactColors
+import Erdos917.ContactService
+import Erdos917.ContactPoint
+import Erdos917.ContactCost

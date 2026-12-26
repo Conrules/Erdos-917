@@ -17,3 +17,9 @@ import Erdos917
 #print axioms Erdos917.exists_balanced
 #print axioms Erdos917.Balanced.total
 #print axioms Erdos917.Balanced.support
+#print axioms Erdos917.missing_eq_sum
+#print axioms Erdos917.sum_augment
+#print axioms Erdos917.missing_augment
+#print axioms Erdos917.sum_missing_augment
+#print axioms Erdos917.collision_le_one
+#print axioms Erdos917.sampledBridges

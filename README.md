@@ -483,6 +483,27 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cases3945Total](Erdos917/Cases3945Total.lean) combines 6,141 leaves at target 3945.
 * [Density30275](Erdos917/Density30275.lean) proves the bound of 0.30275 for edge-critical six-chromatic graphs.
 * [Extremal30275](Erdos917/Extremal30275.lean) bounds both extremal densities between 1/4 and 0.30275 in the limit.
+* [Concentrate](Erdos917/Concentrate.lean) shows how the penalized weighted arc count changes when mass moves across a nonedge.
+* [CliqueReduction](Erdos917/CliqueReduction.lean) reduces the weighted maximum to complete supports.
+* [CliquePrices](Erdos917/CliquePrices.lean) bounds the score of a pair or triple using edge and triangle charges.
+* [CliqueBound](Erdos917/CliqueBound.lean) proves the quadratic estimate under the three local pricing hypotheses.
+* [WeightedArcs](Erdos917/WeightedArcs.lean) applies the weighted estimate to ordinary arcs in a retained neighborhood.
+* [PricedInternal](Erdos917/PricedInternal.lean) uses the uniform triangle gap and the four-clique estimate to bound internal arcs.
+* [CliquePlacement](Erdos917/CliquePlacement.lean) prices the residual union of two classes using clique concentration.
+* [CliqueSet](Erdos917/CliqueSet.lean) proves the two opposite orientations of the clique estimate.
+* [AfterFlow](Erdos917/AfterFlow.lean) prices truncated neighbor counts after removing matched vertices.
+* [AfterSet](Erdos917/AfterSet.lean) obtains both truncated estimates for the same triangle and matching data.
+* [CancelSide](Erdos917/CancelSide.lean) cancels the internal arc variable at the exact multiplier 7/2.
+* [CancelProgram](Erdos917/CancelProgram.lean) records the resulting quadratic inequalities in the original shore coordinates.
+* [MatchedTriangle](Erdos917/MatchedTriangle.lean) retains all three cover witnesses at a minimum-cost triangle.
+* [FloorPool](Erdos917/FloorPool.lean) reserves the full excess outside the three shores and common neighborhood.
+* [FloorBatch](Erdos917/FloorBatch.lean) charges one exterior private matching and an internal cover matching simultaneously.
+* [FloorJoint](Erdos917/FloorJoint.lean) realizes the three charges using the same graph data.
+* [FloorRates](Erdos917/FloorRates.lean) gives three simultaneous upper bounds on the exterior reserve.
+* [ChosenPayments](Erdos917/ChosenPayments.lean) transfers the exterior charges to nine additional integer rows.
+* [Cases769Setup](Erdos917/Cases769Setup.lean) sets the parameters for the minimum-triangle bound of 0.769.
+* [Cases769Total](Erdos917/Cases769Total.lean) combines all 679 certificate leaves for the minimum-triangle bound.
+* [Triangle769](Erdos917/Triangle769.lean) proves the uniform cost gap of 0.769 for every retained triangle under the low-cost hypothesis.
 
 ## Verification
 

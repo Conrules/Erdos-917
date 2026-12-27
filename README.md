@@ -588,6 +588,21 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [RootedMatching](Erdos917/RootedMatching.lean) specializes the finite estimate to induced matchings.
 * [RootedLimit](Erdos917/RootedLimit.lean) proves the asymptotic quarter upper bound if the induced matching number is $o(\sqrt n)$.
 * [RootedExceptions](Erdos917/RootedExceptions.lean) forces many large private sets at every vertex of near-maximum degree in a graph exceeding the quarter bound by a fixed proportion.
+* [RootedWidth](Erdos917/RootedWidth.lean) defines the maximum size of a private set and proves attainment.
+* [RootedCharge](Erdos917/RootedCharge.lean) normalizes each common degree using its own private set size.
+* [RootedRow](Erdos917/RootedRow.lean) bounds a sum with inverse products of local private set sizes.
+* [RootedLow](Erdos917/RootedLow.lean) controls the sum of squared common degrees in each row with a small product.
+* [RootedProducts](Erdos917/RootedProducts.lean) bounds the number of small products in a neighborhood by a cubic inequality.
+* [RootedTriangles](Erdos917/RootedTriangles.lean) counts ordered triangles with each choice of root.
+* [RootedLower](Erdos917/RootedLower.lean) derives the triangle lower bound from the average degree.
+* [RootedScores](Erdos917/RootedScores.lean) tests all three products in a triangle.
+* [RootedAbundant](Erdos917/RootedAbundant.lean) forces at least $2\varepsilon n |E(F)|$ ordered triangles passing all three tests at threshold $\varepsilon^3 n$ whenever $|E(F)|\ge (1/4+\varepsilon)n^2$.
+* [RootedWitness](Erdos917/RootedWitness.lean) extracts three private sets, one in each common neighborhood, with explicit lower bounds on all three products.
+* [RootedPalette](Erdos917/RootedPalette.lean) bounds the number of ordered color pairs by twelve after deleting one edge.
+* [RootedCell](Erdos917/RootedCell.lean) extracts a matching from a single color pair.
+* [RootedAnchored](Erdos917/RootedAnchored.lean) places one side of an induced matching inside the given common neighborhood.
+* [RootedTriple](Erdos917/RootedTriple.lean) converts all three product inequalities into statements about induced matchings.
+* [RootedPairBound](Erdos917/RootedPairBound.lean) gives the quarter bound when the second largest of the three induced matching sizes is uniformly $o(\sqrt n)$ over all triangles. A matching only has to place one side in the designated link.
 
 ## Verification
 

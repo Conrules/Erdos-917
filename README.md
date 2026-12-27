@@ -310,6 +310,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [EdgeDeficit](Erdos917/EdgeDeficit.lean) shows that a large deficit forces both many internal edges and many lost vertices.
 * [SparseFamilies](Erdos917/SparseFamilies.lean) bounds the number of exceptional edges indexed on one side of an arbitrary cut.
 * [UniformEdgeCost](Erdos917/UniformEdgeCost.lean) places both endpoints of every exceptional edge inside one small set. The estimate holds on original edges regardless of the later trimming.
+* [Screened](Erdos917/Screened.lean) removes the exceptional incidences while preserving the two omitted colors.
+* [LinkCap](Erdos917/LinkCap.lean) bounds the retained common neighborhood of every original edge in terms of the minimum shifted missing degree.
+* [SparseSubsets](Erdos917/SparseSubsets.lean) counts ordered missing pairs in a subset and in a subset seen by a single vertex.
+* [PrivateBatch](Erdos917/PrivateBatch.lean) selects distinct external witnesses and keeps their matched targets.
+* [BatchPrice](Erdos917/BatchPrice.lean) counts common nonneighbors on both sides of a private matching of original edges.
 
 ## Verification
 

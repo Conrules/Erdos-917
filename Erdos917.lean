@@ -259,3 +259,8 @@ import Erdos917.EdgePinCount
 import Erdos917.EdgeDeficit
 import Erdos917.SparseFamilies
 import Erdos917.UniformEdgeCost
+import Erdos917.Screened
+import Erdos917.LinkCap
+import Erdos917.SparseSubsets
+import Erdos917.PrivateBatch
+import Erdos917.BatchPrice

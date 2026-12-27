@@ -291,6 +291,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Unmatched](Erdos917/Unmatched.lean) reserves the charge on matched pairs before counting the unmatched part of an independent set.
 * [UnmatchedCharge](Erdos917/UnmatchedCharge.lean) charges unmatched observers of a retained edge using their private neighbors.
 * [DegreeEstimates](Erdos917/DegreeEstimates.lean) gives two quadratic upper bounds for the demand of a shore at every nonnegative slope.
+* [IdleRows](Erdos917/IdleRows.lean) counts missing pairs to exterior vertices that see no reached targets, separately from private witnesses.
+* [IdlePrice](Erdos917/IdlePrice.lean) bounds both factors of the exterior rectangle at the same common neighbor.
+* [VariableExterior](Erdos917/VariableExterior.lean) keeps one internal arc allowance valid for every exterior payment, including on small shores.
+* [ContactLoss](Erdos917/ContactLoss.lean) bounds the two total losses across all three shores.
+* [RectanglePrice](Erdos917/RectanglePrice.lean) charges the two losses with independent prices and keeps the lost common neighbors in the shore inequality.
+* [LossSide](Erdos917/LossSide.lean) retains the internal arc count and both losses in the quadratic shore constraints.
 
 ## Verification
 

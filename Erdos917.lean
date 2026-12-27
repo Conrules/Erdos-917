@@ -240,3 +240,9 @@ import Erdos917.ObserverCost
 import Erdos917.Unmatched
 import Erdos917.UnmatchedCharge
 import Erdos917.DegreeEstimates
+import Erdos917.IdleRows
+import Erdos917.IdlePrice
+import Erdos917.VariableExterior
+import Erdos917.ContactLoss
+import Erdos917.RectanglePrice
+import Erdos917.LossSide

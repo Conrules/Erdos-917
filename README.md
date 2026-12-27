@@ -442,6 +442,14 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cases3940Total](Erdos917/Cases3940Total.lean) combines 1,198 leaves at target 3940.
 * [Density303](Erdos917/Density303.lean) proves the bound of 0.303 for edge-critical six-chromatic graphs.
 * [Extremal303](Erdos917/Extremal303.lean) bounds both extremal densities between 1/4 and 0.303 in the limit.
+* [PrivateLink](Erdos917/PrivateLink.lean) excludes both sets of witnesses from the selected common neighborhood and bounds its cost.
+* [PrivateCap](Erdos917/PrivateCap.lean) combines the global cost with the price of all private edges in a batch.
+* [ExteriorBase](Erdos917/ExteriorBase.lean) pays for the third anchor exception in the exterior cost estimate.
+* [LinkAllowance](Erdos917/LinkAllowance.lean) eliminates the size of the chosen link and covers small shores.
+* [LinkShore](Erdos917/LinkShore.lean) combines the common neighborhood estimate with the matching discount.
+* [BatchGroup](Erdos917/BatchGroup.lean) counts common nonneighbors of disjoint private edges inside a larger set.
+* [InternalPrice](Erdos917/InternalPrice.lean) uses the triangle cost gap to bound internal edges in a neighborhood.
+* [GroupFlow](Erdos917/GroupFlow.lean) bounds the missing pairs that must fall within the union of three classes.
 
 ## Verification
 

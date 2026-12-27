@@ -343,6 +343,14 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [AvoidMatch](Erdos917/AvoidMatch.lean) chooses external targets disjoint from both endpoints of an internal cover matching.
 * [CombinedBatch](Erdos917/CombinedBatch.lean) charges the two matchings together, including the cases of shores of order at most two.
 * [DisjointBound](Erdos917/DisjointBound.lean) realizes the three strengthened private matching bounds on one triangle.
+* [TriangleFloor](Erdos917/TriangleFloor.lean) defines a common reference cost for an arbitrary triangle and bounds all coordinates.
+* [FloorBudget](Erdos917/FloorBudget.lean) bounds the three disjoint shores without a greedy order.
+* [FloorSide](Erdos917/FloorSide.lean) proves the matching and private witness charges relative to a common reference cost.
+* [UniformTriangle](Erdos917/UniformTriangle.lean) realizes the cost constraints whenever a retained triangle is too cheap.
+* [FloorRows](Erdos917/FloorRows.lean) encodes the arbitrary-triangle test with integer coefficients.
+* [UniformViews](Erdos917/UniformViews.lean) checks every row of this test against the graph inequalities.
+* [FloorCertificate](Erdos917/FloorCertificate.lean) provides a single integer certificate for the arbitrary-triangle test.
+* [TriangleGap](Erdos917/TriangleGap.lean) proves that the sum of the shifted costs of every retained triangle exceeds the global minimum by more than 0.711 times the shifted order, under the screened low-cost hypotheses.
 
 ## Verification
 

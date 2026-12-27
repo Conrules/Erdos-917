@@ -329,3 +329,11 @@ import Erdos917.Density3045
 import Erdos917.AvoidMatch
 import Erdos917.CombinedBatch
 import Erdos917.DisjointBound
+import Erdos917.TriangleFloor
+import Erdos917.FloorBudget
+import Erdos917.FloorSide
+import Erdos917.UniformTriangle
+import Erdos917.FloorRows
+import Erdos917.UniformViews
+import Erdos917.FloorCertificate
+import Erdos917.TriangleGap

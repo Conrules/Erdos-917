@@ -1409,3 +1409,8 @@ import Erdos917
 #print axioms Erdos917.Accounts.LocalFlow.mono
 #print axioms Erdos917.Accounts.local_flow
 #print axioms Erdos917.Accounts.flow_set
+#print axioms Erdos917.Accounts.ExtraView.capped_row
+#print axioms Erdos917.Accounts.ExtraView.capped_rows
+#print axioms Erdos917.Accounts.Linked.capped_valid
+#print axioms Erdos917.Accounts.capped_triangle
+#print axioms Erdos917.Accounts.capped_program_cost

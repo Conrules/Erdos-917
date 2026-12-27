@@ -740,3 +740,5 @@ import Erdos917.CappedFlow
 import Erdos917.TruncatedSum
 import Erdos917.ClassFlow
 import Erdos917.FlowSet
+import Erdos917.FlowProgram
+import Erdos917.FlowTransfer

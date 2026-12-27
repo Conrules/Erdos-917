@@ -465,6 +465,8 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [TruncatedSum](Erdos917/TruncatedSum.lean) sums the capped counts and bounds their cost before eliminating the count.
 * [ClassFlow](Erdos917/ClassFlow.lean) deducts both known cross counts and charges the remaining demand to the single-anchor class.
 * [FlowSet](Erdos917/FlowSet.lean) uses the two capped estimates with the same exterior costs as the earlier placement bounds.
+* [FlowProgram](Erdos917/FlowProgram.lean) encodes the capped count in the same quadratic coordinates and proves both lists of rows correct.
+* [FlowTransfer](Erdos917/FlowTransfer.lean) transfers a certificate for the capped list to a bound on sufficiently large screened graphs.
 
 ## Verification
 

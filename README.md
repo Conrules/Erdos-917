@@ -558,6 +558,23 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [CenterRows](Erdos917/CenterRows.lean) writes each choice of slopes as a quadratic form.
 * [CenterProgram](Erdos917/CenterProgram.lean) combines the three classes and the common-neighbor charges.
 * [RateCriterion](Erdos917/RateCriterion.lean) deduces a triangle rate from a certificate at adjustable total cost.
+* [CentralBudget](Erdos917/CentralBudget.lean) keeps the exact excess on common neighbors and relaxes the common-neighbor bound.
+* [CentralLinked](Erdos917/CentralLinked.lean) realizes the greedy data without the earlier batch bounds.
+* [CentralBounds](Erdos917/CentralBounds.lean) bounds a single exterior amount by several common-neighbor estimates.
+* [CentralBase](Erdos917/CentralBase.lean) combines the residual and joint estimates.
+* [CentralPlaces](Erdos917/CentralPlaces.lean) uses the same exterior amount for private links and capped flows.
+* [CentralMatching](Erdos917/CentralMatching.lean) includes matching and incidence inequalities at the relaxed ceiling.
+* [CentralSystem](Erdos917/CentralSystem.lean) combines the relaxed greedy inequalities.
+* [StarCeiling](Erdos917/StarCeiling.lean) bounds the sum of the greedy costs to justify the witness price.
+* [WitnessSide](Erdos917/WitnessSide.lean) compares paired witnesses with witnesses of the third shore.
+* [WitnessSet](Erdos917/WitnessSet.lean) realizes both comparisons in both orders.
+* [WitnessForm](Erdos917/WitnessForm.lean) clears the denominators in the witness charge.
+* [WitnessForms](Erdos917/WitnessForms.lean) encodes both witness inequalities for one order of anchors.
+* [RepresentativePair](Erdos917/RepresentativePair.lean) uses each of the other two shores for a representative estimate.
+* [RepresentativeSet](Erdos917/RepresentativeSet.lean) collects the six directed representative bounds.
+* [RepresentativeForm](Erdos917/RepresentativeForm.lean) turns an averaged bridge estimate into integral quadratic forms.
+* [WitnessSystem](Erdos917/WitnessSystem.lean) combines the directed representative and private-witness rows.
+* [WitnessTransfer](Erdos917/WitnessTransfer.lean) reduces the greedy bound to a triangle rate and a certificate for the combined system.
 
 ## Verification
 

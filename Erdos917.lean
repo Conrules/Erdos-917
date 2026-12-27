@@ -734,3 +734,9 @@ import Erdos917.LinkProgram
 import Erdos917.PlaceProgram
 import Erdos917.LinkedProgram
 import Erdos917.LinkedTransfer
+import Erdos917.ShiftProduct
+import Erdos917.ShiftScalar
+import Erdos917.CappedFlow
+import Erdos917.TruncatedSum
+import Erdos917.ClassFlow
+import Erdos917.FlowSet

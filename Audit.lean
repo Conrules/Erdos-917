@@ -1396,3 +1396,16 @@ import Erdos917
 #print axioms Erdos917.LargeTriangleCost.density
 #print axioms Erdos917.LargeTriangleCost.strict
 #print axioms Erdos917.Accounts.linked_program_cost
+#print axioms Erdos917.Accounts.linked_of_shores
+#print axioms Erdos917.MaxStable.cover_subset
+#print axioms Erdos917.shifted_cover_product
+#print axioms Erdos917.rank_defect
+#print axioms Erdos917.rank_tangent
+#print axioms Erdos917.truncated_cap
+#print axioms Erdos917.demand_cap
+#print axioms Erdos917.truncated_price
+#print axioms Erdos917.truncated_sum
+#print axioms Erdos917.truncated_tangent
+#print axioms Erdos917.Accounts.LocalFlow.mono
+#print axioms Erdos917.Accounts.local_flow
+#print axioms Erdos917.Accounts.flow_set

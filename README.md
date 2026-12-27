@@ -459,6 +459,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [PlaceProgram](Erdos917/PlaceProgram.lean) encodes the two placement inequalities using the existing coordinates.
 * [LinkedProgram](Erdos917/LinkedProgram.lean) shows the enlarged system is valid on a single triangle.
 * [LinkedTransfer](Erdos917/LinkedTransfer.lean) transfers any verified bound on this system to the two critical graph formulations for sufficiently large orders.
+* [ShiftProduct](Erdos917/ShiftProduct.lean) restricts the crossing estimate to subsets of two shores and bounds the resulting cover size.
+* [ShiftScalar](Erdos917/ShiftScalar.lean) turns a product of rank bounds into a quadratic inequality with nonnegative slopes.
+* [CappedFlow](Erdos917/CappedFlow.lean) caps the count of internal neighbors at the number of missing pairs that a row needs to pay.
+* [TruncatedSum](Erdos917/TruncatedSum.lean) sums the capped counts and bounds their cost before eliminating the count.
+* [ClassFlow](Erdos917/ClassFlow.lean) deducts both known cross counts and charges the remaining demand to the single-anchor class.
+* [FlowSet](Erdos917/FlowSet.lean) uses the two capped estimates with the same exterior costs as the earlier placement bounds.
 
 ## Verification
 

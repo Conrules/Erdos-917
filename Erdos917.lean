@@ -337,3 +337,8 @@ import Erdos917.FloorRows
 import Erdos917.UniformViews
 import Erdos917.FloorCertificate
 import Erdos917.TriangleGap
+import Erdos917.PricedRectangle
+import Erdos917.SingleView
+import Erdos917.FanBound
+import Erdos917.FanProgram
+import Erdos917.FanTransfer

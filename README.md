@@ -351,6 +351,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [UniformViews](Erdos917/UniformViews.lean) checks every row of this test against the graph inequalities.
 * [FloorCertificate](Erdos917/FloorCertificate.lean) provides a single integer certificate for the arbitrary-triangle test.
 * [TriangleGap](Erdos917/TriangleGap.lean) proves that the sum of the shifted costs of every retained triangle exceeds the global minimum by more than 0.711 times the shifted order, under the screened low-cost hypotheses.
+* [PricedRectangle](Erdos917/PricedRectangle.lean) prices edges between two sets by endpoint excess, with arbitrary nonnegative weights.
+* [SingleView](Erdos917/SingleView.lean) uses the common visible anchor to price every edge across a rectangle.
+* [FanBound](Erdos917/FanBound.lean) pairs the first two shores with the opposite single-anchor classes.
+* [FanProgram](Erdos917/FanProgram.lean) adds integer rows for both classes with the common-neighborhood cost reserved.
+* [FanTransfer](Erdos917/FanTransfer.lean) transfers certificates for the enlarged program to the six-critical problem.
 
 ## Verification
 

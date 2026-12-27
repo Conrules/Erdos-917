@@ -611,6 +611,23 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [RootedPersistent](Erdos917/RootedPersistent.lean) forces two links to support large induced matchings after every allowed exclusion on the designated side.
 * [RootedTrimBound](Erdos917/RootedTrimBound.lean) gives the finite quarter bound with at most $\varepsilon n/4$ exceptional points per link.
 * [RootedTrimLimit](Erdos917/RootedTrimLimit.lean) establishes the corresponding asymptotic estimate with a sublinear allowance on each link.
+* [OutsidePrivate](Erdos917/OutsidePrivate.lean) separates private sets according to whether their witnesses avoid a specified set of vertices.
+* [OutsideProfile](Erdos917/OutsideProfile.lean) allows different matching bounds before and after deleting vertices.
+* [OutsidePins](Erdos917/OutsidePins.lean) applies the private set argument to the unrestricted side of each bridge.
+* [OutsideCount](Erdos917/OutsideCount.lean) bounds a second moment by the product of two private set bounds.
+* [OutsideMean](Erdos917/OutsideMean.lean) turns the second moment into a count of target edges.
+* [OutsideRank](Erdos917/OutsideRank.lean) uses a dimension count when both witnesses belong to the exceptional set.
+* [OutsideRectangle](Erdos917/OutsideRectangle.lean) combines the three types of bridge certificates.
+* [OutsideEdges](Erdos917/OutsideEdges.lean) counts crossing edges before and after deleting the anchor vertices.
+* [OutsideAnchor](Erdos917/OutsideAnchor.lean) applies the rectangle estimate to a triangle and a pair of disjoint sets.
+* [OutsidePaths](Erdos917/OutsidePaths.lean) counts rooted walks of length four between two vertex sets.
+* [OutsideMoment](Erdos917/OutsideMoment.lean) shows that a dense cut supplies an anchor pair with many closed walks.
+* [OutsideColor](Erdos917/OutsideColor.lean) bounds internal arcs using cuts from the six color classes.
+* [OutsideCuts](Erdos917/OutsideCuts.lean) applies the matching product bound to a single neighborhood.
+* [OutsideCut](Erdos917/OutsideCut.lean) proves a finite density and stability estimate allowing an exceptional set of vertices.
+* [OutsideLimit](Erdos917/OutsideLimit.lean) establishes the asymptotic quarter bound if $|B|=o(n)$ and $\mu(G-B)(1+\mu(G))=o(n)$, with $\mu$ denoting the induced matching number.
+* [OutsideForcing](Erdos917/OutsideForcing.lean) forces induced matchings with both endpoints outside any prescribed exceptional set of permitted size.
+* [OutsidePacking](Erdos917/OutsidePacking.lean) packs vertex-disjoint induced matchings covering a positive fraction of the vertices above density one quarter.
 
 ## Verification
 

@@ -522,3 +522,10 @@ import Erdos917.ConstructionCount
 import Erdos917.SixMaximum
 import Erdos917.Extremal
 import Erdos917.RunningMaximum
+import Erdos917.ChainTarget
+import Erdos917.ChainSource
+import Erdos917.ChainTally
+import Erdos917.ChainBinary
+import Erdos917.ChainSmall
+import Erdos917.ChainCost
+import Erdos917.ChainTriangle

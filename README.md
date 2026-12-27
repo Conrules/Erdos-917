@@ -381,6 +381,13 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [SixMaximum](Erdos917/SixMaximum.lean) bounds the strict extremal function on even and odd orders.
 * [Extremal](Erdos917/Extremal.lean) proves the interval for the lower and upper limits and identifies the remaining upper-bound problem.
 * [RunningMaximum](Erdos917/RunningMaximum.lean) proves that allowing isolated vertices gives the running maximum, and proves equivalence of the two asymptotic questions.
+* [ChainTarget](Erdos917/ChainTarget.lean) propagates target colors through binary lists, including targets with three missing labels.
+* [ChainSource](Erdos917/ChainSource.lean) restores the forced vertices and proves that a single obstruction cannot pay for two targets at a center.
+* [ChainTally](Erdos917/ChainTally.lean) counts the resulting distinct obstruction labels.
+* [ChainBinary](Erdos917/ChainBinary.lean) deducts both kinds of private-neighbor labels from a binary list.
+* [ChainSmall](Erdos917/ChainSmall.lean) compares the visible and hidden centers of a vertex with three missing labels.
+* [ChainCost](Erdos917/ChainCost.lean) proves the bound with leading coefficient 12/7 and a correction for vertices missing all four anchors.
+* [ChainTriangle](Erdos917/ChainTriangle.lean) charges both common neighbors and internal edges using the new four-clique inequality.
 
 ## Verification
 

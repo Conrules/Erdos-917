@@ -305,6 +305,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [WideProgram](Erdos917/WideProgram.lean) specifies the new rows for arbitrary lists of rational rectangle prices and integral degree parameters.
 * [WideSide](Erdos917/WideSide.lean) proves all rows for a single shore, including the rational prices.
 * [WideTransfer](Erdos917/WideTransfer.lean) transfers any verified certificate for the enlarged system to a cost bound for greedy triangles.
+* [EdgePins](Erdos917/EdgePins.lean) turns a failed two-color restriction on an original edge into private incidences. The second endpoints may repeat.
+* [EdgePinCount](Erdos917/EdgePinCount.lean) counts the incidences at all deletion points and ordered edges of the common neighborhoods.
+* [EdgeDeficit](Erdos917/EdgeDeficit.lean) shows that a large deficit forces both many internal edges and many lost vertices.
+* [SparseFamilies](Erdos917/SparseFamilies.lean) bounds the number of exceptional edges indexed on one side of an arbitrary cut.
+* [UniformEdgeCost](Erdos917/UniformEdgeCost.lean) places both endpoints of every exceptional edge inside one small set. The estimate holds on original edges regardless of the later trimming.
 
 ## Verification
 

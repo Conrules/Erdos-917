@@ -254,3 +254,8 @@ import Erdos917.WideAccounts
 import Erdos917.WideProgram
 import Erdos917.WideSide
 import Erdos917.WideTransfer
+import Erdos917.EdgePins
+import Erdos917.EdgePinCount
+import Erdos917.EdgeDeficit
+import Erdos917.SparseFamilies
+import Erdos917.UniformEdgeCost

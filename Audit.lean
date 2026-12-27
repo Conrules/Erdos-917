@@ -667,3 +667,17 @@ import Erdos917
 #print axioms Erdos917.Accounts.Combined.cost_bound
 #print axioms Erdos917.Accounts.combined_triangle
 #print axioms Erdos917.Accounts.expanded_program_cost
+#print axioms Erdos917.EdgeRows.four_colors
+#print axioms Erdos917.EdgeRows.Family.pins
+#print axioms Erdos917.EdgeRows.Family.many
+#print axioms Erdos917.EdgeRows.pin_budget
+#print axioms Erdos917.EdgeRows.Family.failure_budget
+#print axioms Erdos917.EdgeRows.inside_lack
+#print axioms Erdos917.EdgeRows.Deficit.rich
+#print axioms Erdos917.EdgeRows.link_square
+#print axioms Erdos917.EdgeRows.Deficit.gap
+#print axioms Erdos917.EdgeRows.Family.small
+#print axioms Erdos917.EdgeRows.small_families
+#print axioms Erdos917.EdgeRows.neighbor_in_stable
+#print axioms Erdos917.EdgeRows.few_incident
+#print axioms Erdos917.EdgeRows.uniform_cost

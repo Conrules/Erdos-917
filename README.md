@@ -603,6 +603,14 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [RootedAnchored](Erdos917/RootedAnchored.lean) places one side of an induced matching inside the given common neighborhood.
 * [RootedTriple](Erdos917/RootedTriple.lean) converts all three product inequalities into statements about induced matchings.
 * [RootedPairBound](Erdos917/RootedPairBound.lean) gives the quarter bound when the second largest of the three induced matching sizes is uniformly $o(\sqrt n)$ over all triangles. A matching only has to place one side in the designated link.
+* [RootedTrim](Erdos917/RootedTrim.lean) minimizes the size of the largest private set after removing possible endpoints.
+* [RootedMutual](Erdos917/RootedMutual.lean) counts deletions made separately in the two directions of a neighborhood.
+* [RootedLight](Erdos917/RootedLight.lean) bounds the number of surviving pairs with small product.
+* [RootedRobust](Erdos917/RootedRobust.lean) allows the exceptional points to vary from one link to the next.
+* [RootedResistance](Erdos917/RootedResistance.lean) finds at least $2\varepsilon n |E(F)|$ ordered triangles meeting the three product tests even under independent link deletions.
+* [RootedPersistent](Erdos917/RootedPersistent.lean) forces two links to support large induced matchings after every allowed exclusion on the designated side.
+* [RootedTrimBound](Erdos917/RootedTrimBound.lean) gives the finite quarter bound with at most $\varepsilon n/4$ exceptional points per link.
+* [RootedTrimLimit](Erdos917/RootedTrimLimit.lean) establishes the corresponding asymptotic estimate with a sublinear allowance on each link.
 
 ## Verification
 

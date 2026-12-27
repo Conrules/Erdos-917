@@ -1602,3 +1602,11 @@ import Erdos917.RootedCell
 import Erdos917.RootedAnchored
 import Erdos917.RootedTriple
 import Erdos917.RootedPairBound
+import Erdos917.RootedTrim
+import Erdos917.RootedMutual
+import Erdos917.RootedLight
+import Erdos917.RootedRobust
+import Erdos917.RootedResistance
+import Erdos917.RootedPersistent
+import Erdos917.RootedTrimBound
+import Erdos917.RootedTrimLimit

@@ -2,13 +2,13 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
-## A bound of 0.30275
+## A bound of 0.30255
 
-[Density30275](Erdos917/Density30275.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
+[Density30255](Erdos917/Density30255.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
 
-$$|E(G)| < (0.30275+\varepsilon)n^2.$$
+$$|E(G)| < (0.30255+\varepsilon)n^2.$$
 
-The declarations `density_30275` and `strict_density_30275` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.05275$. No claim about priority or the best known bound is made.
+The declarations `density_30255` and `strict_density_30255` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.05255$. No claim about priority or the best known bound is made.
 
 The proof uses a single spanning subgraph $F$ of $G$. [UniformEdgeCost](Erdos917/UniformEdgeCost.lean) bounds common-neighborhood costs on original edges outside a small exceptional set. [Screened](Erdos917/Screened.lean) removes the exceptional incidences while preserving both omitted-color conditions.
 
@@ -18,19 +18,19 @@ The proof uses a single spanning subgraph $F$ of $G$. [UniformEdgeCost](Erdos917
 
 [ChainCost](Erdos917/ChainCost.lean) proves that for each retained four-clique, $12n \le 7\sum_i(n-d_F(v_i))+4d_0+48$, where $d_0$ counts vertices missing all four anchors. [ChainTriangle](Erdos917/ChainTriangle.lean) applies this to the common neighborhood of a triangle.
 
-[Triangle758](Erdos917/Triangle758.lean) gives the uniform gap of $0.758$ used in the exterior estimate. [IncidentPrice](Erdos917/IncidentPrice.lean) bounds the cost of internal edges by charging actual incidences. [SplitProgram](Erdos917/SplitProgram.lean) removes the matched endpoints before estimating the two exterior classes.
+[Triangle769](Erdos917/Triangle769.lean) proves a uniform triangle gap of $0.769$ using a 679-leaf certificate. [CertifiedRate](Erdos917/CertifiedRate.lean) supplies this bound to the estimates for the greedy triangle. [IncidentPrice](Erdos917/IncidentPrice.lean) bounds the cost of internal edges by charging actual incidences. [RateSplit](Erdos917/RateSplit.lean) removes the matched endpoints before estimating the two exterior classes.
 
-[TruncatedSum](Erdos917/TruncatedSum.lean) caps each internal degree by the actual number of missing pairs on the third shore. [ClassFlow](Erdos917/ClassFlow.lean) applies the bound to the vertices seeing just one anchor. [FlowTransfer](Erdos917/FlowTransfer.lean) converts the certificate on 29 linear and 732 quadratic inequalities into the bound for graphs.
+[TruncatedSum](Erdos917/TruncatedSum.lean) caps each internal degree by the actual number of missing pairs on the third shore. [RateFlow](Erdos917/RateFlow.lean) applies the bound to the vertices seeing just one anchor. [RateTransfer](Erdos917/RateTransfer.lean) converts the certificate on 29 linear and 732 quadratic inequalities into the bound for graphs.
 
-[Cases3945Total](Erdos917/Cases3945Total.lean) joins 6,141 branches. The kernel checks the integer coefficients and squares using [WidePacket](Erdos917/WidePacket.lean).
+[Cases3949Total](Erdos917/Cases3949Total.lean) joins 6,906 branches. The kernel checks the integer coefficients and squares using [WidePacket](Erdos917/WidePacket.lean).
 
 ## The extremal function
 
 [SixMaximum](Erdos917/SixMaximum.lean) defines $f_6(n)$ with the vertex and edge conditions of [the formal problem statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/917.lean). The construction joins two odd cycles with orders differing by at most two. For odd $n$ it first constructs a graph on $n-5$ vertices, then uses an Ore composition with a six-clique to gain five vertices and fourteen edges. In particular $4 f_6(n)+6n\ge n^2+57$ for every $n\ge 11$.
 
-[Extremal30275](Erdos917/Extremal30275.lean) proves `sixDensity_bounds_30275` for this function and `edgeDensity_bounds_30275` for the version allowing isolated vertices.
+[Extremal30255](Erdos917/Extremal30255.lean) proves `sixDensity_bounds_30255` for this function and `edgeDensity_bounds_30255` for the version allowing isolated vertices.
 
-$$\frac14\le\liminf_{n\to\infty}\frac{f_6(n)}{n^2}\le\limsup_{n\to\infty}\frac{f_6(n)}{n^2}\le0.30275.$$
+$$\frac14\le\liminf_{n\to\infty}\frac{f_6(n)}{n^2}\le\limsup_{n\to\infty}\frac{f_6(n)}{n^2}\le0.30255.$$
 
 Theorem [`sixAsymptotic_iff`](Erdos917/Extremal.lean) reduces the conjectured asymptotic equivalence to the upper estimate with coefficient $1/4+\varepsilon$. [RunningMaximum](Erdos917/RunningMaximum.lean) proves that allowing isolated vertices gives exactly $\max_{m\le n} f_6(m)$. The asymptotic question is equivalent for these two conventions.
 
@@ -532,6 +532,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [RepresentativeSum](Erdos917/RepresentativeSum.lean) averages the bridge inequalities over the independent representatives.
 * [RepresentativePrice](Erdos917/RepresentativePrice.lean) charges the resulting deficits to the exterior counts of the shore.
 * [RepresentativeTangent](Erdos917/RepresentativeTangent.lean) deduces quadratic inequalities with two free nonnegative parameters.
+* [Cases3949Setup](Erdos917/Cases3949Setup.lean) fixes the price lists at triangle rate 769 for the bound of 0.30255.
+* [Cases3949Total](Erdos917/Cases3949Total.lean) combines 6,906 leaves at target 3949.
+* [Density30255](Erdos917/Density30255.lean) proves the bound of 0.30255 for edge-critical six-chromatic graphs.
+* [Extremal30255](Erdos917/Extremal30255.lean) bounds both extremal densities between 1/4 and 0.30255 in the limit.
 
 ## Verification
 

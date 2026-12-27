@@ -315,6 +315,13 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [SparseSubsets](Erdos917/SparseSubsets.lean) counts ordered missing pairs in a subset and in a subset seen by a single vertex.
 * [PrivateBatch](Erdos917/PrivateBatch.lean) selects distinct external witnesses and keeps their matched targets.
 * [BatchPrice](Erdos917/BatchPrice.lean) counts common nonneighbors on both sides of a private matching of original edges.
+* [ResidualCost](Erdos917/ResidualCost.lean) splits the greedy count point by point and retains the finite shifts.
+* [ExteriorFree](Erdos917/ExteriorFree.lean) separates the three shore costs and the full excess at common neighbors.
+* [PrivateReserve](Erdos917/PrivateReserve.lean) pays the external matching from the remaining vertices. It includes a separate check for shores of size at most two.
+* [ReserveData](Erdos917/ReserveData.lean) specifies the common reserve and verifies the three choices of shore.
+* [ReserveTriangle](Erdos917/ReserveTriangle.lean) realizes the three matching estimates with the same common reserve.
+* [ReserveProgram](Erdos917/ReserveProgram.lean) gives fifteen additional rows by combining the three matching estimates with five bounds on the reserve.
+* [ReserveTransfer](Erdos917/ReserveTransfer.lean) transfers certificates that use the reserve to an asymptotic bound for both notions of criticality.
 
 ## Verification
 

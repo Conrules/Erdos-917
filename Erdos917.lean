@@ -264,3 +264,10 @@ import Erdos917.LinkCap
 import Erdos917.SparseSubsets
 import Erdos917.PrivateBatch
 import Erdos917.BatchPrice
+import Erdos917.ResidualCost
+import Erdos917.ExteriorFree
+import Erdos917.PrivateReserve
+import Erdos917.ReserveData
+import Erdos917.ReserveTriangle
+import Erdos917.ReserveProgram
+import Erdos917.ReserveTransfer

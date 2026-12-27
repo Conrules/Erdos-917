@@ -408,6 +408,16 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [PairSumBound](Erdos917/PairSumBound.lean) bounds the cost-weighted internal arc count by the surplus on matched and unmatched vertices.
 * [PairTangent](Erdos917/PairTangent.lean) converts the weighted estimate into quadratic inequalities with two free parameters.
 * [PairShore](Erdos917/PairShore.lean) compares the marked and chain four-clique bounds on one shore.
+* [Cheapest](Erdos917/Cheapest.lean) chooses a minimum-sum retained triangle and proves the three replacement bounds.
+* [ChosenData](Erdos917/ChosenData.lean) keeps the three local prices distinct from the global lower bound.
+* [ChosenSide](Erdos917/ChosenSide.lean) bounds the charged arcs on each shore of the chosen triangle.
+* [ChosenRows](Erdos917/ChosenRows.lean) encodes the minimum-triangle program with an adjustable gap and a list of slopes.
+* [ChosenViews](Erdos917/ChosenViews.lean) interprets the rows of this program in a three-shore account.
+* [ChosenProgram](Erdos917/ChosenProgram.lean) accounts for the remaining vertices at the common lower price.
+* [ChosenTriangle](Erdos917/ChosenTriangle.lean) obtains this account from any minimum-sum triangle with the stated price bounds.
+* [Cases758Setup](Erdos917/Cases758Setup.lean) fixes the gap at 758 thousandths.
+* [Cases758Total](Erdos917/Cases758Total.lean) joins the 218 leaves of the minimum-triangle certificate.
+* [Triangle758](Erdos917/Triangle758.lean) raises the uniform triangle gap from 0.711 to 0.758 under the same hypotheses. This is a local inequality, with the density theorem unchanged.
 
 ## Verification
 

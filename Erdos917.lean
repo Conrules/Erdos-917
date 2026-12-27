@@ -1144,3 +1144,11 @@ import Erdos917.DemandClique
 import Erdos917.DemandSum
 import Erdos917.DemandTriple
 import Erdos917.PriceDemand
+import Erdos917.DemandRows
+import Erdos917.DemandBatch
+import Erdos917.DemandShore
+import Erdos917.Representative
+import Erdos917.RepresentativeBound
+import Erdos917.RepresentativeSum
+import Erdos917.RepresentativePrice
+import Erdos917.RepresentativeTangent

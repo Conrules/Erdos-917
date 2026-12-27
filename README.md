@@ -524,6 +524,14 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [DemandSum](Erdos917/DemandSum.lean) deduces a degree estimate from a price bound on every clique.
 * [DemandTriple](Erdos917/DemandTriple.lean) handles sets without four-cliques using only two edge prices per triangle.
 * [PriceDemand](Erdos917/PriceDemand.lean) charges repeated missing pairs inside a retained neighborhood using a verified triangle rate.
+* [DemandRows](Erdos917/DemandRows.lean) counts outside witnesses that miss many targets on the third shore.
+* [DemandBatch](Erdos917/DemandBatch.lean) translates simultaneous row deficits into degree demands within a union of two classes.
+* [DemandShore](Erdos917/DemandShore.lean) gives a family of cost inequalities for the witnesses on a shore.
+* [Representative](Erdos917/Representative.lean) rules out a four-cycle through a certified bridge by fixing one row.
+* [RepresentativeBound](Erdos917/RepresentativeBound.lean) bounds the eligible blocker counts for a chosen representative.
+* [RepresentativeSum](Erdos917/RepresentativeSum.lean) averages the bridge inequalities over the independent representatives.
+* [RepresentativePrice](Erdos917/RepresentativePrice.lean) charges the resulting deficits to the exterior counts of the shore.
+* [RepresentativeTangent](Erdos917/RepresentativeTangent.lean) deduces quadratic inequalities with two free nonnegative parameters.
 
 ## Verification
 

@@ -340,6 +340,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cases3910Setup](Erdos917/Cases3910Setup.lean) fixes the price lists for the bound of 0.3045.
 * [Cases3910Total](Erdos917/Cases3910Total.lean) joins all 475 leaves of the certificate at target 3910.
 * [Density3045](Erdos917/Density3045.lean) proves the bound of 0.3045 for six-critical graphs.
+* [AvoidMatch](Erdos917/AvoidMatch.lean) chooses external targets disjoint from both endpoints of an internal cover matching.
+* [CombinedBatch](Erdos917/CombinedBatch.lean) charges the two matchings together, including the cases of shores of order at most two.
+* [DisjointBound](Erdos917/DisjointBound.lean) realizes the three strengthened private matching bounds on one triangle.
 
 ## Verification
 

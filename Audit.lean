@@ -796,3 +796,9 @@ import Erdos917
 #print axioms Erdos917.Screened.arcs_609
 #print axioms Erdos917.density_3045
 #print axioms Erdos917.strict_density_3045
+#print axioms Erdos917.WitnessSet.avoid
+#print axioms Erdos917.CoverMatch.remaining
+#print axioms Erdos917.PrivateBatch.reserved_on_targets
+#print axioms Erdos917.ShoreData.together
+#print axioms Erdos917.combined_reserve
+#print axioms Erdos917.Accounts.disjoint_of_shores

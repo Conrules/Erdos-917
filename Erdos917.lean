@@ -326,3 +326,6 @@ import Erdos917.Cases3910Part46
 import Erdos917.Cases3910Part47
 import Erdos917.Cases3910Total
 import Erdos917.Density3045
+import Erdos917.AvoidMatch
+import Erdos917.CombinedBatch
+import Erdos917.DisjointBound

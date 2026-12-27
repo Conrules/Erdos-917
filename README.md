@@ -546,6 +546,18 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [PairSelection](Erdos917/PairSelection.lean) selects stable targets away from a fixed internal matching.
 * [PairStar](Erdos917/PairStar.lean) gives the cost inequality for paired witnesses on a shore.
 * [PairEnvelope](Erdos917/PairEnvelope.lean) combines the two price ceilings into one quadratic inequality.
+* [ViewFloor](Erdos917/ViewFloor.lean) prices a class using its cheapest member and the costs of its neighbors.
+* [ViewNeighborhood](Erdos917/ViewNeighborhood.lean) uses the replacement inequalities on two shores after removing matched endpoints.
+* [CenterLimit](Erdos917/CenterLimit.lean) permits an adjustable reduction of the global floor in a common-neighbor bound.
+* [CenterBudget](Erdos917/CenterBudget.lean) reserves the excess on all three single-anchor classes simultaneously.
+* [CenterPrices](Erdos917/CenterPrices.lean) bounds the costs of the three shores at the reduced floor.
+* [CenterMatched](Erdos917/CenterMatched.lean) retains the exact total cost and the matching data of a minimum-sum triangle.
+* [CenterRates](Erdos917/CenterRates.lean) bounds the exterior reserve in three ways.
+* [CenterView](Erdos917/CenterView.lean) applies each single-anchor estimate to the same shore coordinates.
+* [CenterData](Erdos917/CenterData.lean) realizes all three single-anchor charges for one minimum-sum triangle.
+* [CenterRows](Erdos917/CenterRows.lean) writes each choice of slopes as a quadratic form.
+* [CenterProgram](Erdos917/CenterProgram.lean) combines the three classes and the common-neighbor charges.
+* [RateCriterion](Erdos917/RateCriterion.lean) deduces a triangle rate from a certificate at adjustable total cost.
 
 ## Verification
 

@@ -536,6 +536,16 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cases3949Total](Erdos917/Cases3949Total.lean) combines 6,906 leaves at target 3949.
 * [Density30255](Erdos917/Density30255.lean) proves the bound of 0.30255 for edge-critical six-chromatic graphs.
 * [Extremal30255](Erdos917/Extremal30255.lean) bounds both extremal densities between 1/4 and 0.30255 in the limit.
+* [DemandLeak](Erdos917/DemandLeak.lean) bounds the cost of vertex demands with a shared allowance and a separate allowance per vertex.
+* [DemandShift](Erdos917/DemandShift.lean) moves the excess of selected targets onto their matched witnesses.
+* [PairedRows](Erdos917/PairedRows.lean) bounds the two neighborhood counts along each private edge.
+* [PairBudget](Erdos917/PairBudget.lean) adds the row inequalities and charges the common neighbors of a pair.
+* [PairPriceLeak](Erdos917/PairPriceLeak.lean) divides the common-neighbor reserve between the two allowances.
+* [PeakPair](Erdos917/PeakPair.lean) prices common neighbors that can occur for several witnesses at once.
+* [RowCluster](Erdos917/RowCluster.lean) proves the simultaneous degree inequality for a batch of pairs.
+* [PairSelection](Erdos917/PairSelection.lean) selects stable targets away from a fixed internal matching.
+* [PairStar](Erdos917/PairStar.lean) gives the cost inequality for paired witnesses on a shore.
+* [PairEnvelope](Erdos917/PairEnvelope.lean) combines the two price ceilings into one quadratic inequality.
 
 ## Verification
 

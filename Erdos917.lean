@@ -1535,3 +1535,13 @@ import Erdos917.Cases3949Part379
 import Erdos917.Cases3949Total
 import Erdos917.Density30255
 import Erdos917.Extremal30255
+import Erdos917.DemandLeak
+import Erdos917.DemandShift
+import Erdos917.PairedRows
+import Erdos917.PairBudget
+import Erdos917.PairPriceLeak
+import Erdos917.PeakPair
+import Erdos917.RowCluster
+import Erdos917.PairSelection
+import Erdos917.PairStar
+import Erdos917.PairEnvelope

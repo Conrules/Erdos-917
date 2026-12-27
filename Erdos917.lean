@@ -742,3 +742,7 @@ import Erdos917.ClassFlow
 import Erdos917.FlowSet
 import Erdos917.FlowProgram
 import Erdos917.FlowTransfer
+import Erdos917.ShiftRow
+import Erdos917.RankAggregate
+import Erdos917.ShiftCost
+import Erdos917.ShiftCollect

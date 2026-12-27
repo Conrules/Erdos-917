@@ -1414,3 +1414,7 @@ import Erdos917
 #print axioms Erdos917.Accounts.Linked.capped_valid
 #print axioms Erdos917.Accounts.capped_triangle
 #print axioms Erdos917.Accounts.capped_program_cost
+#print axioms Erdos917.shift_row
+#print axioms Erdos917.rank_aggregate
+#print axioms Erdos917.shift_tangent
+#print axioms Erdos917.shift_collection

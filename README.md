@@ -467,6 +467,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [FlowSet](Erdos917/FlowSet.lean) uses the two capped estimates with the same exterior costs as the earlier placement bounds.
 * [FlowProgram](Erdos917/FlowProgram.lean) encodes the capped count in the same quadratic coordinates and proves both lists of rows correct.
 * [FlowTransfer](Erdos917/FlowTransfer.lean) transfers a certificate for the capped list to a bound on sufficiently large screened graphs.
+* [ShiftRow](Erdos917/ShiftRow.lean) chooses a cover and a rank estimate at a new third anchor.
+* [RankAggregate](Erdos917/RankAggregate.lean) sums the rank bounds at all choices of that anchor.
+* [ShiftCost](Erdos917/ShiftCost.lean) bounds the combined cost of these covers.
+* [ShiftCollect](Erdos917/ShiftCollect.lean) records a uniform family of inequalities as the third anchor varies.
 
 ## Verification
 

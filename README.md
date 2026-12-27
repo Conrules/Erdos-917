@@ -628,6 +628,19 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [OutsideLimit](Erdos917/OutsideLimit.lean) establishes the asymptotic quarter bound if $|B|=o(n)$ and $\mu(G-B)(1+\mu(G))=o(n)$, with $\mu$ denoting the induced matching number.
 * [OutsideForcing](Erdos917/OutsideForcing.lean) forces induced matchings with both endpoints outside any prescribed exceptional set of permitted size.
 * [OutsidePacking](Erdos917/OutsidePacking.lean) packs vertex-disjoint induced matchings covering a positive fraction of the vertices above density one quarter.
+* [LinkWindow](Erdos917/LinkWindow.lean) estimates the contributions of two separate exceptional witness sets.
+* [LinkRetain](Erdos917/LinkRetain.lean) bounds the number of edges lost when a link is restricted.
+* [LinkCorner](Erdos917/LinkCorner.lean) uses two local matching profiles at the opposite corners of a rooted four-cycle.
+* [LinkThin](Erdos917/LinkThin.lean) bounds the internal arcs that pass the local product test.
+* [LinkTotal](Erdos917/LinkTotal.lean) sums the costs of the three choices of root.
+* [LinkAbundance](Erdos917/LinkAbundance.lean) forces at least $\varepsilon n^3$ ordered triangles resisting the local test when the density is at least $1/4+\varepsilon$ and the graph is sufficiently large.
+* [LinkSelection](Erdos917/LinkSelection.lean) relates local private sets to matchings with both endpoints avoiding a given set.
+* [LinkCaps](Erdos917/LinkCaps.lean) pairs a matching bound on each link with the stronger deletion bound on the other link.
+* [LinkRobust](Erdos917/LinkRobust.lean) forces two links on the same triangle to contain endpoints of matchings outside any specified set within budget.
+* [LinkSchedule](Erdos917/LinkSchedule.lean) packs matchings from a prescribed list of vertex sets with disjoint supports.
+* [LinkForcing](Erdos917/LinkForcing.lean) selects two incident edges of a triangle before the order of the requested matchings is specified.
+* [LinkPairPrice](Erdos917/LinkPairPrice.lean) permits exceptions among the ordered triangles.
+* [LinkLimit](Erdos917/LinkLimit.lean) proves the asymptotic upper bound of $1/4$ when almost every triangle has small local products.
 
 ## Verification
 

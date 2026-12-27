@@ -1236,3 +1236,13 @@ import Erdos917
 #print axioms Erdos917.Slots.Certificate758.result
 #print axioms Erdos917.AnchorTriple.gap_of_certificate
 #print axioms Erdos917.AnchorTriple.cost_gap_758
+#print axioms Erdos917.PairWeights.rest
+#print axioms Erdos917.ShoreData.rest
+#print axioms Erdos917.ShoreData.rest_price
+#print axioms Erdos917.ShoreData.available
+#print axioms Erdos917.part_price
+#print axioms Erdos917.Accounts.split_side
+#print axioms Erdos917.GreedyTriangle.singles_bound
+#print axioms Erdos917.Accounts.split_of_shores
+#print axioms Erdos917.Accounts.match_side
+#print axioms Erdos917.Accounts.match_set

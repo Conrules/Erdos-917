@@ -634,3 +634,8 @@ import Erdos917.Cases758Part15
 import Erdos917.Cases758Part16
 import Erdos917.Cases758Total
 import Erdos917.Triangle758
+import Erdos917.RestShore
+import Erdos917.PartPrice
+import Erdos917.SplitSide
+import Erdos917.SplitBudget
+import Erdos917.MatchSide

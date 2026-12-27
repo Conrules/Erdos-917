@@ -418,6 +418,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cases758Setup](Erdos917/Cases758Setup.lean) fixes the gap at 758 thousandths.
 * [Cases758Total](Erdos917/Cases758Total.lean) joins the 218 leaves of the minimum-triangle certificate.
 * [Triangle758](Erdos917/Triangle758.lean) raises the uniform triangle gap from 0.711 to 0.758 under the same hypotheses. This is a local inequality, with the density theorem unchanged.
+* [RestShore](Erdos917/RestShore.lean) subtracts the charge of a full matching before estimating costs on the remaining vertices.
+* [PartPrice](Erdos917/PartPrice.lean) bounds missing pairs for an arbitrary part of a shore using the gap of 0.758.
+* [SplitSide](Erdos917/SplitSide.lean) permits distinct slopes for the two ends of an edge, with or without the matched pairs.
+* [SplitBudget](Erdos917/SplitBudget.lean) charges the two disjoint exterior classes against the same total budget.
+* [MatchSide](Erdos917/MatchSide.lean) realizes the matching inequalities simultaneously on all three shores.
 
 ## Verification
 

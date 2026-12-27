@@ -518,6 +518,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [RateCapped](Erdos917/RateCapped.lean) encodes both truncated counts for every pair of slopes.
 * [RateTransfer](Erdos917/RateTransfer.lean) transfers a certificate at any verified triangle rate to the edge estimate.
 * [CertifiedRate](Erdos917/CertifiedRate.lean) supplies the verified triangle rate of 769 thousandths to the density program.
+* [ChargedNeighbors](Erdos917/ChargedNeighbors.lean) allocates costs at one or two centers of a set with degree requirements.
+* [TwoCenters](Erdos917/TwoCenters.lean) bounds the cost of these degree requirements when every triangle pays at least three edge prices.
+* [DemandClique](Erdos917/DemandClique.lean) uses replacement in a maximum-weight clique to price overlapping neighborhoods.
+* [DemandSum](Erdos917/DemandSum.lean) deduces a degree estimate from a price bound on every clique.
+* [DemandTriple](Erdos917/DemandTriple.lean) handles sets without four-cliques using only two edge prices per triangle.
+* [PriceDemand](Erdos917/PriceDemand.lean) charges repeated missing pairs inside a retained neighborhood using a verified triangle rate.
 
 ## Verification
 

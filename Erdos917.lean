@@ -1138,3 +1138,9 @@ import Erdos917.RateSystem
 import Erdos917.RateCapped
 import Erdos917.RateTransfer
 import Erdos917.CertifiedRate
+import Erdos917.ChargedNeighbors
+import Erdos917.TwoCenters
+import Erdos917.DemandClique
+import Erdos917.DemandSum
+import Erdos917.DemandTriple
+import Erdos917.PriceDemand

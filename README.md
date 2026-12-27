@@ -297,6 +297,14 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [ContactLoss](Erdos917/ContactLoss.lean) bounds the two total losses across all three shores.
 * [RectanglePrice](Erdos917/RectanglePrice.lean) charges the two losses with independent prices and keeps the lost common neighbors in the shore inequality.
 * [LossSide](Erdos917/LossSide.lean) retains the internal arc count and both losses in the quadratic shore constraints.
+* [LossBounds](Erdos917/LossBounds.lean) keeps the number of retained arcs in the edge ratio rule.
+* [CombinedLoss](Erdos917/CombinedLoss.lean) accounts for all three pairs of losses in the same greedy triangle.
+* [WideForms](Erdos917/WideForms.lean) extends the checked encoding to sixteen auxiliary quantities by padding the existing forms.
+* [WidePacket](Erdos917/WidePacket.lean) checks integer certificates and ratio branches with separate arc variables.
+* [WideAccounts](Erdos917/WideAccounts.lean) bounds the new coordinates using half the square of the largest anchor cost.
+* [WideProgram](Erdos917/WideProgram.lean) specifies the new rows for arbitrary lists of rational rectangle prices and integral degree parameters.
+* [WideSide](Erdos917/WideSide.lean) proves all rows for a single shore, including the rational prices.
+* [WideTransfer](Erdos917/WideTransfer.lean) transfers any verified certificate for the enlarged system to a cost bound for greedy triangles.
 
 ## Verification
 

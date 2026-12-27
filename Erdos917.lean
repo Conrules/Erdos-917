@@ -246,3 +246,11 @@ import Erdos917.VariableExterior
 import Erdos917.ContactLoss
 import Erdos917.RectanglePrice
 import Erdos917.LossSide
+import Erdos917.LossBounds
+import Erdos917.CombinedLoss
+import Erdos917.WideForms
+import Erdos917.WidePacket
+import Erdos917.WideAccounts
+import Erdos917.WideProgram
+import Erdos917.WideSide
+import Erdos917.WideTransfer

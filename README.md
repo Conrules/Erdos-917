@@ -455,6 +455,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [PlaceSet](Erdos917/PlaceSet.lean) uses separate exterior costs for the two placement inequalities.
 * [LinkSet](Erdos917/LinkSet.lean) instantiates the private-link estimate on the three cyclic shores.
 * [LinkedTriangle](Erdos917/LinkedTriangle.lean) proves that the refined, private-link and placement estimates hold for one choice of covers.
+* [LinkProgram](Erdos917/LinkProgram.lean) expresses the private-link inequality for a list of slopes in the range from 0 to 64.
+* [PlaceProgram](Erdos917/PlaceProgram.lean) encodes the two placement inequalities using the existing coordinates.
+* [LinkedProgram](Erdos917/LinkedProgram.lean) shows the enlarged system is valid on a single triangle.
+* [LinkedTransfer](Erdos917/LinkedTransfer.lean) transfers any verified bound on this system to the two critical graph formulations for sufficiently large orders.
 
 ## Verification
 

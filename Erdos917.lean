@@ -730,3 +730,7 @@ import Erdos917.Placement
 import Erdos917.PlaceSet
 import Erdos917.LinkSet
 import Erdos917.LinkedTriangle
+import Erdos917.LinkProgram
+import Erdos917.PlaceProgram
+import Erdos917.LinkedProgram
+import Erdos917.LinkedTransfer

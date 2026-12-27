@@ -1385,3 +1385,14 @@ import Erdos917
 #print axioms Erdos917.Accounts.private_limit
 #print axioms Erdos917.Accounts.link_set
 #print axioms Erdos917.Accounts.linked_triangle
+#print axioms Erdos917.Accounts.Reserved.both_bills
+#print axioms Erdos917.Accounts.ExtraView.private_form
+#print axioms Erdos917.Accounts.ExtraView.private_forms
+#print axioms Erdos917.Accounts.ExtraView.place_form
+#print axioms Erdos917.Accounts.ExtraView.place_forms
+#print axioms Erdos917.Accounts.Linked.valid
+#print axioms Erdos917.Accounts.Linked.bound
+#print axioms Erdos917.LargeTriangleCost.arcs
+#print axioms Erdos917.LargeTriangleCost.density
+#print axioms Erdos917.LargeTriangleCost.strict
+#print axioms Erdos917.Accounts.linked_program_cost

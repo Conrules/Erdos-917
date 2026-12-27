@@ -639,3 +639,11 @@ import Erdos917.PartPrice
 import Erdos917.SplitSide
 import Erdos917.SplitBudget
 import Erdos917.MatchSide
+import Erdos917.LocalIncidence
+import Erdos917.LocalTangent
+import Erdos917.LocalWeight
+import Erdos917.LocalHoles
+import Erdos917.DegreeRemainder
+import Erdos917.IncidentPrice
+import Erdos917.IncidentSide
+import Erdos917.RefinedTriangle

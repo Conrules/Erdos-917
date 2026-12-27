@@ -423,6 +423,14 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [SplitSide](Erdos917/SplitSide.lean) permits distinct slopes for the two ends of an edge, with or without the matched pairs.
 * [SplitBudget](Erdos917/SplitBudget.lean) charges the two disjoint exterior classes against the same total budget.
 * [MatchSide](Erdos917/MatchSide.lean) realizes the matching inequalities simultaneously on all three shores.
+* [LocalIncidence](Erdos917/LocalIncidence.lean) charges only the retained incidences of matched vertices.
+* [LocalTangent](Erdos917/LocalTangent.lean) uses a maximum-degree bound in the matching inequality.
+* [LocalWeight](Erdos917/LocalWeight.lean) restricts the four-clique correction to actual missing incidences.
+* [LocalHoles](Erdos917/LocalHoles.lean) accounts for missing pairs to the single-anchor class.
+* [DegreeRemainder](Erdos917/DegreeRemainder.lean) eliminates the unknown internal degree by a square inequality.
+* [IncidentPrice](Erdos917/IncidentPrice.lean) combines the local weights and the degree remainder on one shore.
+* [IncidentSide](Erdos917/IncidentSide.lean) records the incidence inequalities on all three shores.
+* [RefinedTriangle](Erdos917/RefinedTriangle.lean) realizes the strengthened bounds simultaneously in a screened graph.
 
 ## Verification
 

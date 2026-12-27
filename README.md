@@ -2,21 +2,25 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
 
-## A bound of 0.3045
+## A bound of 0.304
 
-[Density3045](Erdos917/Density3045.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
+[Density304](Erdos917/Density304.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
 
-$$|E(G)| < (0.3045+\varepsilon)n^2.$$
+$$|E(G)| < (0.304+\varepsilon)n^2.$$
 
-The declarations `density_3045` and `strict_density_3045` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.0545$. No claim about priority or the best known bound is made.
+The declarations `density_304` and `strict_density_304` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.054$. No claim about priority or the best known bound is made.
 
 The proof uses a single spanning subgraph $F$ of $G$. [UniformEdgeCost](Erdos917/UniformEdgeCost.lean) bounds common-neighborhood costs on original edges outside a small exceptional set. [Screened](Erdos917/Screened.lean) removes the exceptional incidences while preserving both omitted-color conditions.
 
 [BatchPrice](Erdos917/BatchPrice.lean) charges both endpoints of private matchings. [ReserveTriangle](Erdos917/ReserveTriangle.lean) keeps the full excess of common neighbors separate from these charges. [JointBound](Erdos917/JointBound.lean) gives the weighted shared-color estimate with the smaller overlap term.
 
-[Cases3910Total](Erdos917/Cases3910Total.lean) joins 475 branches. The kernel checks the integer coefficients and squares using [WidePacket](Erdos917/WidePacket.lean). The density theorem uses [JointProgram](Erdos917/JointProgram.lean) and [ReserveTransfer](Erdos917/ReserveTransfer.lean) to convert that certificate into the graph bound.
+[TriangleGap](Erdos917/TriangleGap.lean) gives a uniform lower bound for the sum of costs on every retained triangle. [FanBound](Erdos917/FanBound.lean) applies it to edges between two vertex classes to obtain a bound on the total excess cost.
 
-## Earlier bounds starting at 0.305
+[Cases3920Total](Erdos917/Cases3920Total.lean) joins 3,117 branches. The kernel checks the integer coefficients and squares using [WidePacket](Erdos917/WidePacket.lean). [FanTransfer](Erdos917/FanTransfer.lean) converts this certificate into a bound for graphs.
+
+## Earlier bounds
+
+[Density3045](Erdos917/Density3045.lean) proves the bound of 0.3045 using [475 branches](Erdos917/Cases3910Total.lean) without the uniform triangle estimate.
 
 [Density3050](Erdos917/Density3050.lean) proves the previous bound of 0.305 from a smaller set of constraints.
 
@@ -356,6 +360,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [FanBound](Erdos917/FanBound.lean) pairs the first two shores with the opposite single-anchor classes.
 * [FanProgram](Erdos917/FanProgram.lean) adds integer rows for both classes with the common-neighborhood cost reserved.
 * [FanTransfer](Erdos917/FanTransfer.lean) transfers certificates for the enlarged program to the six-critical problem.
+* [Cases3920Setup](Erdos917/Cases3920Setup.lean) fixes the price lists for the bound of 0.304.
+* [Cases3920Total](Erdos917/Cases3920Total.lean) combines all 3,117 leaves at target 3920.
+* [Density304](Erdos917/Density304.lean) proves the bound of 0.304 for six-critical graphs.
 
 ## Verification
 

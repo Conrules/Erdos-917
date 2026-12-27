@@ -575,6 +575,19 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [RepresentativeForm](Erdos917/RepresentativeForm.lean) turns an averaged bridge estimate into integral quadratic forms.
 * [WitnessSystem](Erdos917/WitnessSystem.lean) combines the directed representative and private-witness rows.
 * [WitnessTransfer](Erdos917/WitnessTransfer.lean) reduces the greedy bound to a triangle rate and a certificate for the combined system.
+* [RootedRelation](Erdos917/RootedRelation.lean) counts ordered pairs of a reflexive symmetric relation.
+* [RootedSquare](Erdos917/RootedSquare.lean) bounds the square of the order using an upper bound on the size of a separated set.
+* [RootedPins](Erdos917/RootedPins.lean) uses a five-coloring after edge deletion to single out common neighbors.
+* [RootedPrivate](Erdos917/RootedPrivate.lean) obtains two local bounds on private sets, also implied by an induced matching bound.
+* [RootedHits](Erdos917/RootedHits.lean) counts how many neighbors of the root can be singled out by fixed vertices.
+* [RootedCross](Erdos917/RootedCross.lean) uses different private set bounds for the two sides of a sum over a neighborhood.
+* [RootedCubic](Erdos917/RootedCubic.lean) bounds the third moment of common-neighbor counts.
+* [RootedCut](Erdos917/RootedCut.lean) controls a cut using the sum of degrees on its complementary side.
+* [RootedStability](Erdos917/RootedStability.lean) bounds the edge count and the edit distance to a complete bipartite graph at the same cut.
+* [RootedQuarter](Erdos917/RootedQuarter.lean) derives a local quarter bound with a degree allowance and a stability estimate.
+* [RootedMatching](Erdos917/RootedMatching.lean) specializes the finite estimate to induced matchings.
+* [RootedLimit](Erdos917/RootedLimit.lean) proves the asymptotic quarter upper bound if the induced matching number is $o(\sqrt n)$.
+* [RootedExceptions](Erdos917/RootedExceptions.lean) forces many large private sets at every vertex of near-maximum degree in a graph exceeding the quarter bound by a fixed proportion.
 
 ## Verification
 

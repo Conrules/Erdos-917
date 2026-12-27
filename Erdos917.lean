@@ -1574,3 +1574,16 @@ import Erdos917.RepresentativeSet
 import Erdos917.RepresentativeForm
 import Erdos917.WitnessSystem
 import Erdos917.WitnessTransfer
+import Erdos917.RootedRelation
+import Erdos917.RootedSquare
+import Erdos917.RootedPins
+import Erdos917.RootedPrivate
+import Erdos917.RootedHits
+import Erdos917.RootedCross
+import Erdos917.RootedCubic
+import Erdos917.RootedCut
+import Erdos917.RootedStability
+import Erdos917.RootedQuarter
+import Erdos917.RootedMatching
+import Erdos917.RootedLimit
+import Erdos917.RootedExceptions

@@ -450,6 +450,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [BatchGroup](Erdos917/BatchGroup.lean) counts common nonneighbors of disjoint private edges inside a larger set.
 * [InternalPrice](Erdos917/InternalPrice.lean) uses the triangle cost gap to bound internal edges in a neighborhood.
 * [GroupFlow](Erdos917/GroupFlow.lean) bounds the missing pairs that must fall within the union of three classes.
+* [GroupRest](Erdos917/GroupRest.lean) bounds the internal arcs left after deleting matched vertices.
+* [Placement](Erdos917/Placement.lean) charges missing pairs from the third shore to one shore and one single-anchor class.
+* [PlaceSet](Erdos917/PlaceSet.lean) uses separate exterior costs for the two placement inequalities.
+* [LinkSet](Erdos917/LinkSet.lean) instantiates the private-link estimate on the three cyclic shores.
+* [LinkedTriangle](Erdos917/LinkedTriangle.lean) proves that the refined, private-link and placement estimates hold for one choice of covers.
 
 ## Verification
 

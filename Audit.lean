@@ -1375,3 +1375,13 @@ import Erdos917
 #print axioms Erdos917.missing_into
 #print axioms Erdos917.flow_demand
 #print axioms Erdos917.flow_budget
+#print axioms Erdos917.shoreArcs_le
+#print axioms Erdos917.arcs_union
+#print axioms Erdos917.arcs_after_removal
+#print axioms Erdos917.group_after_removal
+#print axioms Erdos917.Accounts.Placement.mono
+#print axioms Erdos917.Accounts.place_shore
+#print axioms Erdos917.Accounts.place_set
+#print axioms Erdos917.Accounts.private_limit
+#print axioms Erdos917.Accounts.link_set
+#print axioms Erdos917.Accounts.linked_triangle

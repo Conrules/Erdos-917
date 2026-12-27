@@ -725,3 +725,8 @@ import Erdos917.LinkShore
 import Erdos917.BatchGroup
 import Erdos917.InternalPrice
 import Erdos917.GroupFlow
+import Erdos917.GroupRest
+import Erdos917.Placement
+import Erdos917.PlaceSet
+import Erdos917.LinkSet
+import Erdos917.LinkedTriangle

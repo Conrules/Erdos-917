@@ -731,3 +731,16 @@ import Erdos917
 #print axioms Erdos917.ScreenedTriangleCost.density
 #print axioms Erdos917.ScreenedTriangleCost.strict
 #print axioms Erdos917.Accounts.reserved_program_cost
+#print axioms Erdos917.Selection.assigned
+#print axioms Erdos917.ShoreData.selection
+#print axioms Erdos917.ContactCount.double_absent
+#print axioms Erdos917.ContactCount.paired_point
+#print axioms Erdos917.ContactCount.paired_sum
+#print axioms Erdos917.weighted_shared
+#print axioms Erdos917.Accounts.Sound.allowance_eq
+#print axioms Erdos917.Accounts.joint_of_shores
+#print axioms Erdos917.Accounts.Reserved.weighted_row
+#print axioms Erdos917.Accounts.Reserved.joint_valid
+#print axioms Erdos917.Accounts.Reserved.joint_cost
+#print axioms Erdos917.Accounts.joint_triangle
+#print axioms Erdos917.Accounts.joint_program_cost

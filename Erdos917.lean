@@ -271,3 +271,8 @@ import Erdos917.ReserveData
 import Erdos917.ReserveTriangle
 import Erdos917.ReserveProgram
 import Erdos917.ReserveTransfer
+import Erdos917.Selection
+import Erdos917.PairedSelection
+import Erdos917.WeightedShared
+import Erdos917.JointBound
+import Erdos917.JointProgram

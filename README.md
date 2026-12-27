@@ -322,6 +322,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [ReserveTriangle](Erdos917/ReserveTriangle.lean) realizes the three matching estimates with the same common reserve.
 * [ReserveProgram](Erdos917/ReserveProgram.lean) gives fifteen additional rows by combining the three matching estimates with five bounds on the reserve.
 * [ReserveTransfer](Erdos917/ReserveTransfer.lean) transfers certificates that use the reserve to an asymptotic bound for both notions of criticality.
+* [Selection](Erdos917/Selection.lean) chooses each full private family before imposing the visibility condition.
+* [PairedSelection](Erdos917/PairedSelection.lean) charges the pair overlap once and uses the triple overlap for any second charge.
+* [WeightedShared](Erdos917/WeightedShared.lean) weights the shared-color estimate by any real factor at least one, retaining unused reach on the third shore.
+* [JointBound](Erdos917/JointBound.lean) applies the weighted estimate to the two visible selections.
+* [JointProgram](Erdos917/JointProgram.lean) adds the weighted inequalities to the program with the entire common excess reserved.
 
 ## Verification
 

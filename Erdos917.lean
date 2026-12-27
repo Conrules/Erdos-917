@@ -514,3 +514,11 @@ import Erdos917.Cases3920Part168
 import Erdos917.Cases3920Part169
 import Erdos917.Cases3920Total
 import Erdos917.Density304
+import Erdos917.OddCycle
+import Erdos917.JoinColors
+import Erdos917.JoinCritical
+import Erdos917.OreAttach
+import Erdos917.ConstructionCount
+import Erdos917.SixMaximum
+import Erdos917.Extremal
+import Erdos917.RunningMaximum

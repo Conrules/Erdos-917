@@ -18,6 +18,16 @@ The proof uses a single spanning subgraph $F$ of $G$. [UniformEdgeCost](Erdos917
 
 [Cases3920Total](Erdos917/Cases3920Total.lean) joins 3,117 branches. The kernel checks the integer coefficients and squares using [WidePacket](Erdos917/WidePacket.lean). [FanTransfer](Erdos917/FanTransfer.lean) converts this certificate into a bound for graphs.
 
+## The extremal function
+
+[SixMaximum](Erdos917/SixMaximum.lean) defines $f_6(n)$ with the vertex and edge conditions of [the formal problem statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/917.lean). The construction joins two odd cycles with orders differing by at most two. For odd $n$ it first constructs a graph on $n-5$ vertices, then uses an Ore composition with a six-clique to gain five vertices and fourteen edges. In particular $4 f_6(n)+6n\ge n^2+57$ for every $n\ge 11$.
+
+[Extremal](Erdos917/Extremal.lean) proves `sixDensity_bounds` for this function.
+
+$$\frac14\le\liminf_{n\to\infty}\frac{f_6(n)}{n^2}\le\limsup_{n\to\infty}\frac{f_6(n)}{n^2}\le0.304.$$
+
+Theorem `sixAsymptotic_iff` reduces the conjectured asymptotic equivalence to the upper estimate with coefficient $1/4+\varepsilon$. [RunningMaximum](Erdos917/RunningMaximum.lean) proves that allowing isolated vertices gives exactly $\max_{m\le n} f_6(m)$. The asymptotic question is equivalent for these two conventions.
+
 ## Earlier bounds
 
 [Density3045](Erdos917/Density3045.lean) proves the bound of 0.3045 using [475 branches](Erdos917/Cases3910Total.lean) without the uniform triangle estimate.
@@ -363,6 +373,14 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cases3920Setup](Erdos917/Cases3920Setup.lean) fixes the price lists for the bound of 0.304.
 * [Cases3920Total](Erdos917/Cases3920Total.lean) combines all 3,117 leaves at target 3920.
 * [Density304](Erdos917/Density304.lean) proves the bound of 0.304 for six-critical graphs.
+* [OddCycle](Erdos917/OddCycle.lean) proves edge criticality of odd cycles by cutting the cyclic order at a deleted edge.
+* [JoinColors](Erdos917/JoinColors.lean) provides the obstruction and the coloring after deletion of a cross edge.
+* [JoinCritical](Erdos917/JoinCritical.lean) counts the edges in a complete join and proves criticality for the two-cycle construction.
+* [OreAttach](Erdos917/OreAttach.lean) handles all three kinds of edge deletion in an Ore composition with a six-clique.
+* [ConstructionCount](Erdos917/ConstructionCount.lean) computes the net gain of fourteen edges and relabels arbitrary finite constructions.
+* [SixMaximum](Erdos917/SixMaximum.lean) bounds the strict extremal function on even and odd orders.
+* [Extremal](Erdos917/Extremal.lean) proves the interval for the lower and upper limits and identifies the remaining upper-bound problem.
+* [RunningMaximum](Erdos917/RunningMaximum.lean) proves that allowing isolated vertices gives the running maximum, and proves equivalence of the two asymptotic questions.
 
 ## Verification
 

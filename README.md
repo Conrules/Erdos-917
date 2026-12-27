@@ -504,6 +504,20 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cases769Setup](Erdos917/Cases769Setup.lean) sets the parameters for the minimum-triangle bound of 0.769.
 * [Cases769Total](Erdos917/Cases769Total.lean) combines all 679 certificate leaves for the minimum-triangle bound.
 * [Triangle769](Erdos917/Triangle769.lean) proves the uniform cost gap of 0.769 for every retained triangle under the low-cost hypothesis.
+* [TriangleRate](Erdos917/TriangleRate.lean) uses a triangle cost bound in thousandths to price adjacent pairs.
+* [RateSplit](Erdos917/RateSplit.lean) applies the variable price to rectangles on either side of a shore.
+* [RatePlacement](Erdos917/RatePlacement.lean) charges internal arcs after a matching at the given price.
+* [RatePlaceSet](Erdos917/RatePlaceSet.lean) checks both placements using the same exterior costs.
+* [RateFlow](Erdos917/RateFlow.lean) uses the price in the truncated missing-pair count.
+* [RateFlowSet](Erdos917/RateFlowSet.lean) gives both truncated counts for one anchor triple.
+* [RateLinked](Erdos917/RateLinked.lean) selects graph data that simultaneously realize the priced inequalities.
+* [RateOutside](Erdos917/RateOutside.lean) eliminates exterior costs from the variable-price rows.
+* [RateRefined](Erdos917/RateRefined.lean) combines the incidence and rectangle rows for the chosen rate.
+* [RatePlaces](Erdos917/RatePlaces.lean) encodes placements with an adjustable triangle bound.
+* [RateSystem](Erdos917/RateSystem.lean) combines the priced inequalities with the private-link estimates.
+* [RateCapped](Erdos917/RateCapped.lean) encodes both truncated counts for every pair of slopes.
+* [RateTransfer](Erdos917/RateTransfer.lean) transfers a certificate at any verified triangle rate to the edge estimate.
+* [CertifiedRate](Erdos917/CertifiedRate.lean) supplies the verified triangle rate of 769 thousandths to the density program.
 
 ## Verification
 

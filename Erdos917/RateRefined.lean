@@ -1,0 +1,48 @@
+import Erdos917.RateOutside
+import Erdos917.RefinedProgram
+
+/-!
+# The common system with a variable triangle gap
+-/
+
+namespace Erdos917.Slots.Expanded
+noncomputable section
+
+def rateRefined (τ : ℕ) (p : RefinedPrices) : Rows where
+  lines := (paired p.old p.shared []).lines ++
+    [1000 • (X 2+X 3)-τ • X 0,commonLine 0,commonLine 1,commonLine 2]
+  bounds := (paired p.old p.shared []).bounds ++
+    matchingRows 0 1 p.pairs p.incidences ++ matchingRows 1 0 p.pairs p.incidences ++
+    matchingRows 2 0 p.pairs p.incidences ++ p.exterior.flatMap (fun k => rateOutsideRowsAt τ k.1 k.2)
+
+end
+end Erdos917.Slots.Expanded
+
+namespace Erdos917.Accounts
+open SimpleGraph Slots Slots.Expanded
+open scoped Classical
+
+variable {τ : ℕ} {t : Data} {x y z : Loss} {w L R : ℝ}
+
+theorem RateRefined.valid (c : RateRefined τ t x y z w L R) (p : RefinedPrices) :
+    (rateRefined τ p).Valid (t.expanded x y z) := by
+  have h := c.old
+  have base := h.paired_valid c.joint c.fan c.chain c.left c.dual p.old p.shared []
+  constructor
+  · simp only [rateRefined,List.forall_mem_append]
+    refine ⟨base.1,?_⟩
+    simp only [List.forall_mem_cons,List.not_mem_nil,false_implies,implies_true,and_true,
+      commonLine,Form.eval_sub,Form.eval_add,Form.eval_scale,t.low,t.X0,t.X1,t.X2,t.X3,t.X4,
+      h.first.size,h.second.size,h.third.size]
+    push_cast
+    exact ⟨by linarith only [c.gap],by linarith only [c.first],
+      by linarith only [c.second],by linarith only [c.third]⟩
+  simp only [rateRefined,List.forall_mem_append]
+  refine ⟨⟨⟨⟨base.2,h.viewA.matching_rows h.second c.pairs.a c.localPrice.first _ _⟩,
+    h.viewB.matching_rows h.first c.pairs.b c.localPrice.second _ _⟩,
+    h.viewD.matching_rows h.first c.pairs.d c.localPrice.third _ _⟩,?_⟩
+  intro r hr
+  obtain ⟨⟨k,j⟩,_,mem⟩ := List.mem_flatMap.mp hr
+  exact c.outside_rows k j r mem
+
+end Erdos917.Accounts

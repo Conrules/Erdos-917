@@ -1124,3 +1124,17 @@ import Erdos917.Cases769Part50
 import Erdos917.Cases769Part51
 import Erdos917.Cases769Total
 import Erdos917.Triangle769
+import Erdos917.TriangleRate
+import Erdos917.RateSplit
+import Erdos917.RatePlacement
+import Erdos917.RatePlaceSet
+import Erdos917.RateFlow
+import Erdos917.RateFlowSet
+import Erdos917.RateLinked
+import Erdos917.RateOutside
+import Erdos917.RateRefined
+import Erdos917.RatePlaces
+import Erdos917.RateSystem
+import Erdos917.RateCapped
+import Erdos917.RateTransfer
+import Erdos917.CertifiedRate

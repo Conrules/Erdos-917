@@ -398,6 +398,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [Cases3930Total](Erdos917/Cases3930Total.lean) combines all 1,205 leaves at target 3930.
 * [Density3035](Erdos917/Density3035.lean) proves the bound of 0.3035 for six-critical graphs.
 * [Extremal3035](Erdos917/Extremal3035.lean) applies the bound of 0.3035 to the extremal function.
+* [TwoTargets](Erdos917/TwoTargets.lean) separates the reached rows from the other rows of a witness set.
+* [TwoRows](Erdos917/TwoRows.lean) combines both exterior estimates even for non-nested target sets.
+* [TwoPrice](Erdos917/TwoPrice.lean) charges the width left once the private columns have been counted.
+* [TwoProgram](Erdos917/TwoProgram.lean) encodes the remaining rectangle on all three shores.
+* [TwoTransfer](Erdos917/TwoTransfer.lean) transfers certificates with the remaining width to the graph bound.
 
 ## Verification
 

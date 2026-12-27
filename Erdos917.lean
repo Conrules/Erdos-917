@@ -598,3 +598,8 @@ import Erdos917.Cases3930Part63
 import Erdos917.Cases3930Total
 import Erdos917.Density3035
 import Erdos917.Extremal3035
+import Erdos917.TwoTargets
+import Erdos917.TwoRows
+import Erdos917.TwoPrice
+import Erdos917.TwoProgram
+import Erdos917.TwoTransfer

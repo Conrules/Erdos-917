@@ -1418,3 +1418,10 @@ import Erdos917
 #print axioms Erdos917.rank_aggregate
 #print axioms Erdos917.shift_tangent
 #print axioms Erdos917.shift_collection
+#print axioms Erdos917.both_after_removal
+#print axioms Erdos917.shift_budget
+#print axioms Erdos917.Accounts.reanchor_shore
+#print axioms Erdos917.Accounts.combine_shift
+#print axioms Erdos917.Accounts.shift_slope
+#print axioms Erdos917.Accounts.Reanchored.bound
+#print axioms Erdos917.Accounts.shift_set

@@ -471,6 +471,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [RankAggregate](Erdos917/RankAggregate.lean) sums the rank bounds at all choices of that anchor.
 * [ShiftCost](Erdos917/ShiftCost.lean) bounds the combined cost of these covers.
 * [ShiftCollect](Erdos917/ShiftCollect.lean) records a uniform family of inequalities as the third anchor varies.
+* [ShiftBudget](Erdos917/ShiftBudget.lean) bounds the missing pairs meeting both sides of an enlarged shore.
+* [ShiftSystem](Erdos917/ShiftSystem.lean) combines those budgets with the rank inequalities for changing the third anchor.
+* [ShiftBound](Erdos917/ShiftBound.lean) eliminates the intermediate counts by a scalar inequality.
+* [ShiftSet](Erdos917/ShiftSet.lean) uses both orders of the first two anchors with one choice of covers.
 
 ## Verification
 

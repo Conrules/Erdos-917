@@ -431,6 +431,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [IncidentPrice](Erdos917/IncidentPrice.lean) combines the local weights and the degree remainder on one shore.
 * [IncidentSide](Erdos917/IncidentSide.lean) records the incidence inequalities on all three shores.
 * [RefinedTriangle](Erdos917/RefinedTriangle.lean) realizes the strengthened bounds simultaneously in a screened graph.
+* [MatchingProgram](Erdos917/MatchingProgram.lean) writes the matching and local incidence prices as integer quadratic forms.
+* [SplitProgram](Erdos917/SplitProgram.lean) eliminates the two exterior bills separately and together.
+* [RefinedProgram](Erdos917/RefinedProgram.lean) transfers certificates for the combined system to screened graphs.
 
 ## Verification
 

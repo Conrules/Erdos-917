@@ -1267,3 +1267,17 @@ import Erdos917
 #print axioms Erdos917.Accounts.incident_side
 #print axioms Erdos917.Accounts.incident_set
 #print axioms Erdos917.Accounts.refined_triangle
+#print axioms Erdos917.Accounts.ExtraView.capacity_row
+#print axioms Erdos917.Accounts.ExtraView.remainder_eq
+#print axioms Erdos917.Accounts.ExtraView.extra_pairs
+#print axioms Erdos917.Accounts.ExtraView.pair_row
+#print axioms Erdos917.Accounts.ExtraView.local_row
+#print axioms Erdos917.Accounts.ExtraView.matching_rows
+#print axioms Erdos917.Accounts.ExtraView.outside_term
+#print axioms Erdos917.Accounts.Reserved.reach_rest
+#print axioms Erdos917.Accounts.Reserved.service_rest
+#print axioms Erdos917.Accounts.Refined.bills
+#print axioms Erdos917.Accounts.Refined.outside_rows
+#print axioms Erdos917.Accounts.Refined.valid
+#print axioms Erdos917.Accounts.Refined.bound
+#print axioms Erdos917.Accounts.refined_program_cost

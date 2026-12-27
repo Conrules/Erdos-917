@@ -647,3 +647,6 @@ import Erdos917.DegreeRemainder
 import Erdos917.IncidentPrice
 import Erdos917.IncidentSide
 import Erdos917.RefinedTriangle
+import Erdos917.MatchingProgram
+import Erdos917.SplitProgram
+import Erdos917.RefinedProgram

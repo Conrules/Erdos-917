@@ -603,3 +603,8 @@ import Erdos917.TwoRows
 import Erdos917.TwoPrice
 import Erdos917.TwoProgram
 import Erdos917.TwoTransfer
+import Erdos917.PairArcs
+import Erdos917.PairSurplus
+import Erdos917.PairSumBound
+import Erdos917.PairTangent
+import Erdos917.PairShore

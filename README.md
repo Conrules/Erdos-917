@@ -403,6 +403,11 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [TwoPrice](Erdos917/TwoPrice.lean) charges the width left once the private columns have been counted.
 * [TwoProgram](Erdos917/TwoProgram.lean) encodes the remaining rectangle on all three shores.
 * [TwoTransfer](Erdos917/TwoTransfer.lean) transfers certificates with the remaining width to the graph bound.
+* [PairArcs](Erdos917/PairArcs.lean) partitions all arcs using a matching from a minimum cover into its complement.
+* [PairSurplus](Erdos917/PairSurplus.lean) charges a pair of opposite retained edges after both matching payments.
+* [PairSumBound](Erdos917/PairSumBound.lean) bounds the cost-weighted internal arc count by the surplus on matched and unmatched vertices.
+* [PairTangent](Erdos917/PairTangent.lean) converts the weighted estimate into quadratic inequalities with two free parameters.
+* [PairShore](Erdos917/PairShore.lean) compares the marked and chain four-clique bounds on one shore.
 
 ## Verification
 

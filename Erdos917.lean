@@ -2508,3 +2508,15 @@ import Erdos917.WeightedRows
 import Erdos917.WeightedDemand
 import Erdos917.WeightedOptimal
 import Erdos917.WeightedLocal
+import Erdos917.PoolPalette
+import Erdos917.PoolBridge
+import Erdos917.PoolRank
+import Erdos917.PoolStable
+import Erdos917.PoolResidual
+import Erdos917.PoolReserve
+import Erdos917.PoolMatch
+import Erdos917.PoolExtract
+import Erdos917.PoolShore
+import Erdos917.PoolPiece
+import Erdos917.PoolOther
+import Erdos917.PoolFinal

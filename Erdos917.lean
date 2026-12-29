@@ -1671,3 +1671,6 @@ import Erdos917.SavedFlow
 import Erdos917.SavedLocal
 import Erdos917.SavedSet
 import Erdos917.SavedRectangle
+import Erdos917.ViewDiscount
+import Erdos917.ViewMarked
+import Erdos917.ViewPair

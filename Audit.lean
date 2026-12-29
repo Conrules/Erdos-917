@@ -2648,3 +2648,6 @@ import Erdos917
 #print axioms Erdos917.Accounts.saved_set
 #print axioms Erdos917.row_rectangle
 #print axioms Erdos917.ShoreData.saved_rectangle
+#print axioms Erdos917.Cheap.discounted_reserve
+#print axioms Erdos917.ShoreData.discounted
+#print axioms Erdos917.Cheapest.discounted_price

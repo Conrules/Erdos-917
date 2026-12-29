@@ -660,6 +660,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 
 [PairedShore](Erdos917/PairedShore.lean) uses a second marked four-clique if an exterior vertex sees both endpoints of a matching edge. After paying for the matching this reserves only one position per pair. [SavedRectangle](Erdos917/SavedRectangle.lean) keeps a rectangle of width $y-m$, where $y$ is the size of the shore and $m$ the size of its minimum vertex cover. [SavedSet](Erdos917/SavedSet.lean) bounds the flow to a third shore in both orders. These lemmas are independent of the integer certificates for the current density bound.
 
+## Matching savings for a cheapest triangle
+
+[ViewPair](Erdos917/ViewPair.lean) gives a strengthened reserve inequality for the vertices that see just one anchor of a cheapest triangle. Every matching edge in the other two shores consumes one position. The [marked clique estimate](Erdos917/ViewMarked.lean) pays for the second incidence when it occurs. This is available separately from the certificate used for the current triangle bound.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

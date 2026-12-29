@@ -2478,3 +2478,8 @@ import Erdos917.InsideLeast
 import Erdos917.InsideArcs
 import Erdos917.InsideShore
 import Erdos917.InsidePrice
+import Erdos917.RowShare
+import Erdos917.ShareDemand
+import Erdos917.ShareArcs
+import Erdos917.ShareBudget
+import Erdos917.ShareLocal

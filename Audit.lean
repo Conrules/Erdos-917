@@ -3646,3 +3646,12 @@ import Erdos917
 #print axioms Erdos917.ShoreData.inside_price
 #print axioms Erdos917.ShoreData.inside_plain
 #print axioms Erdos917.ShoreData.inside_local
+#print axioms Erdos917.rowShare_exists
+#print axioms Erdos917.RowShare.split_cost
+#print axioms Erdos917.RowShare.self_cost
+#print axioms Erdos917.shared_demand
+#print axioms Erdos917.shared_cross
+#print axioms Erdos917.shared_self
+#print axioms Erdos917.cross_from_holes
+#print axioms Erdos917.shared_budget
+#print axioms Erdos917.Accounts.shared_local_flow

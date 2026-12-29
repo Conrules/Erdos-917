@@ -2435,3 +2435,17 @@ import Erdos917.HalfArcs
 import Erdos917.HalfCharge
 import Erdos917.HalfTangent
 import Erdos917.HalfShore
+import Erdos917.ReuseShared
+import Erdos917.ReuseTuples
+import Erdos917.ReuseVolume
+import Erdos917.ReuseMoment
+import Erdos917.ReuseHeavy
+import Erdos917.ReuseCharge
+import Erdos917.CrossingCorner
+import Erdos917.CrossingThin
+import Erdos917.CrossingTotal
+import Erdos917.CrossingAbundance
+import Erdos917.ReuseSparse
+import Erdos917.ReuseBound
+import Erdos917.ReuseTest
+import Erdos917.ReuseLimit

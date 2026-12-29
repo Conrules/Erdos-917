@@ -1664,3 +1664,10 @@ import Erdos917.CubeSharp
 import Erdos917.CubeMetric
 import Erdos917.CubeBall
 import Erdos917.CubeUnion
+import Erdos917.PairedNeighbors
+import Erdos917.PairedShore
+import Erdos917.NeighborRows
+import Erdos917.SavedFlow
+import Erdos917.SavedLocal
+import Erdos917.SavedSet
+import Erdos917.SavedRectangle

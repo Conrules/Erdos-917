@@ -2635,3 +2635,16 @@ import Erdos917
 #print axioms Erdos917.TraceFit.Cube.region_row
 #print axioms Erdos917.TraceFit.Cube.regions_fit
 #print axioms Erdos917.TraceFit.Cube.regions_count
+#print axioms Erdos917.CoverMatch.paired_neighbors
+#print axioms Erdos917.ShoreData.paired_neighbors
+#print axioms Erdos917.RowPrice.add
+#print axioms Erdos917.RowPrice.cap
+#print axioms Erdos917.RowPrice.tangent
+#print axioms Erdos917.ShoreData.neighbor_price
+#print axioms Erdos917.row_of_edges
+#print axioms Erdos917.saved_flow
+#print axioms Erdos917.Accounts.SavedLocalFlow.mono
+#print axioms Erdos917.Accounts.saved_local_flow
+#print axioms Erdos917.Accounts.saved_set
+#print axioms Erdos917.row_rectangle
+#print axioms Erdos917.ShoreData.saved_rectangle

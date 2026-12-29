@@ -656,6 +656,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 
 [CubeUnion](Erdos917/CubeUnion.lean) allows any incidence covered by a complete region consisting of a label and the ball of radius $R$ around its negative. A witness can be a union of such regions. The bound for bridge pairs remains $2d 2^d |V|/L^2$ when $0<L<d$ and $2L\le R$. [CubeSharp](Erdos917/CubeSharp.lean) gives a kernel with a strictly positive coefficient on the whole outer sphere. [CubeMetric](Erdos917/CubeMetric.lean) moves that sphere to detect the designated point without leaving the allowed ball.
 
+## A common neighbor of a matched pair
+
+[PairedShore](Erdos917/PairedShore.lean) uses a second marked four-clique if an exterior vertex sees both endpoints of a matching edge. After paying for the matching this reserves only one position per pair. [SavedRectangle](Erdos917/SavedRectangle.lean) keeps a rectangle of width $y-m$, where $y$ is the size of the shore and $m$ the size of its minimum vertex cover. [SavedSet](Erdos917/SavedSet.lean) bounds the flow to a third shore in both orders. These lemmas are independent of the integer certificates for the current density bound.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

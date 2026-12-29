@@ -5251,3 +5251,11 @@ import Erdos917.FanPrice
 import Erdos917.FanMarked
 import Erdos917.AugmentedDemand
 import Erdos917.FanFlow
+import Erdos917.ChargeLaw
+import Erdos917.ChargeAvoid
+import Erdos917.ChargeFactors
+import Erdos917.ChargeProducts
+import Erdos917.ChargeRates
+import Erdos917.ChargeProbe
+import Erdos917.ChargeTail
+import Erdos917.ChargeScale

@@ -2459,3 +2459,11 @@ import Erdos917.EdgePackRobust
 import Erdos917.EdgePackLoad
 import Erdos917.EdgePackSchedule
 import Erdos917.EdgePackForce
+import Erdos917.StopPairs
+import Erdos917.StopQuick
+import Erdos917.StopAgree
+import Erdos917.StopHit
+import Erdos917.StopSource
+import Erdos917.StopTally
+import Erdos917.StopBinary
+import Erdos917.StopCost

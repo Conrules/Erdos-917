@@ -2,15 +2,40 @@
 
 [Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. This repository proves partial results for the six-color problem.
 
-**Start with the [guide to the main Lean theorems](THEOREMS.md).** It gives the hypotheses, conclusions and source locations of the principal results. The unconditional upper coefficient proved here is **0.30255**. Several sufficient conditions give the conjectured **0.25** for restricted families. Establishing 0.25 for all six-critical graphs remains the main gap in this development.
+**Start with the [guide to the main Lean theorems](THEOREMS.md).** It gives the hypotheses, conclusions and source locations of the principal results. The unconditional upper coefficient proved here is **0.3021**. Several sufficient conditions give the conjectured **0.25** for restricted families. Establishing 0.25 for all six-critical graphs remains the main gap in this development.
 
-## A bound of 0.30255
+## The upper bound of 0.3021
+
+For every $\varepsilon>0$ and all sufficiently large $n$, each six-critical graph $G$ of order $n$ satisfies
+
+$$
+|E(G)| < (0.3021+\varepsilon)n^2.
+$$
+
+[Density3021](Erdos917/Density3021.lean) proves this in `density_3021` for edge-critical graphs allowing isolated vertices and in `strict_density_3021` for graphs also satisfying vertex criticality. The bound leaves a gap of $0.0521$ to the target. No priority claim is made.
+
+1. [Screened](Erdos917/Screened.lean) constructs a spanning subgraph $F$ after removing a vanishing proportion of all possible edges. Give each vertex cost $c_x=n-d_F(x)+4$.
+2. If the total cost is below $0.3958n^2$, [Triangle776](Erdos917/Triangle776.lean) proves $c_a+c_b+c_c>\min_x c_x+0.776(n+2)$ for every triangle of $F$. This step uses the [first certificate](Erdos917/Cases778Total.lean).
+3. [WitnessTransfer](Erdos917/WitnessTransfer.lean) uses that triangle inequality in the second stage. A greedy choice of anchors produces inequalities for degrees, matchings, and private witnesses. [Cases3958Total](Erdos917/Cases3958Total.lean) joins 2,715 proof modules covering 50,682 leaves. The resulting bound on total cost gives $2|E(F)|\le0.6042n^2+4n$ when $n\ge2{,}000{,}000$.
+4. Adding back the deleted edges and absorbing the linear term yields the asymptotic upper bound for $G$.
+
+## The extremal function
+
+[SixMaximum](Erdos917/SixMaximum.lean) defines $f_6(n)$ with the vertex and edge conditions of [the formal problem statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/917.lean). The construction joins two odd cycles with orders differing by at most two. For odd $n$ it first constructs a graph on $n-5$ vertices, then uses an Ore composition with a six-clique to gain five vertices and fourteen edges. In particular $4 f_6(n)+6n\ge n^2+57$ for every $n\ge 11$.
+
+[Extremal3021](Erdos917/Extremal3021.lean) proves `sixDensity_bounds_3021` for this function and `edgeDensity_bounds_3021` for the version allowing isolated vertices.
+
+$$\frac14\le\liminf_{n\to\infty}\frac{f_6(n)}{n^2}\le\limsup_{n\to\infty}\frac{f_6(n)}{n^2}\le0.3021.$$
+
+Theorem [`sixAsymptotic_iff`](Erdos917/Extremal.lean) reduces the conjectured asymptotic equivalence to the upper estimate with coefficient $1/4+\varepsilon$. [RunningMaximum](Erdos917/RunningMaximum.lean) proves that allowing isolated vertices gives exactly $\max_{m\le n} f_6(m)$. The asymptotic question is equivalent for these two conventions.
+
+## The earlier bound of 0.30255
 
 [Density30255](Erdos917/Density30255.lean) proves that for every $\varepsilon>0$ and every sufficiently large $n$, an edge-critical six-chromatic graph $G$ of order $n$ satisfies
 
 $$|E(G)| < (0.30255+\varepsilon)n^2.$$
 
-The declarations `density_30255` and `strict_density_30255` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. The gap between this coefficient and $1/4$ is $0.05255$. No claim about priority or the best known bound is made.
+The declarations `density_30255` and `strict_density_30255` apply to the edge-critical formulation allowing isolated vertices and to the formulation also requiring vertex criticality, respectively. This proof uses a smaller certificate and a weaker triangle estimate.
 
 The proof uses a single spanning subgraph $F$ of $G$. [UniformEdgeCost](Erdos917/UniformEdgeCost.lean) bounds common-neighborhood costs on original edges outside a small exceptional set. [Screened](Erdos917/Screened.lean) removes the exceptional incidences while preserving both omitted-color conditions.
 
@@ -25,16 +50,6 @@ The proof uses a single spanning subgraph $F$ of $G$. [UniformEdgeCost](Erdos917
 [TruncatedSum](Erdos917/TruncatedSum.lean) caps each internal degree by the actual number of missing pairs on the third shore. [RateFlow](Erdos917/RateFlow.lean) applies the bound to the vertices seeing just one anchor. [RateTransfer](Erdos917/RateTransfer.lean) converts the certificate on 29 linear and 732 quadratic inequalities into the bound for graphs.
 
 [Cases3949Total](Erdos917/Cases3949Total.lean) joins 6,906 branches. The kernel checks the integer coefficients and squares using [WidePacket](Erdos917/WidePacket.lean).
-
-## The extremal function
-
-[SixMaximum](Erdos917/SixMaximum.lean) defines $f_6(n)$ with the vertex and edge conditions of [the formal problem statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/917.lean). The construction joins two odd cycles with orders differing by at most two. For odd $n$ it first constructs a graph on $n-5$ vertices, then uses an Ore composition with a six-clique to gain five vertices and fourteen edges. In particular $4 f_6(n)+6n\ge n^2+57$ for every $n\ge 11$.
-
-[Extremal30255](Erdos917/Extremal30255.lean) proves `sixDensity_bounds_30255` for this function and `edgeDensity_bounds_30255` for the version allowing isolated vertices.
-
-$$\frac14\le\liminf_{n\to\infty}\frac{f_6(n)}{n^2}\le\limsup_{n\to\infty}\frac{f_6(n)}{n^2}\le0.30255.$$
-
-Theorem [`sixAsymptotic_iff`](Erdos917/Extremal.lean) reduces the conjectured asymptotic equivalence to the upper estimate with coefficient $1/4+\varepsilon$. [RunningMaximum](Erdos917/RunningMaximum.lean) proves that allowing isolated vertices gives exactly $\max_{m\le n} f_6(m)$. The asymptotic question is equivalent for these two conventions.
 
 ## Earlier bounds
 
@@ -668,7 +683,7 @@ The conditional implication proved in R3 remains valid. These graphs address the
 
 ## A triangle cost gap of 0.776
 
-[Triangle776](Erdos917/Triangle776.lean) proves that if the normalized cost is less than 0.3958, the screened graph satisfies the triangle rate 0.776. The auxiliary contribution 0.002 is included in the [certificate at 0.778](Erdos917/Cases778Total.lean). The triangle estimate by itself does not imply a new unconditional extremal bound.
+[Triangle776](Erdos917/Triangle776.lean) proves that if the normalized cost is less than 0.3958, the screened graph satisfies the triangle rate 0.776. The auxiliary contribution 0.002 is included in the [certificate at 0.778](Erdos917/Cases778Total.lean). [WitnessTransfer](Erdos917/WitnessTransfer.lean) uses this estimate in the proof of the bound of 0.3021.
 
 ## Different samples for different witnesses
 

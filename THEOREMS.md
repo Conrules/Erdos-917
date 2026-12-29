@@ -9,18 +9,18 @@ For the strict extremal function and for the version allowing isolated vertices,
 $$
 \frac14 \le \liminf_{n\to\infty}\frac{f_6(n)}{n^2}
 \le \limsup_{n\to\infty}\frac{f_6(n)}{n^2}
-\le 0.30255.
+\le 0.3021.
 $$
 
-The remaining difference between the two outer bounds is $0.05255$. The inequalities alone do not establish convergence.
+The remaining difference between the two outer bounds is $0.0521$. The inequalities alone do not establish convergence.
 
 | Lean theorem | Hypotheses and conclusion |
 | --- | --- |
 | [`maximum_lower`](Erdos917/SixMaximum.lean) | For $n\ge11$, the strict maximum satisfies $4f_6(n)+6n\ge n^2+57$. |
 | [`edgeMaximum_eq`](Erdos917/RunningMaximum.lean) | For every $n$, the maximum allowing isolates equals $\max_{m\le n} f_6(m)$. |
-| [`density_30255`](Erdos917/Density30255.lean) | For every $\varepsilon>0$ and all sufficiently large $n$, every $n$-vertex graph with `EdgeCritical G 5` has fewer than $(0.30255+\varepsilon)n^2$ edges. |
-| [`strict_density_30255`](Erdos917/Density30255.lean) | The same bound holds under `StrictCritical G 6`. |
-| [`sixDensity_bounds_30255` and `edgeDensity_bounds_30255`](Erdos917/Extremal30255.lean) | The displayed bounds on the lower and upper limits hold under the two respective conventions. |
+| [`density_3021`](Erdos917/Density3021.lean) | For every $\varepsilon>0$ and all sufficiently large $n$, every $n$-vertex graph with `EdgeCritical G 5` has fewer than $(0.3021+\varepsilon)n^2$ edges. |
+| [`strict_density_3021`](Erdos917/Density3021.lean) | The same bound holds under `StrictCritical G 6`. |
+| [`sixDensity_bounds_3021` and `edgeDensity_bounds_3021`](Erdos917/Extremal3021.lean) | The displayed bounds on the lower and upper limits hold under the two respective conventions. |
 | [`sixAsymptotic_iff`](Erdos917/Extremal.lean) and [`edge_asymptotic_iff`](Erdos917/RunningMaximum.lean) | These give the reductions to the upper estimate and connect the asymptotic questions under the two conventions. |
 
 The parameter 5 in [`EdgeCritical G 5`](Erdos917/Critical.lean) is the number of available colors after deleting an edge. The original graph has chromatic number six. The strict version also requires criticality under vertex deletion.
@@ -33,7 +33,12 @@ $$
 \sum_x c_x=n^2+4n-2|E(F)|
 $$
 
-explains why a lower bound on costs gives an upper bound on edges. The [finite certificate](Erdos917/Cases3949Total.lean) and the [transfer to graphs](Erdos917/RateTransfer.lean) yield [`Screened.arcs_6051`](Erdos917/Density30255.lean). For $n\ge 2{,}000{,}000$ this bounds $2|E(F)|$ by $0.6051n^2+4n$. Dividing by two, adding back the deleted edges and absorbing the linear term gives the stated asymptotic coefficient.
+explains why a lower bound on costs gives an upper bound on edges. The proof uses two certificates.
+
+1. The [first certificate](Erdos917/Cases778Total.lean) has 15,034 leaves. Under the low-cost hypothesis, [`triangleRate_776`](Erdos917/Triangle776.lean) proves the triangle gap stated below. The auxiliary price in the certificate is $0.778$. An allowance of $0.002$ leaves the rate $0.776$.
+2. The [second certificate](Erdos917/Cases3958Total.lean) has 50,682 leaves. The initial inequalities come from a greedy triangle. [`Accounts.witness_program_cost`](Erdos917/WitnessTransfer.lean) transfers this finite calculation to graphs. The two steps meet in [`triangle_3021`](Erdos917/Density3021.lean).
+
+For $n\ge2{,}000{,}000$, [`Screened.arcs_6042`](Erdos917/Density3021.lean) bounds $2|E(F)|$ by $0.6042n^2+4n$. Dividing by two, adding back the deleted edges and absorbing the linear term gives the stated asymptotic coefficient. The earlier [`density_30255`](Erdos917/Density30255.lean) uses a smaller certificate.
 
 ## When the coefficient is one quarter
 
@@ -51,7 +56,15 @@ Each theorem gives $|E(G_n)|<(1/4+\varepsilon)n^2$ eventually for every $\vareps
 * [`EdgePack.forced` and `EdgePack.repeated`](Erdos917/EdgePackForce.lean) describe a restriction on a possible counterexample. Given a density surplus, an induced matching bound and the finite size conditions in the source, the first theorem finds a triangle with robust induced matchings at two of its three links. The second theorem packs matchings at one link under additional size and load constraints.
 * [`Accounts.shared_local_flow`](Erdos917/ShareLocal.lean) assumes a retained triangle, its matching data, a triangle cost rate and the indicated cost bounds. Two common real variables bound cross edges, missing pairs to the third class and the total missing pairs to two classes. The hypotheses and all seven conclusions are collected in `SharedFlow`.
 
-**Certificate status.** The `Cases3958Part` files check individual cases for the next cost estimate. A batch of such files alone establishes no new upper bound on $f_6(n)$. The unconditional bound above uses the completed 0.3949 cost estimate.
+## Further local estimates
+
+These estimates are available separately from the proof of the upper bound above.
+
+* [`Accounts.joint_row_set`](Erdos917/RankSet.lean) averages a rank inequality over choices of the third anchor. The resulting estimates use the same missing-pair counts as the other two shores.
+* [`Concentration.Prices.charged`](Erdos917/DoubleArcs.lean) and [`Accounts.expanded_set`](Erdos917/ExpandedSet.lean) bound internal edges and count missing pairs when both classes are enlarged.
+* [`ShoreData.private_tests`](Erdos917/WitnessShore.lean) separates private witnesses by their visible anchors and tests the resulting pairs against a third class.
+* [`weighted_degree`](Erdos917/WeightedHoles.lean) bounds the weighted degree sum by $R(s-R)$ on $s$ vertices if nonnegative vertex weights have total $R$ and every clique has weight at most one. [`ShoreData.weighted_flow`](Erdos917/WeightedLocal.lean) applies it to missing pairs. [`RowShare.optimize_demand`](Erdos917/WeightedOptimal.lean) recovers a saving of $q^2+Hq/s$ when $s>0$, with $q$ the allocation for the class and $H$ its excess-cost budget.
+* [`Pooled.certified`](Erdos917/PoolBridge.lean) permits the common neighbor to vary with a triple of vertices in the rectangle. [`pooled_rank`](Erdos917/PoolFinal.lean) combines this observation with cost bounds to lower-bound the number of missing pairs across two classes.
 
 ## Checking the results
 
@@ -66,10 +79,10 @@ lake env lean Audit.lean
 [`Erdos917.lean`](Erdos917.lean) imports the integrated development. [`Audit.lean`](Audit.lean) lists the declarations whose axiom dependencies are printed. To inspect a statement and its dependencies after building, use a small Lean file such as
 
 ```lean
-import Erdos917.Extremal30255
+import Erdos917.Extremal3021
 
-#check Erdos917.sixDensity_bounds_30255
-#print axioms Erdos917.sixDensity_bounds_30255
+#check Erdos917.sixDensity_bounds_3021
+#print axioms Erdos917.sixDensity_bounds_3021
 ```
 
 The [README](README.md) contains a longer account of the individual modules and earlier bounds.

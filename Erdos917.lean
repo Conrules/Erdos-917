@@ -2467,3 +2467,9 @@ import Erdos917.StopSource
 import Erdos917.StopTally
 import Erdos917.StopBinary
 import Erdos917.StopCost
+import Erdos917.StopView
+import Erdos917.StopCommon
+import Erdos917.StopUnique
+import Erdos917.StopExact
+import Erdos917.StopSeven
+import Erdos917.StopSevenCommon

@@ -668,6 +668,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 
 [Triangle776](Erdos917/Triangle776.lean) proves that if the normalized cost is less than 0.3958, the screened graph satisfies the triangle rate 0.776. The auxiliary contribution 0.002 is included in the [certificate at 0.778](Erdos917/Cases778Total.lean). The triangle estimate by itself does not imply a new unconditional extremal bound.
 
+## Different samples for different witnesses
+
+[FitDecode](Erdos917/FitDecode.lean) and [FitRepeat](Erdos917/FitRepeat.lean) give a Vandermonde construction. If every requested incidence can use any $k$ distinct occurrences of its vertex, a common linear map recovers $k$ independent copies. The choice of the occurrences is allowed to depend on the incidence. [FitLocalCount](Erdos917/FitLocalCount.lean) uses the sizes of the two test sets for the bridge count.
+
+[CubeSampleCount](Erdos917/CubeSampleCount.lean) applies the construction to a family of maps from the sign cube. For $m$ blocks on each side and test sets $X,Y$, the number $T$ of certified pairs satisfies $T k L^2 \le (|X|+|Y|)m d 2^d$. [CubeSamples](Erdos917/CubeSamples.lean) states the neighborhood and multiplicity hypotheses. These hypotheses have yet to be established for general critical graphs.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

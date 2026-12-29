@@ -2375,3 +2375,10 @@ import Erdos917.Cases778Part697
 import Erdos917.Cases778Part698
 import Erdos917.Cases778Total
 import Erdos917.Triangle776
+import Erdos917.FitDecode
+import Erdos917.FitFibers
+import Erdos917.FitRepeat
+import Erdos917.FitLocalCount
+import Erdos917.CubeBlocks
+import Erdos917.CubeSamples
+import Erdos917.CubeSampleCount

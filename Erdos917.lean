@@ -2430,3 +2430,8 @@ import Erdos917.UnionClass
 import Erdos917.UnionSelect
 import Erdos917.UnionShore
 import Erdos917.UnionPrice
+import Erdos917.HalfReserve
+import Erdos917.HalfArcs
+import Erdos917.HalfCharge
+import Erdos917.HalfTangent
+import Erdos917.HalfShore

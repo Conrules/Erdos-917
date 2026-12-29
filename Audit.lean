@@ -3632,3 +3632,17 @@ import Erdos917
 #print axioms Erdos917.seven_four_cost
 #print axioms Erdos917.AnchorTriple.seven_raw
 #print axioms Erdos917.AnchorTriple.seven_cost
+#print axioms Erdos917.PairWeights.cover_slack
+#print axioms Erdos917.PairWeights.after_matching
+#print axioms Erdos917.PairWeights.union_count
+#print axioms Erdos917.PairWeights.neighbor_price
+#print axioms Erdos917.PairWeights.inside_least
+#print axioms Erdos917.PairWeights.inside_square
+#print axioms Erdos917.CoverMatch.ends_degree
+#print axioms Erdos917.PairWeights.inside_all
+#print axioms Erdos917.ShoreData.positive_matching
+#print axioms Erdos917.small_internal_le
+#print axioms Erdos917.ShoreData.inside_all
+#print axioms Erdos917.ShoreData.inside_price
+#print axioms Erdos917.ShoreData.inside_plain
+#print axioms Erdos917.ShoreData.inside_local

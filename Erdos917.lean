@@ -2473,3 +2473,8 @@ import Erdos917.StopUnique
 import Erdos917.StopExact
 import Erdos917.StopSeven
 import Erdos917.StopSevenCommon
+import Erdos917.InsideUnion
+import Erdos917.InsideLeast
+import Erdos917.InsideArcs
+import Erdos917.InsideShore
+import Erdos917.InsidePrice

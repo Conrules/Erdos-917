@@ -1640,3 +1640,15 @@ import Erdos917.LinkSchedule
 import Erdos917.LinkForcing
 import Erdos917.LinkPairPrice
 import Erdos917.LinkLimit
+import Erdos917.FitGenerators
+import Erdos917.FitRows
+import Erdos917.FitCount
+import Erdos917.FitResidual
+import Erdos917.FitBudget
+import Erdos917.FitSplit
+import Erdos917.FitCorner
+import Erdos917.FitThin
+import Erdos917.FitTotal
+import Erdos917.FitAbundance
+import Erdos917.FitBound
+import Erdos917.FitLimit

@@ -642,6 +642,12 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [LinkPairPrice](Erdos917/LinkPairPrice.lean) permits exceptions among the ordered triangles.
 * [LinkLimit](Erdos917/LinkLimit.lean) proves the asymptotic upper bound of $1/4$ when almost every triangle has small local products.
 
+## Block representations of neighbor incidences
+
+[FitRows](Erdos917/FitRows.lean) allows a block of $k$ copies of each vertex and $r$ common generators. Every represented incidence must give the identity on the selected vertex and zero on non-neighbors. [FitCount](Erdos917/FitCount.lean) prices this family at $r/k$ per side. [FitSplit](Erdos917/FitSplit.lean) charges a private-selection bound only on incidences outside the represented family.
+
+[FitAbundance](Erdos917/FitAbundance.lean) forces many triangles that fail this combined test at every root if the density exceeds one quarter by a fixed amount. [FitLimit](Erdos917/FitLimit.lean) proves the quarter bound under a local condition on almost all triangles. In particular, it suffices that all neighbor incidences admit block representations with $r/k=o(n)$. These are conditional results.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

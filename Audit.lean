@@ -3679,3 +3679,17 @@ import Erdos917
 #print axioms Erdos917.two_shores_need
 #print axioms Erdos917.Accounts.expanded_flow
 #print axioms Erdos917.Accounts.expanded_set
+#print axioms Erdos917.restricted_common
+#print axioms Erdos917.common_payment
+#print axioms Erdos917.common_tangent
+#print axioms Erdos917.PrivateBatch.missing_targets
+#print axioms Erdos917.PrivateBatch.image_floor
+#print axioms Erdos917.PrivateBatch.image_deficit
+#print axioms Erdos917.PrivateBatch.image_charge
+#print axioms Erdos917.PrivateBatch.common_bill
+#print axioms Erdos917.PrivateBatch.third_class
+#print axioms Erdos917.PrivateBatch.restrict
+#print axioms Erdos917.PrivateBatch.split_views
+#print axioms Erdos917.ShoreData.split_batches
+#print axioms Erdos917.PrivateBatch.test
+#print axioms Erdos917.ShoreData.private_tests

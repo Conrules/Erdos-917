@@ -2495,3 +2495,10 @@ import Erdos917.DoubleBudget
 import Erdos917.DoubleRows
 import Erdos917.ExpandedFlow
 import Erdos917.ExpandedSet
+import Erdos917.WitnessCommon
+import Erdos917.WitnessPool
+import Erdos917.WitnessBill
+import Erdos917.WitnessSplit
+import Erdos917.WitnessChoice
+import Erdos917.WitnessTest
+import Erdos917.WitnessShore

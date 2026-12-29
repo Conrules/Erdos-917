@@ -1,0 +1,75 @@
+# A guide to the Lean theorems for Erdős 917(ii)
+
+The question is whether $f_6(n)/n^2$ tends to $1/4$, where $f_6(n)$ is the maximum number of edges in a six-critical graph of order $n$. This guide distinguishes results for every such graph from results requiring additional hypotheses. Unqualified theorem names in the links use the namespace `Erdos917`.
+
+## What the unconditional proof gives
+
+For the strict extremal function and for the version allowing isolated vertices, the development proves
+
+$$
+\frac14 \le \liminf_{n\to\infty}\frac{f_6(n)}{n^2}
+\le \limsup_{n\to\infty}\frac{f_6(n)}{n^2}
+\le 0.30255.
+$$
+
+The remaining difference between the two outer bounds is $0.05255$. The inequalities alone do not establish convergence.
+
+| Lean theorem | Hypotheses and conclusion |
+| --- | --- |
+| [`maximum_lower`](Erdos917/SixMaximum.lean) | For $n\ge11$, the strict maximum satisfies $4f_6(n)+6n\ge n^2+57$. |
+| [`edgeMaximum_eq`](Erdos917/RunningMaximum.lean) | For every $n$, the maximum allowing isolates equals $\max_{m\le n} f_6(m)$. |
+| [`density_30255`](Erdos917/Density30255.lean) | For every $\varepsilon>0$ and all sufficiently large $n$, every $n$-vertex graph with `EdgeCritical G 5` has fewer than $(0.30255+\varepsilon)n^2$ edges. |
+| [`strict_density_30255`](Erdos917/Density30255.lean) | The same bound holds under `StrictCritical G 6`. |
+| [`sixDensity_bounds_30255` and `edgeDensity_bounds_30255`](Erdos917/Extremal30255.lean) | The displayed bounds on the lower and upper limits hold under the two respective conventions. |
+| [`sixAsymptotic_iff`](Erdos917/Extremal.lean) and [`edge_asymptotic_iff`](Erdos917/RunningMaximum.lean) | These give the reductions to the upper estimate and connect the asymptotic questions under the two conventions. |
+
+The parameter 5 in [`EdgeCritical G 5`](Erdos917/Critical.lean) is the number of available colors after deleting an edge. The original graph has chromatic number six. The strict version also requires criticality under vertex deletion.
+
+## How the density proof works
+
+The proof retains a spanning subgraph $F\subseteq G$ satisfying [`Screened G F`](Erdos917/Screened.lean), at a loss of at most $\eta n^2$ edges for any fixed $\eta>0$ and sufficiently large $n$. Put $c_x=n-d_F(x)+4$. The identity
+
+$$
+\sum_x c_x=n^2+4n-2|E(F)|
+$$
+
+explains why a lower bound on costs gives an upper bound on edges. The [finite certificate](Erdos917/Cases3949Total.lean) and the [transfer to graphs](Erdos917/RateTransfer.lean) yield [`Screened.arcs_6051`](Erdos917/Density30255.lean). For $n\ge 2{,}000{,}000$ this bounds $2|E(F)|$ by $0.6051n^2+4n$. Dividing by two, adding back the deleted edges and absorbing the linear term gives the stated asymptotic coefficient.
+
+## When the coefficient is one quarter
+
+Let $G_n$ be an eventually edge-critical six-chromatic graph sequence on $n$ vertices. Write $\mu(G)$ for the maximum number of **edges** in an induced matching. Such a matching has no additional edges of $G$ among its endpoints.
+
+* [`Draw.double_log`](Erdos917/DrawLimit.lean) proves that $\mu(G_n)^2=o(n\log\log n)$ suffices. For example, this applies to any family with $\mu(G_n)=O(\sqrt n)$.
+* [`Draw.bounded_product`](Erdos917/DrawProduct.lean) allows an exceptional set $B_n$ with $|B_n|=o(n)$. For $K_n=\mu(G_n)$ and $R_n=\mu(G_n-B_n)$ it suffices that $K_n=o(n)$ and $K_nR_n=O(n)$. The same file gives a more general criterion in `Draw.variable_product`.
+
+Each theorem gives $|E(G_n)|<(1/4+\varepsilon)n^2$ eventually for every $\varepsilon>0$. Neither matching hypothesis has been proved here for all six-critical graphs. A general solution could also proceed by excluding dense graphs in the complementary range.
+
+## Structural estimates and work in progress
+
+* [`triangleRate_776`](Erdos917/Triangle776.lean) assumes `EdgeCritical G 5`, `Screened G F` and $\sum_x c_x<0.3958n^2$. It proves $c_a+c_b+c_c>p+0.776(n+2)$ for every triangle $abc$ of $F$ and every common lower bound $p\le c_x$. The rate is a gap in triangle costs.
+* [`seven_four_cost`](Erdos917/StopSeven.lean) assumes `EdgeCritical G 5`, `Coupled G F`, $F\subseteq G$ and a four-clique in $F$. Let $S$ be the sum of $n-d_F(v)$ over its vertices, and let $C,D$ count vertices nonadjacent to exactly three or four clique vertices, respectively. Then $7n\le4S+C+3D+24$. [`stop_four_cost`](Erdos917/StopCost.lean) gives $19n\le11S+C+7D+72$.
+* [`EdgePack.forced` and `EdgePack.repeated`](Erdos917/EdgePackForce.lean) describe a restriction on a possible counterexample. Given a density surplus, an induced matching bound and the finite size conditions in the source, the first theorem finds a triangle with robust induced matchings at two of its three links. The second theorem packs matchings at one link under additional size and load constraints.
+* [`Accounts.shared_local_flow`](Erdos917/ShareLocal.lean) assumes a retained triangle, its matching data, a triangle cost rate and the indicated cost bounds. Two common real variables bound cross edges, missing pairs to the third class and the total missing pairs to two classes. The hypotheses and all seven conclusions are collected in `SharedFlow`.
+
+**Certificate status.** The `Cases3958Part` files check individual cases for the next cost estimate. A batch of such files alone establishes no new upper bound on $f_6(n)$. The unconditional bound above uses the completed 0.3949 cost estimate.
+
+## Checking the results
+
+Use the versions fixed by [lean-toolchain](lean-toolchain) and [lakefile.toml](lakefile.toml). From the repository root run
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+[`Erdos917.lean`](Erdos917.lean) imports the integrated development. [`Audit.lean`](Audit.lean) lists the declarations whose axiom dependencies are printed. To inspect a statement and its dependencies after building, use a small Lean file such as
+
+```lean
+import Erdos917.Extremal30255
+
+#check Erdos917.sixDensity_bounds_30255
+#print axioms Erdos917.sixDensity_bounds_30255
+```
+
+The [README](README.md) contains a longer account of the individual modules and earlier bounds.

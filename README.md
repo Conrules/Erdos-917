@@ -1,6 +1,8 @@
 # Erdős problem 917(ii) in Lean 4
 
-[Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. The six-color upper bound remains open. This repository contains partial results.
+[Problem 917](https://www.erdosproblems.com/917) asks, in part, whether the maximum number of edges of an $n$-vertex six-critical graph is asymptotic to $n^2/4$. This repository proves partial results for the six-color problem.
+
+**Start with the [guide to the main Lean theorems](THEOREMS.md).** It gives the hypotheses, conclusions and source locations of the principal results. The unconditional upper coefficient proved here is **0.30255**. Several sufficient conditions give the conjectured **0.25** for restricted families. Establishing 0.25 for all six-critical graphs remains the main gap in this development.
 
 ## A bound of 0.30255
 
@@ -677,6 +679,35 @@ The conditional implication proved in R3 remains valid. These graphs address the
 ## Samples on a sphere
 
 [CubeSphere](Erdos917/CubeSphere.lean) gives a finite criterion for neighborhoods containing all points within a prescribed distance of the antipode. The sample directions are normalized signed sums of vectors in a real normed space. [CubeSigned](Erdos917/CubeSigned.lean) controls the distance by short signed subsums. [CubeSphereCount](Erdos917/CubeSphereCount.lean) turns a sufficiently uniform cover on each side into a density bound for the certified edges. The existence of the finite covers is a hypothesis in these statements.
+
+## Two stages of sampling and an induced matching obstruction
+
+Write $M$ for an upper bound on the number of edges of an induced
+matching. [Draw.double_log](Erdos917/DrawLimit.lean) proves the
+asymptotic quarter upper bound for edge-critical six-chromatic graphs
+under the hypothesis $M^2=o(n\log\log n)$. This includes
+$M=O(\sqrt n)$. The hypothesis concerns the original graph. It is
+not known here for general six-critical graphs.
+
+[Draw.obstruction](Erdos917/DrawThreshold.lean) is a finite density
+test with two distinct bounds. On one side it counts successful private
+selections outside an arbitrary system of represented incidences.
+On the opposite side it counts private selections with unrestricted
+witnesses. The first sample is a tuple of columns with replacement.
+Inside its common neighborhood a second independent vertex sample
+tests all the conflict sets available to each vertex. The
+[variance estimate](Erdos917/DrawVariance.lean) charges intersections
+of sets at distinct coordinates. The
+[moment calculation](Erdos917/DrawAggregate.lean) sums both costs
+over every tuple. [Draw.log_window](Erdos917/DrawLog.lean) uses
+$\lceil 4\sqrt{\log n}\rceil$ columns.
+
+[Draw.surviving_many](Erdos917/DrawAbundance.lean) applies this test
+to all three pairs of links of a triangle, allowing the rank bounds,
+the retained vertices and the tests to vary from pair to pair.
+[Draw.upper](Erdos917/DrawMatch.lean) allows separate bounds on
+induced matchings before and after an exceptional vertex set is
+removed.
 
 ## Verification
 

@@ -3655,3 +3655,10 @@ import Erdos917
 #print axioms Erdos917.cross_from_holes
 #print axioms Erdos917.shared_budget
 #print axioms Erdos917.Accounts.shared_local_flow
+#print axioms Erdos917.rank_intercepts
+#print axioms Erdos917.trimmed_shift
+#print axioms Erdos917.rank_sum
+#print axioms Erdos917.rank_means_exists
+#print axioms Erdos917.RankMeans.mono
+#print axioms Erdos917.Accounts.shared_rank
+#print axioms Erdos917.Accounts.joint_row_set

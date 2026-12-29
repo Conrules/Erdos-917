@@ -2483,3 +2483,8 @@ import Erdos917.ShareDemand
 import Erdos917.ShareArcs
 import Erdos917.ShareBudget
 import Erdos917.ShareLocal
+import Erdos917.RankIntercept
+import Erdos917.RankSum
+import Erdos917.RankMeans
+import Erdos917.RankShore
+import Erdos917.RankSet

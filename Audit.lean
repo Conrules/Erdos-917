@@ -3662,3 +3662,15 @@ import Erdos917
 #print axioms Erdos917.RankMeans.mono
 #print axioms Erdos917.Accounts.shared_rank
 #print axioms Erdos917.Accounts.joint_row_set
+#print axioms Erdos917.Concentration.double_aux
+#print axioms Erdos917.Concentration.double_price
+#print axioms Erdos917.Concentration.Prices.double_small
+#print axioms Erdos917.Concentration.Prices.double_bound
+#print axioms Erdos917.Concentration.Prices.double_scale
+#print axioms Erdos917.Concentration.Prices.double_arcs
+#print axioms Erdos917.RowShare.optimize
+#print axioms Erdos917.RowShare.discount
+#print axioms Erdos917.Concentration.Prices.charged
+#print axioms Erdos917.TriangleRate.discount
+#print axioms Erdos917.TriangleRate.discount_optimal
+#print axioms Erdos917.reduced_budget

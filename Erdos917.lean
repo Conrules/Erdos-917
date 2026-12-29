@@ -2488,3 +2488,7 @@ import Erdos917.RankSum
 import Erdos917.RankMeans
 import Erdos917.RankShore
 import Erdos917.RankSet
+import Erdos917.DoublePrice
+import Erdos917.DoubleBound
+import Erdos917.DoubleArcs
+import Erdos917.DoubleBudget

@@ -65,6 +65,7 @@ These estimates are available separately from the proof of the upper bound above
 * [`ShoreData.private_tests`](Erdos917/WitnessShore.lean) separates private witnesses by their visible anchors and tests the resulting pairs against a third class.
 * [`weighted_degree`](Erdos917/WeightedHoles.lean) bounds the weighted degree sum by $R(s-R)$ on $s$ vertices if nonnegative vertex weights have total $R$ and every clique has weight at most one. [`ShoreData.weighted_flow`](Erdos917/WeightedLocal.lean) applies it to missing pairs. [`RowShare.optimize_demand`](Erdos917/WeightedOptimal.lean) recovers a saving of $q^2+Hq/s$ when $s>0$, with $q$ the allocation for the class and $H$ its excess-cost budget.
 * [`Pooled.certified`](Erdos917/PoolBridge.lean) permits the common neighbor to vary with a triple of vertices in the rectangle. [`pooled_rank`](Erdos917/PoolFinal.lean) combines this observation with cost bounds to lower-bound the number of missing pairs across two classes.
+* [`AnchorTriple.fan_rank`](Erdos917/FanRank.lean) applies two rank estimates to the exclusive neighborhoods of an edge inside $N_F(b)$. [`FanTariff.threshold`](Erdos917/FanThreshold.lean) tests the combined cost and the combined missing degree of its endpoints. [`ShoreData.fan_flow`](Erdos917/FanFlow.lean) applies this test to the missing pairs from a set of additional rows.
 
 ## Checking the results
 

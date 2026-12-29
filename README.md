@@ -724,6 +724,20 @@ the retained vertices and the tests to vary from pair to pair.
 induced matchings before and after an exceptional vertex set is
 removed.
 
+## Two rank estimates for an edge in a neighborhood
+
+These estimates are independent of the numerical certificate for $0.3021$. Work with a screened graph $F$ in a six-critical graph $G$. Fix a vertex $b$, a set $B$ of nonneighbors other than $b$ with shore data $(j,i,k)$, and an edge $xy$ inside $R=N_F(b)$. Write $z$ for the sum of the two missing degrees of $x,y$ into $B$, $U$ for the common neighbors of $b,x,y$, and $M$ for the number of missing pairs from $R$ to $B$.
+
+Set
+
+$$
+L=4(n+2)-4c_b-3(c_x+c_y)-4|U|+2z,\qquad P=\max(0,2|B|-c_b-j-2z).
+$$
+
+[FanRank](Erdos917/FanRank.lean) proves $LP\le2M$ and $(L-m_1-m_2)P\le M$. Here $m_1,m_2$ are the minimum vertex cover sizes in $G$ on the two exclusive parts of $R\setminus\{x,y\}$, each containing the vertices adjacent in $F$ to just one specified endpoint. Both estimates use the same columns in $B$ and disjoint sets of rows.
+
+[FanThreshold](Erdos917/FanThreshold.lean) gives conditions under which either $c_x+c_y>T$ or $z>t$. [FanMarked](Erdos917/FanMarked.lean) accounts for the missing degrees on matched edges. [FanFlow](Erdos917/FanFlow.lean) uses the increased prices to estimate missing pairs while retaining the original excess cost in the row bound.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

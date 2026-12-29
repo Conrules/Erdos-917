@@ -3451,3 +3451,13 @@ import Erdos917
 #print axioms Erdos917.Draw.with_exceptions
 #print axioms Erdos917.Draw.pass_diagonal
 #print axioms Erdos917.Draw.double_log
+#print axioms Erdos917.Draw.allowance_pos
+#print axioms Erdos917.Draw.spread_gt
+#print axioms Erdos917.Draw.spread_mul
+#print axioms Erdos917.Draw.root_log
+#print axioms Erdos917.Draw.spread_overlap
+#print axioms Erdos917.Draw.asymmetric
+#print axioms Erdos917.Draw.eventual_pass
+#print axioms Erdos917.Draw.variable_product
+#print axioms Erdos917.Draw.spread_large
+#print axioms Erdos917.Draw.bounded_product

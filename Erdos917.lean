@@ -2407,3 +2407,6 @@ import Erdos917.DrawTotal
 import Erdos917.DrawAbundance
 import Erdos917.DrawMatch
 import Erdos917.DrawLimit
+import Erdos917.DrawScale
+import Erdos917.DrawAsymmetric
+import Erdos917.DrawProduct

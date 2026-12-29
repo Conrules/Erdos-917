@@ -648,6 +648,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 
 [FitAbundance](Erdos917/FitAbundance.lean) forces many triangles that fail this combined test at every root if the density exceeds one quarter by a fixed amount. [FitLimit](Erdos917/FitLimit.lean) proves the quarter bound under a local condition on almost all triangles. In particular, it suffices that all neighbor incidences admit block representations with $r/k=o(n)$. These are conditional results.
 
+## Reverse Hamming balls as bridge witnesses
+
+[CubeCenters](Erdos917/CubeCenters.lean) treats selected incidences where a witness contains the whole label class of its center and every label agreeing with the center in at most $L$ positions out of $d$, with $L<d$. For each of the two sides, [CubeKernel](Erdos917/CubeKernel.lean) removes the middle levels of the sign expansion and [CubeBand](Erdos917/CubeBand.lean) bounds the remaining dimension by $d 2^d/L^2$ for $L>0$. The number of pairs admitting these bridge certificates is at most $2d 2^d |V|/L^2$. This estimate is for the specified incidences. The witnesses may contain arbitrary additional vertices.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

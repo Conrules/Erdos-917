@@ -1652,3 +1652,10 @@ import Erdos917.FitTotal
 import Erdos917.FitAbundance
 import Erdos917.FitBound
 import Erdos917.FitLimit
+import Erdos917.CubeSign
+import Erdos917.CubeLevels
+import Erdos917.CubeKernel
+import Erdos917.CubeFit
+import Erdos917.CubeMoment
+import Erdos917.CubeBand
+import Erdos917.CubeCenters

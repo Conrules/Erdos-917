@@ -7,7 +7,7 @@ namespace Erdos917.Slots.Certificate3945
 set_option maxRecDepth 16384
 set_option maxHeartbeats 36000000
 
-def packet3114 : Packet := ⟨
+noncomputable def packet3114 : Packet := ⟨
   [
     (26,8655535516901122768896),
     (27,374921570473977382436864),

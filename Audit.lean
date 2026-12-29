@@ -3674,3 +3674,8 @@ import Erdos917
 #print axioms Erdos917.TriangleRate.discount
 #print axioms Erdos917.TriangleRate.discount_optimal
 #print axioms Erdos917.reduced_budget
+#print axioms Erdos917.single_budget
+#print axioms Erdos917.holes_rectangle
+#print axioms Erdos917.two_shores_need
+#print axioms Erdos917.Accounts.expanded_flow
+#print axioms Erdos917.Accounts.expanded_set

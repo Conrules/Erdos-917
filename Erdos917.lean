@@ -2492,3 +2492,6 @@ import Erdos917.DoublePrice
 import Erdos917.DoubleBound
 import Erdos917.DoubleArcs
 import Erdos917.DoubleBudget
+import Erdos917.DoubleRows
+import Erdos917.ExpandedFlow
+import Erdos917.ExpandedSet

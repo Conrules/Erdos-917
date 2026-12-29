@@ -3493,3 +3493,13 @@ import Erdos917
 #print axioms Erdos917.TraceFit.Travel.Hits.enough
 #print axioms Erdos917.TraceFit.Travel.Grid.density
 #print axioms Erdos917.TraceFit.Travel.Grid.budget
+#print axioms Erdos917.neighbor_union_count
+#print axioms Erdos917.neighbor_union_pay
+#print axioms Erdos917.union_square
+#print axioms Erdos917.union_tangent
+#print axioms Erdos917.disjoint_pair_pay
+#print axioms Erdos917.pair_union_pay
+#print axioms Erdos917.ShoreData.select_price
+#print axioms Erdos917.ShoreData.union_price
+#print axioms Erdos917.ShoreData.union_rate
+#print axioms Erdos917.ShoreData.union_cheapest

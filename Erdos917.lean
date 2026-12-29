@@ -2424,3 +2424,9 @@ import Erdos917.TravelCover
 import Erdos917.TravelGrid
 import Erdos917.TravelTranslate
 import Erdos917.TravelDensity
+import Erdos917.UnionCount
+import Erdos917.UnionTangent
+import Erdos917.UnionClass
+import Erdos917.UnionSelect
+import Erdos917.UnionShore
+import Erdos917.UnionPrice

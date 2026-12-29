@@ -1659,3 +1659,8 @@ import Erdos917.CubeFit
 import Erdos917.CubeMoment
 import Erdos917.CubeBand
 import Erdos917.CubeCenters
+import Erdos917.CubeEdge
+import Erdos917.CubeSharp
+import Erdos917.CubeMetric
+import Erdos917.CubeBall
+import Erdos917.CubeUnion

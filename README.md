@@ -652,6 +652,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 
 [CubeCenters](Erdos917/CubeCenters.lean) treats selected incidences where a witness contains the whole label class of its center and every label agreeing with the center in at most $L$ positions out of $d$, with $L<d$. For each of the two sides, [CubeKernel](Erdos917/CubeKernel.lean) removes the middle levels of the sign expansion and [CubeBand](Erdos917/CubeBand.lean) bounds the remaining dimension by $d 2^d/L^2$ for $L>0$. The number of pairs admitting these bridge certificates is at most $2d 2^d |V|/L^2$. This estimate is for the specified incidences. The witnesses may contain arbitrary additional vertices.
 
+## All incidences inside reverse balls
+
+[CubeUnion](Erdos917/CubeUnion.lean) allows any incidence covered by a complete region consisting of a label and the ball of radius $R$ around its negative. A witness can be a union of such regions. The bound for bridge pairs remains $2d 2^d |V|/L^2$ when $0<L<d$ and $2L\le R$. [CubeSharp](Erdos917/CubeSharp.lean) gives a kernel with a strictly positive coefficient on the whole outer sphere. [CubeMetric](Erdos917/CubeMetric.lean) moves that sphere to detect the designated point without leaving the allowed ball.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

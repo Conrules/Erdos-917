@@ -674,6 +674,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 
 [CubeSampleCount](Erdos917/CubeSampleCount.lean) applies the construction to a family of maps from the sign cube. For $m$ blocks on each side and test sets $X,Y$, the number $T$ of certified pairs satisfies $T k L^2 \le (|X|+|Y|)m d 2^d$. [CubeSamples](Erdos917/CubeSamples.lean) states the neighborhood and multiplicity hypotheses. These hypotheses have yet to be established for general critical graphs.
 
+## Samples on a sphere
+
+[CubeSphere](Erdos917/CubeSphere.lean) gives a finite criterion for neighborhoods containing all points within a prescribed distance of the antipode. The sample directions are normalized signed sums of vectors in a real normed space. [CubeSigned](Erdos917/CubeSigned.lean) controls the distance by short signed subsums. [CubeSphereCount](Erdos917/CubeSphereCount.lean) turns a sufficiently uniform cover on each side into a density bound for the certified edges. The existence of the finite covers is a hypothesis in these statements.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

@@ -2382,3 +2382,7 @@ import Erdos917.FitLocalCount
 import Erdos917.CubeBlocks
 import Erdos917.CubeSamples
 import Erdos917.CubeSampleCount
+import Erdos917.CubeDirection
+import Erdos917.CubeSigned
+import Erdos917.CubeSphere
+import Erdos917.CubeSphereCount

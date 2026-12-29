@@ -3369,3 +3369,12 @@ import Erdos917
 #print axioms Erdos917.TraceFit.Cube.Samples.fits
 #print axioms Erdos917.TraceFit.Cube.Samples.budget
 #print axioms Erdos917.TraceFit.Cube.Samples.count
+#print axioms Erdos917.TraceFit.Cube.small_direction_sum
+#print axioms Erdos917.TraceFit.Cube.transfer_error
+#print axioms Erdos917.TraceFit.Cube.antipodal_ne
+#print axioms Erdos917.TraceFit.Cube.signed_add
+#print axioms Erdos917.TraceFit.Cube.Short.opposite
+#print axioms Erdos917.TraceFit.Cube.Short.transfer
+#print axioms Erdos917.TraceFit.Cube.SphereCover.samples
+#print axioms Erdos917.TraceFit.Cube.SphereCover.count
+#print axioms Erdos917.TraceFit.Cube.SphereCover.density

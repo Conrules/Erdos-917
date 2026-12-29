@@ -664,6 +664,10 @@ The conditional implication proved in R3 remains valid. These graphs address the
 
 [ViewPair](Erdos917/ViewPair.lean) gives a strengthened reserve inequality for the vertices that see just one anchor of a cheapest triangle. Every matching edge in the other two shores consumes one position. The [marked clique estimate](Erdos917/ViewMarked.lean) pays for the second incidence when it occurs. This is available separately from the certificate used for the current triangle bound.
 
+## A triangle cost gap of 0.776
+
+[Triangle776](Erdos917/Triangle776.lean) proves that if the normalized cost is less than 0.3958, the screened graph satisfies the triangle rate 0.776. The auxiliary contribution 0.002 is included in the [certificate at 0.778](Erdos917/Cases778Total.lean). The triangle estimate by itself does not imply a new unconditional extremal bound.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

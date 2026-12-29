@@ -3693,3 +3693,14 @@ import Erdos917
 #print axioms Erdos917.ShoreData.split_batches
 #print axioms Erdos917.PrivateBatch.test
 #print axioms Erdos917.ShoreData.private_tests
+#print axioms Erdos917.weighted_complement
+#print axioms Erdos917.weighted_holes
+#print axioms Erdos917.weighted_degree
+#print axioms Erdos917.clipped_clique
+#print axioms Erdos917.row_weights_exist
+#print axioms Erdos917.weighted_excess
+#print axioms Erdos917.RowPrice.weighted
+#print axioms Erdos917.RowPrice.discounted
+#print axioms Erdos917.weighted_demand
+#print axioms Erdos917.RowShare.optimize_demand
+#print axioms Erdos917.ShoreData.weighted_flow

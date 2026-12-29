@@ -2502,3 +2502,9 @@ import Erdos917.WitnessSplit
 import Erdos917.WitnessChoice
 import Erdos917.WitnessTest
 import Erdos917.WitnessShore
+import Erdos917.WeightedHoles
+import Erdos917.ClippedWeights
+import Erdos917.WeightedRows
+import Erdos917.WeightedDemand
+import Erdos917.WeightedOptimal
+import Erdos917.WeightedLocal

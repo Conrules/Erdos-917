@@ -7510,3 +7510,12 @@ import Erdos917
 #print axioms Erdos917.ColumnElim.pick_pair
 #print axioms Erdos917.ColumnElim.pair_count
 #print axioms Erdos917.ColumnElim.two_stars
+#print axioms Erdos917.ColumnElim.edge_sum
+#print axioms Erdos917.ColumnElim.available_cuts
+#print axioms Erdos917.ColumnElim.fee_to_count
+#print axioms Erdos917.ColumnElim.Affordable.count
+#print axioms Erdos917.ColumnElim.EitherWay.count
+#print axioms Erdos917.ColumnElim.barrier_of_large
+#print axioms Erdos917.ColumnElim.barrier_transfer
+#print axioms Erdos917.ColumnElim.many_barriers
+#print axioms Erdos917.ColumnElim.star_limit

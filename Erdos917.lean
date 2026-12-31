@@ -5310,3 +5310,11 @@ import Erdos917.BiasTest
 import Erdos917.BiasDraw
 import Erdos917.BiasTotal
 import Erdos917.BiasIndependent
+import Erdos917.BiasVolume
+import Erdos917.BiasSelection
+import Erdos917.BiasLog
+import Erdos917.BiasUpper
+import Erdos917.BiasPower
+import Erdos917.BiasThreshold
+import Erdos917.BiasLimit
+import Erdos917.BiasDelete

@@ -5366,3 +5366,6 @@ import Erdos917.PivotHigh
 import Erdos917.PivotReserve
 import Erdos917.PivotBudget
 import Erdos917.PivotWindow
+import Erdos917.AbsentFour
+import Erdos917.AbsentTangent
+import Erdos917.PivotTangent

@@ -6988,3 +6988,13 @@ import Erdos917
 #print axioms Erdos917.Pivot.rectangle
 #print axioms Erdos917.Pivot.rectangle_square
 #print axioms Erdos917.Pivot.window
+#print axioms Erdos917.hidden_le_absent
+#print axioms Erdos917.AnchorTriple.absent_charge
+#print axioms Erdos917.AnchorTriple.absent_excludes
+#print axioms Erdos917.absent_product_tangent
+#print axioms Erdos917.AnchorTriple.absent_tangent
+#print axioms Erdos917.AnchorTriple.absent_floor
+#print axioms Erdos917.Pivot.absent_eq
+#print axioms Erdos917.Pivot.price_four
+#print axioms Erdos917.window_credit
+#print axioms Erdos917.Pivot.tangent

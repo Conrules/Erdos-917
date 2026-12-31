@@ -5671,3 +5671,8 @@ import Erdos917.BudgetPool
 import Erdos917.BudgetObstruction
 import Erdos917.BudgetExtension
 import Erdos917.BudgetShore
+import Erdos917.BudgetSpoke
+import Erdos917.BudgetSpokePoint
+import Erdos917.BudgetSpokeRank
+import Erdos917.BudgetDeficit
+import Erdos917.BudgetTriangle

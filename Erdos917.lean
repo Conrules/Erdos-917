@@ -5618,3 +5618,12 @@ import Erdos917.ProfileWholeShade
 import Erdos917.ProfilePoolColors
 import Erdos917.ProfileAnchors
 import Erdos917.ProfileAnchorCaps
+import Erdos917.ProfileFrequency
+import Erdos917.ProfileWeights
+import Erdos917.ProfileBallots
+import Erdos917.ProfileHighVotes
+import Erdos917.ProfileVoteRows
+import Erdos917.ProfileVoteLoss
+import Erdos917.ProfileVoteBridge
+import Erdos917.ProfileVoteBound
+import Erdos917.ProfileVoteCharge

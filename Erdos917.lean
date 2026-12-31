@@ -5539,3 +5539,14 @@ import Erdos917.RegionVisits
 import Erdos917.RegionCircuitTest
 import Erdos917.RegionBalance
 import Erdos917.RegionThree
+import Erdos917.RegionRich
+import Erdos917.RegionTwin
+import Erdos917.RegionNormalize
+import Erdos917.RegionPairs
+import Erdos917.RegionBook
+import Erdos917.RegionTrim
+import Erdos917.RegionFinite
+import Erdos917.RegionUnits
+import Erdos917.RegionRates
+import Erdos917.RegionCritical
+import Erdos917.RegionFraction

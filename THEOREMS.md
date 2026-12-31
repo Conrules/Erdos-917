@@ -861,6 +861,25 @@ For example, a vertex seeing just $a$ among the retained anchors can be chosen b
 | [`Budget.Groups.deficit`](Erdos917/BudgetGroupCut.lean) | The rank argument works for general nonbipartite sets under the independence condition. |
 | [`Budget.Shared.missing`](Erdos917/BudgetFiveTotal.lean) | The missing degree in the restricted graph is at most the sum of the three displayed missing degrees. |
 
+## Counting common rows at a matched edge
+
+Take the two shores $A,B$ and the anchors $a,b,c$ above. Let $i$ denote an admissible reserve on $A$, $U$ a maximum independent set in $G[A]$ and $K=A\setminus U$. Write
+$T(L)=A\cap\bigcap_{v\in L} N_F(v)$.
+Each common row is counted once.
+
+| Declaration | What Lean proves |
+|---|---|
+| [`Budget.Admissible.union_pair`](Erdos917/BudgetContactUnion.lean) | For an edge $xy$ of $G[B]$, $\lvert T(\{x,y\})\rvert+i\le\lvert A\rvert$. |
+| [`Budget.Admissible.union_three`](Erdos917/BudgetContactUnion.lean) | For a triangle $L$ in $G[N_G(a)]$ avoiding $b$, $\lvert T(L)\rvert+i\le\lvert A\rvert+2$. |
+| [`Budget.Shared.union_deficit`](Erdos917/BudgetJointUnion.lean) | For the five-cycles above, the sum of $(\lvert T(\{y,L(y),R(y)\})\rvert+i-\lvert A\rvert)_+$ is at most $i-\lvert K\rvert$ at full rate. |
+| [`Budget.Links.weighted`](Erdos917/BudgetThirdUnion.lean) | With $R(y)$ fixed and the left partner varying over an eligible set $C$, nonnegative integer weights at most $H$ on the retained contacts give a weighted excess of at most $H\lvert C\rvert(i-\lvert K\rvert)$. |
+
+Now fix $xy$ in $G[B]$ and $z\in T=T(\{x,y\})$. Let $X$ contain every vertex outside $A\cup\{a\}$ that misses $a$ in $G$. The [private neighbor argument](Erdos917/BudgetPrivateRow.lean) gives bounds at this particular $z$.
+
+* [`Budget.linked_row`](Erdos917/BudgetRowPair.lean) gives $\lvert T\rvert\le m_K^F(z)+m_X^F(z)+1$.
+* [`Budget.linked_double`](Erdos917/BudgetRowPair.lean) gives $2\lvert T\rvert\le\lvert V\setminus(N_F(a)\cup N_F(z))\rvert$. This counts common nonneighbors including $a,z$.
+* [`Budget.active_row`](Erdos917/BudgetPrivateRow.lean) gives the first inequality for the entire set of rows that see some edge of $G[B]$ if $\lvert A\rvert\ge3$ and $z$ is one of those rows. The edge may vary with the row.
+
 ## Matching deleted spokes to actual color changes
 
 Use a four-clique $v_0,\dots,v_3$ in $G$ with the three spokes at $a=v_k$ in a narrow $F\le G$. Take $N=N_F(a)$. A test target is any member of $N$ outside the four anchors. In a five-coloring after deleting $ax$, normalize the anchor colors to their indices. The three colors indexed by $i\ne k$ are the main colors. A fourth noncentral color is called the spare color. Write $c_H(p)=n-d_H(p)$.

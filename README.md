@@ -952,6 +952,10 @@ The [guide](THEOREMS.md#counting-independent-neighborhoods-on-the-opposite-shore
 
 For a target rectangle with the stated color and degree margins, a [selection of exceptional rows](Erdos917/ProfileContactCut.lean) gives a [bound on total requests](Erdos917/ProfileContactRequest.lean) and a [weighted bridge estimate](Erdos917/ProfileContactBound.lean). The [guide](THEOREMS.md#choosing-exceptional-rows-at-each-column) explains the two selections and the [affine row weights](THEOREMS.md#affine-weights-for-variable-requests). These are conditional estimates.
 
+## Common rows at an internal edge
+
+[Pair and triangle estimates](Erdos917/BudgetContactUnion.lean) count missing vertices once even when several neighborhoods overlap. A [weighted test](Erdos917/BudgetThirdUnion.lean) allows a third vertex to vary at a matching link. The [guide](THEOREMS.md#counting-common-rows-at-a-matched-edge) also describes the [common nonneighbor bounds](Erdos917/BudgetRowPair.lean) at each row of the intersection.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

@@ -256,17 +256,31 @@ $$
 
 ## A conditional size bound for a tripartite core
 
-Take a partition into independent sets $A,B,C$ and a remainder $O$. Put $a=|A|>0$, $|B|=(1+q-\theta)a$, $|C|=(q+\theta)a$ with $0<q\le\theta\le1/2$. Require every vertex of $S=A\cup B\cup C$ to have more than $(1+q)a+r$ neighbors in $S$. The integer $r$ is also the tolerance for color exceptions below. The edge-critical hypothesis applies to the whole graph.
+[`Profile.tripartite_79`](Erdos917/ProfileTripartite.lean) proves the following statement in the original graph. For every $\eta>0$ there exist $\gamma>0$ and $N$ such that if
 
-Given the two deletion-coloring hypotheses below, an upper bound $\mu$ on the induced matching size and an integer $g\ge1$, [`Profile.whole_79`](Erdos917/ProfileCritical.lean) proves
+* $G$ has $n\ge N$ vertices, is six-chromatic and becomes five-colorable on deleting any edge,
+* every induced matching in $G$ has size at most $\gamma n$,
+* $G[S]$ is three-colorable and has minimum degree at least $(1/2+\eta)|S|$,
 
-$$
-                      100|S|<79|V(G)|.
-$$
+then $100|S|<79n$. The constants work for **all** qualifying subsets simultaneously. In particular, the bound applies eventually in a sequence whose induced matching number is $o(n)$. It concerns the order of a subset. There is no assumption of criticality for $G[S]$.
 
-This is a restriction on a vertex subset. The coefficient $0.79$ is unrelated to the normalization of the edge count by $n^2$.
+### From an arbitrary three-coloring to normalized deletions
 
-### What is required of the colorings
+[`Profile.Three.divide`](Erdos917/ProfileSort.lean) orders the color classes $A,B,C$ by size. Let $O=V(G)\setminus S$ and $a=|A|$. [`Profile.Division.parts`](Erdos917/ProfileNormalize.lean) derives $|B|=(1+q-\theta)a$, $|C|=(q+\theta)a$ and $0<\eta\le q\le\theta\le1/2$. Each core vertex has more than $(1+q)a+r$ neighbors in $S$ for the error allowance $r$ chosen below, when $100|S|\ge79n$.
+
+| Lean theorem | Role |
+| --- | --- |
+| [`Profile.matching_exceptions`](Erdos917/ProfileRare.lean) | Bounds the number of ordered edges exhibiting a deletion coloring with three frequent nonconflict colors at the first endpoint. |
+| [`Profile.Parts.common_edge`](Erdos917/ProfilePair.lean) | Any two vertices in $A$ still have an edge in their common neighborhood after the rare colors of the first vertex have been excluded. |
+| [`Profile.Parts.orient`](Erdos917/ProfileRename.lean) | The two pairs of frequent colors meet in one color. Renames the colors using this intersection. |
+| [`Profile.Parts.regular_view`](Erdos917/ProfileTypical.lean) | Supplies the required normalized coloring for every edge whose two orientations pass the frequency test. |
+| [`Profile.missed_orientations`](Erdos917/ProfileRetain.lean) | Bounds the number of omitted edges by twice the count of exceptional ordered pairs. |
+| [`Profile.numeric_79`](Erdos917/ProfileAutomatic.lean) | Proves the finite bound using only the numerical error budget, degree conditions, part sizes, criticality and matching bound. |
+| [`Profile.parameters`](Erdos917/ProfileTune.lean) | Chooses a matching threshold, a lower bound on the graph order and the remaining parameters uniformly from $\eta$. |
+
+### The finite statement using specified deletion colorings
+
+The intermediate theorem [`Profile.whole_79`](Erdos917/ProfileCritical.lean) also accepts independently supplied colorings and error bounds. Take an upper bound $\mu$ on the induced matching size and a positive integer $g$. The integer $r$ above is also the tolerance for color exceptions.
 
 Use $(I,J,\beta)=(B,C,\theta)$ and $(C,B,1-\theta)$ in turn. Let $d_A(y)$ count neighbors in $A$ and $r_y=1-d_A(y)/a$. Use all columns $y\in B$ in the first direction, and the columns $y\in C$ with $r_y\le\theta$ in the second.
 

@@ -859,7 +859,7 @@ In a bipartite graph with shores $X,Y$, mark edges that are bridges in at least 
 
 ## Size of a tripartite core
 
-[The finite 79% theorem](Erdos917/ProfileCritical.lean) bounds the number of vertices in a tripartite subgraph of high minimum degree under [explicit conditions on the deletion colorings and error terms](THEOREMS.md#a-conditional-size-bound-for-a-tripartite-core). It gives a restriction on the structure of a possible dense example.
+[The uniform 79% theorem](Erdos917/ProfileTripartite.lean) assumes that the maximum induced matching size is $o(n)$. For every fixed $\eta>0$, in all sufficiently large graphs in the sequence, each three-colorable induced subgraph with minimum degree at least $(1/2+\eta)$ times its order has fewer than $0.79n$ vertices. [The proof guide](THEOREMS.md#a-conditional-size-bound-for-a-tripartite-core) explains how deletion colorings and the weighted rectangle inequalities give this bound.
 
 ## Verification
 

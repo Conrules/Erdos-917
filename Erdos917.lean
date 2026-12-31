@@ -5369,3 +5369,7 @@ import Erdos917.PivotWindow
 import Erdos917.AbsentFour
 import Erdos917.AbsentTangent
 import Erdos917.PivotTangent
+import Erdos917.Overlay
+import Erdos917.OverlayRoute
+import Erdos917.OverlayCritical
+import Erdos917.OverlaySpare

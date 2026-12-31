@@ -5733,3 +5733,10 @@ import Erdos917.BudgetJointUnion
 import Erdos917.BudgetThirdUnion
 import Erdos917.BudgetPrivateRow
 import Erdos917.BudgetRowPair
+import Erdos917.ProfileOpenView
+import Erdos917.ProfileShadeLoad
+import Erdos917.ProfileFullShade
+import Erdos917.ProfileOpenPool
+import Erdos917.ProfileRestore
+import Erdos917.ProfileRestoreCount
+import Erdos917.ProfileSharpContact

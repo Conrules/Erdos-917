@@ -603,6 +603,30 @@ Every vertex in $B\setminus P$ has more than $aq$ neighbors in $C\setminus Q$ an
 
 The last two results use the fixed point tests from the uniform core theorem. They count actual contacts, including a single edge. The hypotheses permit different orientations in parts of the neighborhood that were excluded.
 
+## A frequency cutoff for reversed colors
+
+Keep the two fixed subsets $X\subseteq B$ and $Y\subseteq C$ above, interchanging the names of the smaller parts if necessary. Use a column set $W\subseteq X$. Let $T\subseteq A\times W$ be a set of target edges with normalized deletion colorings $F_e$. Give them nonnegative weights $\omega_e$ of total at most one per row. Each retained vertex may fail the principal color tests on targets of total weight at most $\delta$. Each $w\in W$ misses at most $\ell$ neighbors in $A$.
+
+Choose $B\subseteq D\subseteq X\cup U$. The frequency at $v\in U$ is the sum of the weights for which $v$ sees the row endpoint and has color 2 in the Lean numbering. There exists a set $K\subseteq U$ with frequencies at least $\ell+2\delta+\lvert K\rvert$ on $K$ and less than $\ell+2\delta+\lvert K\rvert+1$ elsewhere in $U$. The additive one accounts for rounding. Put $D'=D\setminus K$ and let $R_e$ count the vertices of $U\setminus K$ contributing to the frequency on target $e=(x,w)$.
+
+| Declaration | What Lean proves |
+|---|---|
+| [`Profile.stable_columns`](Erdos917/ProfileVoteRows.lean) | Bounded column weights turn the count of failed vertex tests into a weighted bound. |
+| [`Profile.frequency_cut`](Erdos917/ProfileFrequency.lean) | The set $K$ exists for any frequencies, including ties. |
+| [`Profile.FrequencyCut.weighted`](Erdos917/ProfileBallots.lean) | $4\sum_{e\in T}\omega_e R_e\le (\lvert U\rvert+\ell+2\delta+1)^2$. |
+| [`Profile.Ballots.paid_cut`](Erdos917/ProfileHighVotes.lean) | A retained vertex touching both $W$ and $K$ misses at least $\lvert K\rvert$ neighbors in $A$, provided $W$ is retained. |
+| [`Profile.Ballots.internal`](Erdos917/ProfileVoteLoss.lean) | A retained vertex in $C$ touching $W$ has more than $a q+r$ neighbors in $D'$ under the degree margins above. |
+| [`Profile.Ballots.mark`](Erdos917/ProfileVoteCharge.lean) | A positive request gives two external witnesses and a cut certifying the target bridge, with a separate degree bound on each witness. |
+| [`Profile.variable_bound`](Erdos917/ProfileVoteBound.lean) | The rectangle estimate using selected contacts allows a different second margin on each marked target. |
+
+For an integer threshold $\nu$, the request is $J_e=(\nu-r-m_{D'}(x)-R_e)_+$, where $m_{D'}(x)$ counts the missing neighbors in $D'$. With $M_{AD'}$ counting the missing pairs, [`Profile.Ballots.total_request`](Erdos917/ProfileVoteCharge.lean) gives
+$$
+\sum_{e\in T}\omega_e J_e
+\ge (\nu-r)\sum_{e\in T}\omega_e
+  - M_{AD'}-\frac{(\lvert U\rvert+\ell+2\delta+1)^2}{4}.
+$$
+The bridge assertion uses $\nu\le aq+r$, edge criticality, the three degree margins, retention of $W$ and $C$, and the visibility condition $m_A(w)\le a\min(\beta,1-\beta)$, where $\lvert C\rvert=a(q+\beta)$. The rectangle estimate additionally uses an induced matching bound and $W\subseteq D'$. These are finite implications. The estimates alone do not establish the quarter bound.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

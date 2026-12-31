@@ -898,6 +898,10 @@ The [three-part bound](Erdos917/ProfileThreeFunds.lean) charges witnesses in the
 
 When $2M_{BC}<|A|^2\theta(1-\theta)$, [two fixed subsets](Erdos917/ProfileAnchors.lean) have consistent principal colors in every normalized deletion. The [guide](THEOREMS.md#fixed-subsets-for-all-ordinary-deletions) gives size bounds and the consequences for external contacts.
 
+## A frequency cutoff for reversed colors
+
+For the same two subsets, [a frequency cutoff](Erdos917/ProfileFrequency.lean) controls how much is lost when the colors on the exceptional vertices vary with the deletion. A [positive request](Erdos917/ProfileVoteCharge.lean) certifies a bridge with both blocking vertices outside the three parts. The [guide](THEOREMS.md#a-frequency-cutoff-for-reversed-colors) gives the weighted bound and the assumptions on the deletion colorings.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

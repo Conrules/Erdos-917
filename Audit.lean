@@ -7476,3 +7476,13 @@ import Erdos917
 #print axioms Erdos917.Profile.Tune.room
 #print axioms Erdos917.Profile.tuned_79
 #print axioms Erdos917.Profile.tripartite_79
+#print axioms Erdos917.ColumnElim.link_rank
+#print axioms Erdos917.ColumnElim.Routes.corrects
+#print axioms Erdos917.ColumnElim.Cut.routes
+#print axioms Erdos917.ColumnElim.route_count
+#print axioms Erdos917.ColumnElim.route_square
+#print axioms Erdos917.ColumnElim.star_sum
+#print axioms Erdos917.ColumnElim.Stars.plan
+#print axioms Erdos917.ColumnElim.missed_links
+#print axioms Erdos917.ColumnElim.Stars.make
+#print axioms Erdos917.ColumnElim.Stars.count

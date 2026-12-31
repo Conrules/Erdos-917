@@ -948,6 +948,10 @@ The [guide](THEOREMS.md#counting-independent-neighborhoods-on-the-opposite-shore
 
 [Restricted degree tests](Erdos917/BudgetWindow.lean) · [Rank calculation](Erdos917/BudgetWindowRank.lean) · [Induction](Erdos917/BudgetQuietStep.lean) · [Product](Erdos917/BudgetQuietProduct.lean) · [Private neighbors](Erdos917/BudgetActiveCount.lean) · [Quadratic test](Erdos917/BudgetQuietTest.lean)
 
+## Per-column estimates for deletion colorings
+
+For a target rectangle with the stated color and degree margins, a [selection of exceptional rows](Erdos917/ProfileContactCut.lean) gives a [bound on total requests](Erdos917/ProfileContactRequest.lean) and a [weighted bridge estimate](Erdos917/ProfileContactBound.lean). The [guide](THEOREMS.md#choosing-exceptional-rows-at-each-column) explains the two selections and the [affine row weights](THEOREMS.md#affine-weights-for-variable-requests). These are conditional estimates.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

@@ -627,6 +627,57 @@ $$
 $$
 The bridge assertion uses $\nu\le aq+r$, edge criticality, the three degree margins, retention of $W$ and $C$, and the visibility condition $m_A(w)\le a\min(\beta,1-\beta)$, where $\lvert C\rvert=a(q+\beta)$. The rectangle estimate additionally uses an induced matching bound and $W\subseteq D'$. These are finite implications. The estimates alone do not establish the quarter bound.
 
+## Choosing exceptional rows at each column
+
+Keep the same rectangle, degree margins, color tests and visibility hypotheses. Let $a=\lvert A\rvert$ and $l=\lvert U\rvert$. Assume $\omega_{xw}\le\phi(w)$ with $\phi$ nonnegative and $\sum_{w\in W}\phi(w)\le1$. Two choices of the omitted set give sharper estimates. They do not need a common bound $\ell$ in the reversal error.
+
+First, call a row heavy for $v$ if the total weight of its reversals at $v$ is at least $\eta>0$. For each $w$, count the heavy rows adjacent to $w$ when computing the frequency of $v$. Choose the cutoff using those counts. With the corresponding omitted set at $w$, the remaining reversals satisfy
+
+$$
+ \sum_{e\in T}\omega_e R_e\le la\eta+(l+2\delta/\eta+1)^2/4.
+$$
+
+| Declaration | What Lean proves |
+|---|---|
+| [`Profile.Ballots.joint_loss`](Erdos917/ProfileColumnCost.lean) | If a retained $p$ sees $v,w$ and $w$ is retained, at most $2\delta/\eta$ rows heavy for $v$ see both $p,w$. |
+| [`Profile.Ballots.column_cutoff`](Erdos917/ProfileColumnPay.lean) | Simultaneous bounds on the total request and the largest charge at each retained witness. |
+| [`Profile.Ballots.column_mark`](Erdos917/ProfileColumnBridge.lean) | Positive requests certify the corresponding marked entries. |
+| [`Profile.column_bound`](Erdos917/ProfileColumnFund.lean) | The weighted rectangle bound charges each right witness once across all contacted columns. |
+
+The second method selects a set $J_w\subseteq A$ for each $w$. Let $K_w$ consist of the vertices in $U$ adjacent to at least one retained neighbor of $w$ whose missing rows all lie in $J_w$. Maximize $d_w=\lvert K_w\rvert-\lvert J_w\rvert$ over $J_w$. Off $J_w$ omit $U\setminus K_w$. On $J_w$ omit all of $U$ and lower $\nu$ by $d_w$, truncating at zero. With $c=\min(\nu,l/2)$, the resulting requests satisfy
+
+$$
+ \sum_{e\in T}\omega_e J_e\ge
+   (\nu-r)\sum_{e\in T}\omega_e-M_{AD}-l(a\eta+2\delta/\eta)-c(l-c).
+$$
+
+The term $c(l-c)$ equals $l^2/4$ when $l\le 2\nu$. For $l>2\nu$ the saving is $(l/2-\nu)^2$.
+
+| Declaration | What Lean proves |
+|---|---|
+| [`Profile.ContactCut.remaining`](Erdos917/ProfileContactCut.lean) | Each retained neighbor of $w$ misses at least as many rows as it has neighbors in $U\setminus K_w$. |
+| [`Profile.ContactPlan.restore`](Erdos917/ProfileContactPlan.lean) | On any entry, the missing rows and the discount cover the omitted neighbors. |
+| [`Profile.Ballots.plan_reversals`](Erdos917/ProfileContactTotal.lean) | The reversals still counted outside $J_w$ cost at most $l(a\eta+2\delta/\eta)$. |
+| [`Profile.ContactPlan.total`](Erdos917/ProfileContactCost.lean) | The total weighted discount, truncated at $\nu$, is at most $c(l-c)$. |
+| [`Profile.Ballots.plan_total`](Erdos917/ProfileContactRequest.lean) | The displayed lower bound on total requests. |
+| [`Profile.Ballots.plan_mark`](Erdos917/ProfileContactMark.lean) | A positive discounted request gives an external bridge certificate. |
+| [`Profile.plan_bound`](Erdos917/ProfileContactBound.lean) | One right charge per witness suffices when $W\subseteq D\setminus U$. |
+
+## Affine weights for variable requests
+
+The following finite real inequality is conditional on a weighted price test. Take a probability distribution on the rows. For nonnegative missing degrees $t_x$ and errors $e_x$, suppose $\mathbb E t_x\le m$, $\mathbb E e_x\le E$, $0<m\le\min(H,q)$, and $g_x+H e_x\ge(H-t_x)_+(q-t_x)_+$. The [entry estimate](Erdos917/ProfileRowEntry.lean) gives such a lower bound on the sum of the weighted requests in a row.
+
+For $k>0$ put $b=(1+k)^2/(4k)$ and $L=((H-m)(q-m)-(1+k)HE)_+$. Use nonnegative costs $X,Y$, a scale $\alpha\ge0$ and slack $z\ge0$. Suppose for all $s\in[0,1]$ and all weights $0\le v_x\le1+k$ with $v_xt_x\le bm$ that
+
+$$
+ \alpha(2s-s^2)\mathbb E(v_xg_x)
+ \le bmqX+z+\alpha s^2Y\mathbb E v_x.
+$$
+
+Then [`Profile.WeightedRowTest.product`](Erdos917/ProfileRowOpt.lean) gives
+$\alpha L^2\le(bmqX+z)(Y+L)$.
+The proof uses the [truncated affine weights](Erdos917/ProfileRowSlope.lean) $v_x=(1+k-kt_x/m)_+$ and [their average](Erdos917/ProfileRowAverage.lean). At $k=1$ and $X+Y\le B$, [`Profile.WeightedRowTest.expense`](Erdos917/ProfileRowEntry.lean) gives $4\alpha L^2\le mq(B+L)^2+4z(B+L)$. The hypotheses of the real test still have to be justified in each graph application.
+
 ## An outside color count for a four-clique
 
 This is a version of [Theorem R in Daniel Seijo's argument](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#5-an-inequality-at-a-k4-with-one-arbitrary-edge). The bound below has additive loss five. Only the three edges at the center must survive in the narrow subgraph.

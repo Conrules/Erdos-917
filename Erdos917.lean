@@ -5468,3 +5468,15 @@ import Erdos917.ProfileGain
 import Erdos917.ProfileLayer
 import Erdos917.ProfileShore
 import Erdos917.ProfileCore
+import Erdos917.ProfileColors
+import Erdos917.ProfileWitness
+import Erdos917.ProfileTrace
+import Erdos917.ProfileCuts
+import Erdos917.ProfileOmissions
+import Erdos917.ProfileTally
+import Erdos917.ProfileTest
+import Erdos917.ProfileParts
+import Erdos917.ProfileGeometry
+import Erdos917.ProfileDouble
+import Erdos917.ProfileData
+import Erdos917.ProfileCritical

@@ -5386,3 +5386,11 @@ import Erdos917.ColumnCut
 import Erdos917.ColumnCorrect
 import Erdos917.ColumnAligned
 import Erdos917.ColumnMajority
+import Erdos917.ColumnLift
+import Erdos917.ColumnPairs
+import Erdos917.ColumnPrivate
+import Erdos917.ColumnRemainder
+import Erdos917.ColumnJoin
+import Erdos917.ColumnBudget
+import Erdos917.ColumnMany
+import Erdos917.ColumnLimit

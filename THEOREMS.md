@@ -101,6 +101,23 @@ $$
 
 For a fourth anchor $x\in U$ the corresponding set $H_x$ lies in $Z$ by [`AnchorTriple.terminals_three`](Erdos917/MissCommon.lean). Its size satisfies $A-Bc_x\le |H_x|$ and [`AnchorTriple.terminal_reserve`](Erdos917/MissAccount.lean) gives $|H_x|(D-5c_x)\le R$. [`reserve_sum`](Erdos917/MissSquare.lean) uses a minimum-cost $x$ when $U$ is nonempty, so $R$ enters the bound only once even if the sets overlap.
 
+## Combining different deletion colorings
+
+Use the four anchors, $L(x)$ and $S_4$ from the preceding section. Write $C,D$ for the numbers of lists of sizes three and four. Let $A_i$ consist of the nonanchors with list $\{i\}$. The [partial coloring](Erdos917/FrameAnchor.lean) contains all four anchors as well as the vertices whose labels are certified by [forcing chains or barred colors](Erdos917/FrameSources.lean).
+
+* [`FrameLabel.meet`](Erdos917/FrameUniform.lean) finds a single deletion in which two vertices with the same certified label must take the same color. The two certificates may come from different centers. The finite cases are [`open_pair_star` and `open_pair_meet`](Erdos917/FrameMeet.lean).
+* [`FourFrame.part_colorable`](Erdos917/FrameAnchor.lean) gives a proper four-coloring on the resulting induced subgraph of $G$. [`FourFrame.no_anchor_stop`](Erdos917/FrameAvoid.lean) excludes charges at an anchor. [`frame_excess`](Erdos917/FrameCount.lean) counts the two-label vertices left out. [`four_colorable_part`](Erdos917/FrameSize.lean) bounds the total number of vertices left out by $4S_4-7n+2C+4D+12$.
+
+Let $B_0$ count just the two-label vertices left out. For each $i$, put $R_i=\{z:i\in L(z),\,|N_G(z)\cap A_i|\ge2\}$. Then [`repeated_cost` and `cell_difference`](Erdos917/RepeatRows.lean) give
+
+$$
+ 7n+B_0+\sum_i|R_i|\le4S_4+C+3D+12,\qquad
+ \sum_{x\in P}|N_G(x)\setminus N_F(v_i)|\le\ell_{v_i}+|P|\,|R_i|
+ \quad(P\subseteq A_i).
+$$
+
+The [weighted version](Erdos917/RepeatFour.lean) counts a repeat three times when the list has size three or four. A [repeat](Erdos917/CellRepeat.lean) precludes a terminal charge of that label and [uses three slots](Erdos917/RepeatBudget.lean) on a long list. For two-label lists, [`repeat_frame`](Erdos917/RepeatFrame.lean) makes the repeated contacts disjoint from the loss $B_0$. [`frame_exceptions_bound`](Erdos917/RepeatClean.lean) bounds one exceptional set for all four cells.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

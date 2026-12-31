@@ -823,6 +823,16 @@ $$
 
 When $S_4\le1.64n$, for instance, this gives at least $0.08n-16$ vertices of degree at most $0.20n+28$ in $F$. [Two estimates at a triangle](Erdos917/MissTriangle.lean) account for the possible overlap of these sets as the fourth vertex varies. See the [proof guide](THEOREMS.md#independent-sets-from-four-anchors) for the hypotheses and the cost inequalities.
 
+## A common partial four-coloring
+
+For the same four anchors, let $C$ and $D$ count the vertices missing exactly three and all four anchors in $F$, respectively. [`four_colorable_part`](Erdos917/FrameSize.lean) finds an induced four-colorable subgraph of $G$ after deleting at most
+
+$$
+ 4S_4-7n+2C+4D+12
+$$
+
+vertices. In particular this is $o(n)$ if $S_4\le7n/4+o(n)$ and $C+D=o(n)$. The [proof guide](THEOREMS.md#combining-different-deletion-colorings) explains why labels inferred from different deletions can be used together, and how [repeated contacts](Erdos917/RepeatRows.lean) further restrict neighborhoods near equality.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

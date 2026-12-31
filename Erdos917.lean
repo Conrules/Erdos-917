@@ -5278,3 +5278,7 @@ import Erdos917.ChargePick
 import Erdos917.ChargeWithin
 import Erdos917.ChargeAcross
 import Erdos917.ChargeIndependent
+import Erdos917.SelectorTrim
+import Erdos917.SelectorExchange
+import Erdos917.SelectorTriples
+import Erdos917.SelectorWedge

@@ -5664,3 +5664,10 @@ import Erdos917.BudgetBlock
 import Erdos917.BudgetReduce
 import Erdos917.BudgetStep
 import Erdos917.BudgetExact
+import Erdos917.BudgetDemand
+import Erdos917.BudgetPad
+import Erdos917.BudgetAugment
+import Erdos917.BudgetPool
+import Erdos917.BudgetObstruction
+import Erdos917.BudgetExtension
+import Erdos917.BudgetShore

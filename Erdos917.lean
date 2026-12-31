@@ -5566,3 +5566,8 @@ import Erdos917.TollAligned
 import Erdos917.TollMass
 import Erdos917.TollCharge
 import Erdos917.TollMissing
+import Erdos917.ProfileBlocks
+import Erdos917.ProfileTintLoss
+import Erdos917.ProfileClearance
+import Erdos917.ProfileSplit
+import Erdos917.ProfilePriced

@@ -486,6 +486,28 @@ In the preceding bridge theorem, $u$ pays at least $R_A(y,\alpha)$ and $v$ pays 
 
 Under the global missing pair hypothesis with $\beta=\theta$, [`Profile.Parts.fund_regular`](Erdos917/ProfileBothPrices.lean) gives this estimate directly on every retained edge between $A$ and $B$. The graph assumptions now supply all certificates. [`Profile.Parts.reverse_price`](Erdos917/ProfileBothPrices.lean) lets the same count be used with the shores exchanged. A global upper bound on the available payments is a separate requirement.
 
+## Common neighbors and smaller rectangles
+
+Use the graph assumptions and the retained edges of [the bridge theorem](#two-degree-bounds-for-the-same-bridge). Let $m_D(z)=|D|-d_D(z)$. Here we replace the upper bound on missing pairs between $B$ and $C$.
+
+* For $\beta=\theta\le1/2$, [`Profile.Parts.retained_linked`](Erdos917/ProfileCommon.lean) uses $|N_C(y)\cap N_C(z)|>r$ for every $y,z\in B$. [`Profile.Parts.retained_close`](Erdos917/ProfileCommon.lean) derives the same certificate from $|A|\le |B|+r$.
+* More generally choose $W\subseteq B$. Suppose a retained edge $xy$ with $y\in W$ satisfies $m_A(y)\le a\theta$ and $m_B(x)+d\le aq$, where $a=|A|$ and $\theta\le\min(\beta,1-\beta)$. Suppose $y$ shares more than $r$ neighbors in $C$ with every vertex in $W$ and with all but at most $d$ vertices in $B$. [`Profile.Parts.selective`](Erdos917/ProfileSelective.lean) gives a bridge between the two witness traces on $A,W$ with
+  $$
+       d_A(u)\le m_A(y)+r,\qquad d_B(v)\le m_B(x)+r+d .
+  $$
+  Both witnesses lie in $O$. The second bound includes all neighbors in $B$.
+* [`Profile.subrect_bound`](Erdos917/ProfileSubrect.lean) adds the two payments for marked edges on smaller shores $U\subseteq A$ and $W\subseteq B$. It uses full contact payments on $A,B$ and allows different error allowances on the two sides. [`Profile.Subrect.reverse`](Erdos917/ProfileSubrect.lean) reverses the certificate.
+
+For integer $h$ write $T(h)=|\{y\in B:m_C(y)>h\}|$. Take $h\le g$ with $h+g+r<|C|$. The choice $W=\{y\in B:m_C(y)\le h\}$ works with $d=T(g)$ in [`Profile.Parts.tail_price`](Erdos917/ProfileTails.lean). Its size is $|B|-T(h)$.
+
+The missing pair count $M_{BC}$ equals $\sum_{j=0}^{|C|-1}T(j)$ by [`Profile.tail_sum`](Erdos917/ProfileTails.lean). For integers $s\ge0$, $l>0$ and $2(s+l)+r\le |C|$, [`Profile.tail_pair`](Erdos917/ProfileAverage.lean) supplies thresholds $s\le h\le g$ with $h+g+r<|C|$ and
+
+$$
+            sT(s)+l\big(T(h)+T(g)\big)\le M_{BC}.
+$$
+
+These are finite bounds. Further estimates on the payments are needed to deduce an upper edge density.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

@@ -882,6 +882,10 @@ Suppose $A,B,C$ are the independent parts of a high minimum degree core with $a=
 
 [The two-price theorem](Erdos917/TollSum.lean) counts both payments on each marked edge. [The graph application](Erdos917/ProfileBothPrices.lean) adds the payments for all eligible edges, charging external witnesses according to their actual degrees. The [finite formulas](THEOREMS.md#from-missing-degrees-to-total-payments) include the private set errors.
 
+## Common neighbors and smaller rectangles
+
+The same certificate follows when every two vertices of $B$ have more than $r$ common neighbors in $C$. The [common neighbor theorem](Erdos917/ProfileCommon.lean) proves that the degree margins suffice when $|A|\le |B|+r$. For other sizes, a [pair of missing degree thresholds](Erdos917/ProfileAverage.lean) controls the cost of restricting the column set. The [guide](THEOREMS.md#common-neighbors-and-smaller-rectangles) explains how to charge the full degrees after this restriction.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

@@ -5715,3 +5715,7 @@ import Erdos917.ProfileColumnSum
 import Erdos917.ProfileColumnTotal
 import Erdos917.ProfileColumnFund
 import Erdos917.ProfileColumnPay
+import Erdos917.ProfileRowSlope
+import Erdos917.ProfileRowAverage
+import Erdos917.ProfileRowOpt
+import Erdos917.ProfileRowEntry

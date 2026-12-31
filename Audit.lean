@@ -8354,3 +8354,17 @@ import Erdos917
 #print axioms Erdos917.Profile.Ballots.column_charge
 #print axioms Erdos917.Profile.Ballots.column_fund
 #print axioms Erdos917.Profile.Ballots.column_cutoff
+#print axioms Erdos917.Profile.slope_nonneg
+#print axioms Erdos917.Profile.slope_bound
+#print axioms Erdos917.Profile.slope_cap
+#print axioms Erdos917.Profile.slope_center
+#print axioms Erdos917.Profile.base_tangent
+#print axioms Erdos917.Profile.slope_mass
+#print axioms Erdos917.Profile.slope_minorant
+#print axioms Erdos917.Profile.slope_average
+#print axioms Erdos917.Profile.price_product
+#print axioms Erdos917.Profile.WeightedRowTest.product
+#print axioms Erdos917.Profile.row_shortfall
+#print axioms Erdos917.Profile.row_discounts
+#print axioms Erdos917.Profile.entry_lower
+#print axioms Erdos917.Profile.WeightedRowTest.expense

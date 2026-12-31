@@ -5526,3 +5526,16 @@ import Erdos917.RegionParts
 import Erdos917.RegionMaximal
 import Erdos917.RegionChoice
 import Erdos917.RegionDual
+import Erdos917.RegionLight
+import Erdos917.RegionThin
+import Erdos917.RegionTriple
+import Erdos917.RegionSteady
+import Erdos917.RegionSmooth
+import Erdos917.RegionTarget
+import Erdos917.RegionRecover
+import Erdos917.RegionOdd
+import Erdos917.RegionCircuit
+import Erdos917.RegionVisits
+import Erdos917.RegionCircuitTest
+import Erdos917.RegionBalance
+import Erdos917.RegionThree

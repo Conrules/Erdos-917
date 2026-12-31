@@ -581,6 +581,28 @@ In particular, if $2q+\theta\le1$ and $M^+\le a^2q$, the coefficient can be one 
 
 This estimate leaves open whether enough marked edges admit certificates on such subsets. The induced matching condition remains in effect.
 
+## Fixed subsets for all ordinary deletions
+
+Use the three sets and degree margins of [the preceding theorem](#payment-for-a-contact-in-the-largest-part). Write $t=a\theta$, $g=a(1-\theta)$ and $M=M_{BC}$. The next assertion needs just the degree hypotheses and criticality. It applies to each normalized deletion individually. No upper bound on the induced matching number is required once these colorings are available.
+
+Suppose $2M<gt$. [`Profile.Parts.pools`](Erdos917/ProfilePoolDegree.lean) gives two subsets $P\subseteq B$ and $Q\subseteq C$ with sizes $p,z$. Their [bounds](Erdos917/ProfilePoolMass.lean) include
+$$
+ pt\le M,\qquad zg\le M,\qquad pt+zg-2pz\le M.
+$$
+Every vertex in $B\setminus P$ has more than $aq$ neighbors in $C\setminus Q$ and conversely. Both sets are chosen before the target edge or the coloring. The orientation may still vary on the exceptional sets.
+
+| Declaration | Result |
+|---|---|
+| [`Profile.Parts.minority`](Erdos917/ProfileMinority.lean) | Uses the two full principal color classes on each shore to bound the minority in $B$ and the class with the other color in $C$. |
+| [`Profile.pooled`](Erdos917/ProfileFringe.lean) | Taking unions preserves the degree restrictions into the opposite complements. |
+| [`Profile.Pools.bounds`](Erdos917/ProfilePoolDegree.lean) | Gives the three size bounds simultaneously. |
+| [`Profile.Pools.dichotomy`](Erdos917/ProfilePoolColors.lean) | In every normalized deletion from $A$ to $B\cup C$, the two complements avoid opposite principal colors. |
+| [`Profile.Pools.anchors`](Erdos917/ProfileAnchors.lean) | The column fixes the order of the two colors when it belongs to one of the complements. |
+| [`Profile.Anchors.contact_cap`](Erdos917/ProfileAnchorCaps.lean) | A tested point touching $A$ and one complement has at most $aq$ neighbors in the other complement. |
+| [`Profile.Anchors.first_cap`](Erdos917/ProfileAnchorCaps.lean) | For a tested point touching both complements, the two missing degrees at the contacts bound its degree in $A$, up to $r$. |
+
+The last two results use the fixed point tests from the uniform core theorem. They count actual contacts, including a single edge. The hypotheses permit different orientations in parts of the neighborhood that were excluded.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

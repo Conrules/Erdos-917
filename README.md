@@ -894,6 +894,10 @@ The [uniform core theorem](Erdos917/ProfileAllCores.lean) bounds the total cost 
 
 The [three-part bound](Erdos917/ProfileThreeFunds.lean) charges witnesses in the largest part and on selected subsets of the two other parts to one sum of degree deficits. A [test using missing degrees](Erdos917/ProfilePathTails.lean) certifies the required counts of walks of length three. The [guide](THEOREMS.md#simultaneous-payments-in-three-parts) explains when the coefficient of the sum can be one.
 
+## Fixed subsets for all ordinary deletions
+
+When $2M_{BC}<|A|^2\theta(1-\theta)$, [two fixed subsets](Erdos917/ProfileAnchors.lean) have consistent principal colors in every normalized deletion. The [guide](THEOREMS.md#fixed-subsets-for-all-ordinary-deletions) gives size bounds and the consequences for external contacts.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

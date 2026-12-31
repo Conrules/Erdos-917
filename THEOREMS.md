@@ -810,6 +810,43 @@ For example, a vertex seeing just $a$ among the retained anchors can be chosen b
 | [`Budget.Groups.deficit`](Erdos917/BudgetGroupCut.lean) | The rank argument works for general nonbipartite sets under the independence condition. |
 | [`Budget.Shared.missing`](Erdos917/BudgetFiveTotal.lean) | The missing degree in the restricted graph is at most the sum of the three displayed missing degrees. |
 
+## Matching deleted spokes to actual color changes
+
+Use a four-clique $v_0,\dots,v_3$ in $G$ with the three spokes at $a=v_k$ in a narrow $F\le G$. Take $N=N_F(a)$. A test target is any member of $N$ outside the four anchors. In a five-coloring after deleting $ax$, normalize the anchor colors to their indices. The three colors indexed by $i\ne k$ are the main colors. A fourth noncentral color is called the spare color. Write $c_H(p)=n-d_H(p)$.
+
+Take a reference coloring at target $u$. For each vertex $p$, let $T(p)$ be any list containing every main color that occurs at $p$ in the normalized deletions. Let $E$ be the number of vertices outside $N$ with a main color in the reference coloring. Then [`Ray.Star.list_cost`](Erdos917/RayListCost.lean) gives
+$$
+  2n+E\ \le\ 2c_F(a)+\sum_p |T(p)|+5.
+$$
+The lists may be smaller than the sets of missing anchor colors. This sharpens a finite estimate used in [Seijo's Theorem R](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#5-an-inequality-at-a-k4-with-one-arbitrary-edge).
+
+| Declaration | Role |
+|---|---|
+| [`Ray.Response.bound`](Erdos917/RayMoves.lean) | A shared entry forces an entry at the first row's site. This implies Hall's inequalities for every subset of rows. |
+| [`Ray.Star.select_changes`](Erdos917/RaySwitch.lean) | For any choice of one normalized coloring per test target, assign distinct pairs of vertices and main colors to the targets. Each pair is a change in its own deletion. |
+| [`Ray.Star.color_space`](Erdos917/RaySpace.lean) | Counts the distinct changes and the reference positions simultaneously. Only the chosen colorings need to respect the lists in this statement. |
+| [`Ray.Star.barred_match`](Erdos917/RayBarred.lean) | A matching outside the neighborhood and the excluded color positions are additive. |
+| [`Ray.Star.force_remaining`](Erdos917/RayForced.lean) | Forcing a color by removing repeated contacts can be iterated. |
+| [`Ray.Pocket.avoiding`](Erdos917/RaySpare.lean) | At a second center the private edges avoid every vertex with two contacts in the indicated set. |
+| [`Ray.Star.repeat_cost`](Erdos917/RayJoint.lean) | The repeated contacts for the three main colors and an additional set of outside contacts give simultaneous corrections. |
+
+### The injection
+
+Let $X$ consist of the test targets except $u$. Write $f$ for the reference coloring, and choose a normalized coloring $g_x$ after each deletion $ax$ for $x\in X$. In row $x$ record every change to a main color at a vertex of $X$. Outside $X$ record only changes at neighbors of $x$ to $f(x)$. Mark one entry $(p,f(x))$ where $p$ blocks the recoloring of $x$ in $g_x$. It exists by criticality. The edge $xp$ is proper in $f$, so this is a change.
+
+If a different row $y$ contains that marked entry, then $g_y(x)\ne f(x)$. The edge $xp$ is proper in that deletion. Also $g_y(x)$ is a main color by narrowness. Thus row $y$ has an entry at $x$. For any set of rows either all its sites occur among its entries, or some site $x$ is absent. In the latter case its marked entry is exclusive to row $x$. Induct after deleting that row. Hall's theorem now gives the injection. The changes are disjoint from all reference positions. These include $|N|-1$ positions in the neighborhood and $E$ outside it, while $|X|=|N|-4$.
+
+### Repeated contacts
+
+Say that $y\in N$ is fixed to $i$ if every normalized deletion other than the one at $y$ assigns it color $i$. In particular this holds when $y$ sees each of the three anchors other than $v_i$. Write $r(p)$ for the number of $i\ne k$ for which $p$ misses $v_i$ in $G$ and sees two distinct vertices fixed to $i$. Every such slot can be removed from its list. At least one of the two contacts stays fixed in each deletion.
+
+Suppose also that the three spokes at $v_j$ are retained for some $j\ne k$. Take a set $Y$ of nonanchors missing $a$ in $G$, adjacent to all three other anchors in $G$ and to $v_j$ in $F$. Take $Z$ outside $N\cup\{a\}$ with every member seeing two distinct members of $Y$, at least one of which sees $u$. All these contacts are in $G$. Put $o(u)=|\{p\notin N\cup\{a\}: pu\notin E(G)\}|$. Then
+$$
+ 2n+|Y|+|Z|+\sum_p r(p)
+ \ \le\ 2c_F(a)+\sum_{i\ne k}c_G(v_i)+7+o(u).
+$$
+Indeed each member of $Y$ seeing $u$ must use the spare color. Every member of $Z$ therefore uses a main color or is counted in $o(u)$. When $|Y|\ge3$, each private edge supplied by deletion at the second center avoids $Z$. The vertices counted by $E$ or $o(u)$ cover every one of those edges. This pays for $|Y|+|Z|$ with no overlap. For $|Y|\le2$ the loss of two suffices. The correction is local. The unconditional upper coefficient in this project remains $0.3021$.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

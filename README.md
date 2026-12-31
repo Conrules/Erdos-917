@@ -930,6 +930,12 @@ A [pairwise condition](Erdos917/BudgetOdd.lean) on common neighborhoods forces t
 
 The [joint deficit estimate](Erdos917/BudgetFiveTotal.lean) takes a vertex used by two matchings together with its two mates. The [guide](THEOREMS.md#one-vertex-used-in-two-matchings) explains the five-cycle argument.
 
+### Distinct changes of color after deleting edges at a center
+
+For any choice of normalized deletion colorings at a retained center of a four-clique, each tested target receives a distinct change to a noncentral anchor color in its own deletion. This allows counting only the colors that can occur. The same estimate includes private edges and vertices with repeated contacts outside the neighborhood.
+
+[Hall condition](Erdos917/RayMoves.lean) · [Changes](Erdos917/RaySwitch.lean) · [Counts](Erdos917/RaySpace.lean) · [List bound](Erdos917/RayListCost.lean) · [Excluded colors](Erdos917/RayBarred.lean) · [Forced colors](Erdos917/RayForced.lean) · [Outside contacts](Erdos917/RaySpare.lean) · [Joint bound](Erdos917/RayJoint.lean)
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

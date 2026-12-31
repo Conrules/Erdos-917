@@ -777,6 +777,20 @@ The [sample](Erdos917/SelectorSample.lean) consists of $t$ columns drawn with re
 
 In the graph application the two sides of a [bridge rectangle](Erdos917/CrossingCorner.lean) play the roles of the rows and columns. A conflict column is selected by a witness as the sole common neighbor of two rows on the column side. The [private choices](Erdos917/DrawResidual.lean) and the [matching bounds](Erdos917/DrawMatch.lean) control the two parameters separately. [Selector.rectangle](Erdos917/SelectorRectangle.lean) combines the estimates with the rank bound for incidences involving the exceptional set. The [finite graph theorem](Erdos917/SelectorThreshold.lean) gives the explicit threshold in terms of the requested density surplus.
 
+## A cube root of a logarithm in the matching condition
+
+[Bias.cube_root](Erdos917/BiasLimit.lean) proves the eventual bound $|E(G_n)|<(1/4+\varepsilon)n^2$ for every $\varepsilon>0$ when $\mu(G_n)^6=o(n^3\log n)$, with $\mu$ the induced matching number. This applies, for example, to $\mu(G_n)=O(\sqrt n(\log n)^\gamma)$ for any fixed $\gamma<1/6$. It does not change the upper coefficient for arbitrary six-critical graphs.
+
+[Bias.with_exceptions](Erdos917/BiasDelete.lean) allows $o(n)$ exceptional vertices. Take $r_n$ to bound the induced matching number after deletion and $K_n\ge\max(\sqrt n,30\mu(G_n))$. The conditions are $K_n=o(n)$ and $(r_nK_n)^3=o(n^3\log(n/K_n))$. The [finite graph statement](Erdos917/BiasUpper.lean) distinguishes the two roles.
+
+With the table notation above, [Bias.necessary](Erdos917/BiasLog.lean) gives
+
+$$
+\log(n/k)<(15000+5L)\left(1+\frac{40960L^2mk}{n}\right)^3 .
+$$
+
+The key change is [Bias.independent](Erdos917/BiasIndependent.lean). It retains the additive estimate on independent sets with the smaller factor $K=\exp(11000t^3)$ when $B=1000t$. Starting with independent marks of probabilities $e^{-4B}w_z$, [BiasLikelihood](Erdos917/BiasLikelihood.lean) changes the probabilities on a specified set to $t w_z$. A [first moment estimate](Erdos917/BiasCount.lean) controls truncation. For two sets, separate the cases with and without a [mark in their intersection](Erdos917/BiasPair.lean). This bounds their joint contribution without the second moment of either full likelihood ratio. [BiasMiss](Erdos917/BiasMiss.lean) handles the triangles with a single charge by excluding vertices with a marked neighbor in their own class.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

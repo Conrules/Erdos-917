@@ -212,6 +212,48 @@ $$
 
 See [the cut identity](Erdos917/ColumnCut.lean), [correction with an error space](Erdos917/ColumnCorrect.lean) and [the special case with no error](Erdos917/ColumnAligned.lean).
 
+## Density bounds for certified rectangles
+
+Take a bipartite graph with $a$ rows and $b$ columns. Its witnesses are $p$ row sets and $j$ column sets. A private set on one shore is a set $S$ such that every point of $S$ is the unique member of $S$ in some witness on that shore. Write $n_0,m_0$ for upper bounds on the two private-set sizes.
+
+Mark any edges that are bridges in some rectangle formed by one witness from each shore. Each edge can use a different rectangle. All edges in that rectangle count in the bridge test, including unmarked edges. If both shores grow, $n_0=o(a)$ and $m_0=o(b)$, then any simultaneous limits of the marked fraction $\rho=|M|/(ab)$ and the two ratios $P=p/a$, $Q=j/b$ satisfy
+
+$$
+ \rho^2\le P(1-\rho)(\rho+Q),\qquad
+ \rho^2\le Q(1-\rho)(\rho+P).
+$$
+
+In particular $P=Q=1$ gives $\rho\le\sqrt{1/2}$. The two shores need not have comparable sizes. This bound applies to a local system of bridge certificates. A proof of the conjecture would still need to control the graph outside such a system and to justify the required private-set bounds.
+
+| Lean theorem | Role in the proof |
+| --- | --- |
+| [`ColumnElim.both_prices`](Erdos917/GradeBoth.lean) | Restricts the cuts to the marked edges and reverses them without changing the mark count. |
+| [`ColumnElim.normalized_test`](Erdos917/GradeRatio.lean) | Scales the finite bound by the two shore sizes and a free parameter $g$. |
+| [`ColumnElim.price_limit` and `ColumnElim.equal_ratios`](Erdos917/GradeLimit.lean) | Takes the graph limit at fixed $g$, then lets $g$ grow. This gives the first inequality and the special case $P=Q=1$. |
+| [`ColumnElim.both_limits`](Erdos917/GradeDensity.lean) | Applies the limit argument to the same marked edges in both directions. |
+
+### The finite quadratic inequality
+
+Take integers $g\ge 1$, $U\ge 1$ and $e\ge0$ with $ab-|M|\le U$ and $e+U+4(g+1)n_0b\le ab$. Then [`ColumnElim.blank_square`](Erdos917/GradeRectangle.lean) proves
+
+$$
+ (g^2ae)^2\le
+ \big(gae+g(g+1)pU\big)
+ \big(g(g+1)ae+(g+1)^2a^2(j+2g^3m_0)\big).
+$$
+
+For a row with $d$ missing marks use weight $r=a\max(2U-ad,0)$. Then $rd\le U^2$ and the sum of all row weights is at least $a^2 U$. See [`ColumnElim.exposure_cost` and `ColumnElim.exposure_sum`](Erdos917/GradeRisk.lean). The weighted count of marks is bounded from below in [`ColumnElim.mass_floor`](Erdos917/GradeRows.lean). [`ColumnElim.weighted_missing`](Erdos917/GradeWeights.lean) gives an upper bound that also accepts nonconstant column weights. [`ColumnElim.blank_direction`](Erdos917/GradeDirection.lean) combines the bounds before the final choice of weights.
+
+### Rank estimates behind the weights
+
+For the scalar isolation identities above, let $T$ count marked entries, $D$ be the sum of column ranks restricted to marked entries, and $F$ be the sum of the witness error dimensions. Let $m_0$ bound private sets on the right. For positive integers $l,h$ put $B=(h-1)l^3(2ahm_0)+hl^2F+hlaj$. Then [`ColumnElim.graded_count`](Erdos917/GradeLaw.lean) proves
+
+$$
+ (h-1)(lT)^2\le(lD+T)\big(B+(h-1)(l+1)T\big).
+$$
+
+[`ColumnElim.make_chain`](Erdos917/GradeChain.lean) builds nested subsets of a column by minimizing rank minus a multiple of cardinality. [`ColumnElim.Display.weighted`](Erdos917/GradeLocal.lean) bounds the sum of the resulting charges at one witness. [`ColumnElim.graded_linear`](Erdos917/GradeDual.lean) permits a separate coefficient for each column.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

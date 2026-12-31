@@ -853,6 +853,10 @@ A vertex of $W$ can have cost below $c_b$. [The compensation estimate](Erdos917/
 
 [One fitted shore](Erdos917/ColumnPairs.lean) now suffices to count bridges with a represented incidence. The other shore needs only a bound on private sets. Applying the estimate in both directions gives [a conditional quarter bound](Erdos917/ColumnLimit.lean) using the product of the two residual bounds. [The guide](THEOREMS.md#one-sided-rank-and-private-sets) explains which incidences are represented and what remains to be proved.
 
+## Density bounds for certified rectangles
+
+In a bipartite graph with shores $X,Y$, mark edges that are bridges in at least one rectangle from two given families of witnesses. Suppose the number of left witnesses is asymptotic to $|X|$, the number of right witnesses is asymptotic to $|Y|$, both shores grow, and [private sets](THEOREMS.md#density-bounds-for-certified-rectangles) on each shore have sublinear size there. [The limiting density of marks](Erdos917/GradeLimit.lean) is at most $\sqrt{1/2}$. [The two general inequalities](Erdos917/GradeDensity.lean) also allow other witness ratios. These bounds concern the marked fraction of a rectangle. They do not change the unconditional upper bound for the entire graph.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

@@ -5501,3 +5501,7 @@ import Erdos917.RoutePlan
 import Erdos917.RouteCount
 import Erdos917.RouteStar
 import Erdos917.RouteFail
+import Erdos917.RouteAverage
+import Erdos917.RouteSelection
+import Erdos917.RouteChoose
+import Erdos917.RouteRepeat

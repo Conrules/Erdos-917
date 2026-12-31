@@ -7486,3 +7486,15 @@ import Erdos917
 #print axioms Erdos917.ColumnElim.missed_links
 #print axioms Erdos917.ColumnElim.Stars.make
 #print axioms Erdos917.ColumnElim.Stars.count
+#print axioms Erdos917.ColumnElim.Law.le_mean
+#print axioms Erdos917.ColumnElim.meanAt_add
+#print axioms Erdos917.ColumnElim.meanAt_mul
+#print axioms Erdos917.ColumnElim.miss_step
+#print axioms Erdos917.ColumnElim.insert_leaf
+#print axioms Erdos917.ColumnElim.Law.select
+#print axioms Erdos917.ColumnElim.Law.choose_star
+#print axioms Erdos917.ColumnElim.visit_nonneg
+#print axioms Erdos917.ColumnElim.repeat_nonneg
+#print axioms Erdos917.ColumnElim.Overlap.price
+#print axioms Erdos917.ColumnElim.visits_mean
+#print axioms Erdos917.ColumnElim.Law.choose_pair

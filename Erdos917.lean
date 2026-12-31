@@ -5305,3 +5305,8 @@ import Erdos917.BiasLikelihood
 import Erdos917.BiasCount
 import Erdos917.BiasPair
 import Erdos917.BiasMiss
+import Erdos917.BiasBounds
+import Erdos917.BiasTest
+import Erdos917.BiasDraw
+import Erdos917.BiasTotal
+import Erdos917.BiasIndependent

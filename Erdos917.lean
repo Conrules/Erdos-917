@@ -5438,3 +5438,14 @@ import Erdos917.GradeBoth
 import Erdos917.GradeConverge
 import Erdos917.GradeLimit
 import Erdos917.GradeDensity
+import Erdos917.ProfileChord
+import Erdos917.ProfileRay
+import Erdos917.ProfileKnots
+import Erdos917.ProfileCheck
+import Erdos917.ProfileFloor
+import Erdos917.ProfileBounds
+import Erdos917.ProfileIntegers
+import Erdos917.ProfileSlope
+import Erdos917.ProfileValue
+import Erdos917.ProfileBill
+import Erdos917.ProfileSheet

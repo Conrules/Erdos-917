@@ -871,6 +871,10 @@ Suppose the largest induced matching in the six-critical graph has size $o(n)$. 
 
 The [priced bridge estimate](Erdos917/TollMissing.lean) allows the cost of a right witness to vary with the witness. It also permits different weights on entries of the same column. [The guide](THEOREMS.md#individual-witness-prices) gives the finite inequality and its consequence for bounded real weights.
 
+## Two degree bounds for the same bridge
+
+Suppose $A,B,C$ are the independent parts of a high minimum degree core with $a=|A|$, $|B|=a(1+q-\theta)$, $|C|=a(q+\theta)$ and $0<q\le\theta\le1/2$. If $B,C$ miss at most $a^2q\theta$ pairs, the [finite bridge theorem](Erdos917/ProfilePriced.lean) gives two external witnesses for each eligible edge between $A$ and $B$. Their degrees are bounded by the two missing degrees at the edge, up to the error allowance. [The guide](THEOREMS.md#two-degree-bounds-for-the-same-bridge) gives the exact assumptions and a stronger test for individual rows.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

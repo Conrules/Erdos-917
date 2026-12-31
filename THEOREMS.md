@@ -415,6 +415,44 @@ Let $L$ be [Profile.lossAt](Erdos917/ProfileTest.lean) for the retained edges in
 | [`Profile.two_shores`](Erdos917/ProfileCore.lean) | Combines the weighted rectangle estimates with the degree sum on $A$. |
 | [`Profile.size_79`](Erdos917/Profile79.lean) | Uses 111 parameter regions with rational certificates. Under the contrary size assumption, the two lower bounds for the total normalized deficit exceed the available budget. |
 
+### Two degree bounds for the same bridge
+
+Here the minimum degree and the error allowance are explicit hypotheses. Take a six-chromatic graph in which every edge deletion permits a five-coloring. Take disjoint independent sets $A,B,C$ and let $O$ be their complement. Write
+
+$$
+ a=|A|>0,\qquad |B|=a(1+q-\beta),\qquad |C|=a(q+\beta),
+ \qquad 0<q\le\beta,\quad q+\beta\le1.
+$$
+
+Assume every vertex in $A\cup B\cup C$ has more than $a(1+q)+r$ neighbors in that union. Let $k,r$ be natural numbers with $5k+1\le r$. Fix $xy\in E(G)$ with $x\in A$, $y\in B$. Require both ordered pairs $(x,y),(y,x)$ to pass the [frequency test](Erdos917/Pinning.lean) at $k$, meaning neither satisfies the exceptional predicate with the original adjacency relation.
+
+Write $M$ for the number of missing pairs between $B$ and $C$. For a part $D$ put $d_D(v)=|N(v)\cap D|$, $m_D(v)=|D|-d_D(v)$ and $s_D=aq-m_D(x)$. Choose $q\le\theta\le\min(\beta,1-\beta)$. Assume
+
+$$
+ m_A(y)\le a\theta,\qquad
+ M\le a^2q\theta + a(\beta-\theta)s_B+a(1-\beta-\theta)s_C.
+$$
+
+[`Profile.Parts.priced_local`](Erdos917/ProfilePriced.lean) gives two vertices $u,v\in O$ with
+
+$$
+ d_A(u)\le m_A(y)+r,\qquad d_B(v)\le m_B(x)+r,
+$$
+
+such that $xy$ is a bridge between $N(u)\cap A$ and $N(v)\cap B$. Both bounds apply to the same certificate. When $\beta=\theta\le1/2$ and $M\le a^2q\theta$, [`Profile.Parts.priced_all`](Erdos917/ProfilePriced.lean) applies to every edge between $A$ and $B$ passing the two tests.
+
+The key count uses the normalized deletion colors of [the view](Erdos917/ProfileColors.lean). In Lean the conflict color is 4 and the principal pairs are $\{1,2\}$ at $x$ and $\{0,2\}$ at $y$. If color 2 occurs anywhere in $B$, both colors 1 and 2 must occupy more than $s_D$ vertices of each $D=B,C$. The equal-color pairs are missing. Counting them with a single allowance of $r$ forces the strict reverse of the displayed bound on $M$.
+
+| Lean theorem | Contribution |
+| --- | --- |
+| [`Profile.View.shade_cost`](Erdos917/ProfileBlocks.lean) | Counts disjoint sets of missing pairs of each color. |
+| [`Profile.Tints.total_loss`](Erdos917/ProfileTintLoss.lean) | Charges exceptional neighbors once across both parts. |
+| [`Profile.View.both_shades`](Erdos917/ProfileClearance.lean) | Gives the four lower bounds on the color classes. |
+| [`Profile.View.split_floor`](Erdos917/ProfileSplit.lean) | Gives the strict lower bound on $M$ if color 2 occurs in $B$. |
+| [`Profile.View.priced`](Erdos917/ProfilePriced.lean) | Locates both witnesses and verifies their degree bounds and the cut. |
+
+The result is local. No induced matching bound is needed once the two frequency tests hold. There is no claim that every core satisfies the missing pair hypothesis.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

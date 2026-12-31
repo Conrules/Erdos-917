@@ -5382,3 +5382,7 @@ import Erdos917.ColumnCount
 import Erdos917.ColumnUnits
 import Erdos917.ColumnScalar
 import Erdos917.ColumnLaw
+import Erdos917.ColumnCut
+import Erdos917.ColumnCorrect
+import Erdos917.ColumnAligned
+import Erdos917.ColumnMajority

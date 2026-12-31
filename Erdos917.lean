@@ -5394,3 +5394,8 @@ import Erdos917.ColumnJoin
 import Erdos917.ColumnBudget
 import Erdos917.ColumnMany
 import Erdos917.ColumnLimit
+import Erdos917.ColumnVariation
+import Erdos917.ColumnScale
+import Erdos917.ColumnPower
+import Erdos917.ColumnDelete
+import Erdos917.ColumnPacking

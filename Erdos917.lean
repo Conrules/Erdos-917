@@ -5347,3 +5347,10 @@ import Erdos917.MissCommon
 import Erdos917.MissAccount
 import Erdos917.MissSquare
 import Erdos917.MissTriangle
+import Erdos917.FrameMeet
+import Erdos917.FrameUniform
+import Erdos917.FrameSources
+import Erdos917.FrameAnchor
+import Erdos917.FrameAvoid
+import Erdos917.FrameCount
+import Erdos917.FrameSize

@@ -847,6 +847,37 @@ $$
 $$
 Indeed each member of $Y$ seeing $u$ must use the spare color. Every member of $Z$ therefore uses a main color or is counted in $o(u)$. When $|Y|\ge3$, each private edge supplied by deletion at the second center avoids $Z$. The vertices counted by $E$ or $o(u)$ cover every one of those edges. This pays for $|Y|+|Z|$ with no overlap. For $|Y|\le2$ the loss of two suffices. The correction is local. The unconditional upper coefficient in this project remains $0.3021$.
 
+## Counting independent neighborhoods on the opposite shore
+
+Let $G$ be six-chromatic and edge-critical. Use a narrow spanning subgraph $F\le G$ and a triangle $abc$ of $F$. Take disjoint sets $A,B$ outside this triangle. Vertices in $A$ see $b,c$ in $F$ and miss $a$ in $G$. Vertices in $B$ see $a,c$ in $F$ and miss $b$ in $G$. Use the [admissible reserves](#an-exact-missing-pair-bound-with-internal-matchings) $i,j$ at rate $\theta=r/d$. Write $k,\ell$ for the two minimum vertex cover sizes in the original graph. Let $q_A$ count the vertices of $A$ whose neighbors in $B$ form an independent set in $G$, and define $q_B$ symmetrically.
+
+The new bound is
+$$
+ M_G(A,B)+2k\ell\ge \theta(i-k)(j-\ell)+kq_B+\ell q_A .
+$$
+Here $M_G$ counts missing pairs. Keep the earlier bound $M_G(A,B)\ge \theta ij$ as well. At full rate the new lower bound exceeds the old one whenever $k(q_B-j)+\ell(q_A-i)>k\ell$.
+
+| Declaration | Contribution |
+|---|---|
+| [`Budget.Admissible.quiet_product`](Erdos917/BudgetQuietProduct.lean) | Only the residual product carries the factor $\theta$. Both internal cover matchings have unit weight. |
+| [`Budget.CoverSupply.window_charged`](Erdos917/BudgetWindowRank.lean) | The rank calculation allows separate missing pairs under degree tests on just the independent sets. |
+| [`Budget.quiet_step`](Erdos917/BudgetQuietStep.lean) | Remove one vertex of an independent set or a block of matched pairs. Each reduction preserves the inequality. |
+| [`Budget.private_injection`](Erdos917/BudgetActiveCount.lean) | Rows that see an opposite edge have distinct representatives in the cover or among external vertices missing almost all these rows. |
+| [`Budget.active_square`](Erdos917/BudgetActivePrice.lean) | If $t=\lvert A\rvert-q_A$, then $t^2\le M_G(X,A)+(k+1)t$. |
+| [`Budget.Admissible.quiet_test`](Erdos917/BudgetQuietTest.lean) | At full rate one can eliminate both unknown counts and test a quadratic inequality on the retained graph. |
+
+Here $X$ contains all vertices outside $A\cup\{a\}$ that are nonadjacent to $a$ in $G$. Define $Y$ for $B,b$ in the same way. With $J=M_F(X,A)+M_F(Y,B)$ and any nonnegative integers $u,v$, the last theorem gives
+
+$$
+\begin{aligned}
+4uv\big((i-k)(j-\ell)+k|B|+\ell|A|\big)
+ &\le 4uv\big(M_F(A,B)+2k\ell\big)+4u^2(J+|A|+|B|)\\
+ &\quad +(v\ell+uk)^2+(vk+u\ell)^2 .
+\end{aligned}
+$$
+
+For the proof, use the active count on each shore and expand $(2ut-v\ell-uk)^2\ge0$ and its counterpart. This is a finite local estimate. The unconditional asymptotic coefficient in this repository remains $0.3021$.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

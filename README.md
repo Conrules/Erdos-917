@@ -936,6 +936,18 @@ For any choice of normalized deletion colorings at a retained center of a four-c
 
 [Hall condition](Erdos917/RayMoves.lean) · [Changes](Erdos917/RaySwitch.lean) · [Counts](Erdos917/RaySpace.lean) · [List bound](Erdos917/RayListCost.lean) · [Excluded colors](Erdos917/RayBarred.lean) · [Forced colors](Erdos917/RayForced.lean) · [Outside contacts](Erdos917/RaySpare.lean) · [Joint bound](Erdos917/RayJoint.lean)
 
+## Two charges from independent neighborhoods
+
+At a retained triangle, let $q_A,q_B$ count the vertices on each shore whose neighbors on the other shore form an independent set. With cover sizes $k,\ell$, admissible reserves $i,j$ and rate $\theta$, the missing pairs satisfy
+
+$$
+ M_G(A,B)+2k\ell\ge\theta(i-k)(j-\ell)+kq_B+\ell q_A.
+$$
+
+The [guide](THEOREMS.md#counting-independent-neighborhoods-on-the-opposite-shore) explains the terms and a second estimate using only counts in the retained graph.
+
+[Restricted degree tests](Erdos917/BudgetWindow.lean) · [Rank calculation](Erdos917/BudgetWindowRank.lean) · [Induction](Erdos917/BudgetQuietStep.lean) · [Product](Erdos917/BudgetQuietProduct.lean) · [Private neighbors](Erdos917/BudgetActiveCount.lean) · [Quadratic test](Erdos917/BudgetQuietTest.lean)
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

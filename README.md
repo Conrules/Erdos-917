@@ -922,6 +922,14 @@ For two shores of a retained triangle, [the matching theorem](Erdos917/BudgetSho
 
 At the same triangle, the [total deficit](Erdos917/BudgetTriangle.lean) in missing degrees over all common neighbors is at most the reserve minus the cover size. The [guide](THEOREMS.md#total-deficit-over-common-neighbors-of-a-triangle) explains how a single witness gives this bound.
 
+## Nonbipartite intersections
+
+A [pairwise condition](Erdos917/BudgetOdd.lean) on common neighborhoods forces the same color at every other vertex in a set after a deletion. The [guide](THEOREMS.md#nonbipartite-intersections) gives the size bounds and the hypotheses.
+
+## Overlapping external matchings
+
+The [joint deficit estimate](Erdos917/BudgetFiveTotal.lean) takes a vertex used by two matchings together with its two mates. The [guide](THEOREMS.md#one-vertex-used-in-two-matchings) explains the five-cycle argument.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

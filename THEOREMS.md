@@ -767,6 +767,49 @@ $$
 | [`Budget.CoverSupply.spoke_rank`](Erdos917/BudgetSpokeRank.lean) | For a nonempty subset $Y$ where $m(y)<i$, the lower bound on missing pairs is $(i-k)(|Y|-1)+k|Y|$. |
 | [`Budget.Admissible.full_deficit`](Erdos917/BudgetDeficit.lean) | It suffices to have an admissible reserve, a matching out of the cover, and an independent set of neighbors in $A$ for every vertex of $D$. |
 
+## Nonbipartite intersections
+
+Let $G$ be edge critical and six-chromatic, and let $ay$ be an edge of $G$. Suppose every vertex of a set $C$ sees $y$, misses $a$, and is distinct from $a$. For every two distinct vertices $x,z\in C$ assume that
+
+$$
+ G[(N(a)\cap N(x)\cap N(z))\setminus\{y\}]
+ \quad\text{is not bipartite}.
+$$
+
+The odd cycle may vary with the pair. [`Budget.JointOdd.of_set`](Erdos917/BudgetOdd.lean) gives a special case when a single nonbipartite set works for all pairs.
+
+In a five-coloring after deletion of $xy$, [`Budget.JointOdd.forced`](Erdos917/BudgetOdd.lean) forces every other vertex of $C$ to have the color of $a$. Otherwise the common neighborhood above would avoid three distinct colors. [`Budget.JointOdd.private_contact`](Erdos917/BudgetOddBound.lean) gives a neighbor of $x$ that misses $a$ and sees no other vertex of $C$.
+
+If $|C|\ge3$, then $C$ is independent and [`Budget.JointOdd.cost`](Erdos917/BudgetOddCost.lean) gives $2|C|+1\le n-d_G(a)$. If also $C\subseteq A$ for a shore missing $a$, [`Budget.JointOdd.large`](Erdos917/BudgetOddBound.lean) gives $|C|+i\le |A|$ for any admissible reserve $i$, provided the cover can be matched into the independent set. The first inequality needs no triangle or retained subgraph.
+
+## One vertex used in two matchings
+
+Let $a,b,c$ be a retained triangle as above. Let $A$ be the shore missing $a$ in $G$ and seeing $b,c$ in $F$. Write $k$ for its minimum cover size and $i$ for any admissible reserve at full rate. Let $D$ now consist of vertices $y$ adjacent to $a$, distinct from $b,c$, each accompanied by $L(y),R(y)$ outside $D$. The precise assumptions are in [Shared](Erdos917/BudgetFive.lean).
+
+* The five edges of the closed walk $b,c,L(y),y,R(y),b$ are in $G$. The edges $bc,bR(y)$ must be in $F$.
+* Both chosen vertices see $a$ in $G$ and $L(y)\ne b$.
+
+With $m(t)=|A\setminus N_F(t)|$, [`Budget.Shared.joint`](Erdos917/BudgetFiveTotal.lean) gives
+
+$$
+ \sum_{y\in D}\max\{0,i-m(y)-m(L(y))-m(R(y))\}\ \le\ i-k .
+$$
+
+The choices may repeat. If both maps are injective on $D$, [`Budget.Shared.matched`](Erdos917/BudgetFiveTotal.lean) gives
+$$
+ i|D|\le M_F(D,A)+M_F(L(D),A)+M_F(R(D),A)+i-k.
+$$
+For example, a vertex seeing just $a$ among the retained anchors can be chosen by both external matchings on the other shores. Its mates supply $L(y)$ on the shore missing $b$ and $R(y)$ on the shore missing $c$. Each individual matching supplies its own injection. No relation between the images of the two injections is required by the theorem.
+
+| Declaration | Role |
+|---|---|
+| [`Budget.Shared.groups`](Erdos917/BudgetFive.lean) | The five vertices give a nonbipartite set in the neighborhood of $a$. |
+| [`Budget.Groups.select`](Erdos917/BudgetChoice.lean) | For each deletion, each such set supplies a representative outside the three anchor colors. |
+| [`Budget.Groups.columns`](Erdos917/BudgetGroupCut.lean) | Keeping a cross edge only if the row sees the whole set gives a bridge with a common second witness. |
+| [`Budget.Shared.no_edge`](Erdos917/BudgetFiveQuiet.lean) | Deleting $ba$ shows that the common neighbors on $A$ are independent. |
+| [`Budget.Groups.deficit`](Erdos917/BudgetGroupCut.lean) | The rank argument works for general nonbipartite sets under the independence condition. |
+| [`Budget.Shared.missing`](Erdos917/BudgetFiveTotal.lean) | The missing degree in the restricted graph is at most the sum of the three displayed missing degrees. |
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

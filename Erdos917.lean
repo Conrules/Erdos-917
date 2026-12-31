@@ -5513,3 +5513,16 @@ import Erdos917.RouteGraph
 import Erdos917.RouteDense
 import Erdos917.RouteBarrier
 import Erdos917.RouteLimit
+import Erdos917.RegionCount
+import Erdos917.RegionDegrees
+import Erdos917.RegionDye
+import Erdos917.RegionUnion
+import Erdos917.RegionWing
+import Erdos917.RegionLoad
+import Erdos917.RegionSpindle
+import Erdos917.RegionFree
+import Erdos917.RegionRows
+import Erdos917.RegionParts
+import Erdos917.RegionMaximal
+import Erdos917.RegionChoice
+import Erdos917.RegionDual

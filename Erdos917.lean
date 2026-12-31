@@ -5282,3 +5282,7 @@ import Erdos917.SelectorTrim
 import Erdos917.SelectorExchange
 import Erdos917.SelectorTriples
 import Erdos917.SelectorWedge
+import Erdos917.SelectorGraph
+import Erdos917.SelectorMixed
+import Erdos917.SelectorProject
+import Erdos917.SelectorCost

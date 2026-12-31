@@ -5719,3 +5719,12 @@ import Erdos917.ProfileRowSlope
 import Erdos917.ProfileRowAverage
 import Erdos917.ProfileRowOpt
 import Erdos917.ProfileRowEntry
+import Erdos917.ProfileContactCut
+import Erdos917.ProfileContactPlan
+import Erdos917.ProfileContactMark
+import Erdos917.ProfileContactRows
+import Erdos917.ProfileContactTotal
+import Erdos917.ProfileContactCost
+import Erdos917.ProfileContactRequest
+import Erdos917.ProfileContactFund
+import Erdos917.ProfileContactBound

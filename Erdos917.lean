@@ -5480,3 +5480,10 @@ import Erdos917.ProfileGeometry
 import Erdos917.ProfileDouble
 import Erdos917.ProfileData
 import Erdos917.ProfileCritical
+import Erdos917.ProfileRare
+import Erdos917.ProfileCross
+import Erdos917.ProfilePair
+import Erdos917.ProfileNames
+import Erdos917.ProfileOverlap
+import Erdos917.ProfileRename
+import Erdos917.ProfileTypical

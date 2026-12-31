@@ -293,6 +293,21 @@ $$
 
 Take an empty maximum to be zero. To obtain this deduction, approximate the weights and square roots of the prices on a fixed rational grid. Use $v_{yx}=\min(u_y,\sqrt{z_{j(x,y)}})$, omit the marks of zero value and clear denominators. Choose $l$ large enough to take equality in the bound on $w_{yx}$ at the remaining marks. Divide by $(h-1)(k-1)l$ and the scaling factors. First take the graph limit, then let $h,k,l$ grow and refine the grid. This limit deduction is given here on paper. The displayed integer bound is the Lean statement.
 
+### Two simultaneous entry prices
+
+The left price can also vary across marks. Keep the notation of the [individual price estimate](#individual-witness-prices) and choose natural numbers $L,d_i,a_{yx}$. At every mark require a single certificate giving both $a_{yx}\le d_i$ and $v_{yx}^2\le z_j$. The same slope, row budget and private set bounds apply. Define $E=(h-1)Hb(k-1)2kn_0 H_1$ and keep $T$ from that estimate. Then [`ColumnElim.two_prices`](Erdos917/TollSum.lean) gives
+
+$$
+\begin{split}
+ (h-1)(k-1)\sum_y\sum_{x\in M_y}
+     \min(L,a_{yx})r_x w_{yx}
+ \le LE+k\left((h-1)l\sum_i\min(L,d_i) D_i
+           + LT\sum_x r_x\right).
+\end{split}
+$$
+
+At a threshold $s<L$ keep only witnesses with $d_i>s$ on the left and marks with $a_{yx}>s$. All edges of the original rectangle are still tested by the cut. [`ColumnElim.threshold_bound`](Erdos917/TollThreshold.lean) gives the estimate at each level. [`ColumnElim.price_marks`](Erdos917/TollSum.lean) sums the marks with their multiplicities, and [`ColumnElim.price_reps`](Erdos917/TollSum.lean) performs the same count on the left payments.
+
 ## Sampling two stars of representatives
 
 Use the same marked rectangle as above. Put $a=|X|$, $b=|Y|$, $s=|J|$, and let $m$ bound the size of private sets on the right. Give each nonempty left witness $P_i$ its own probability distribution $\alpha_i$. For $N_y$ the set of rows adjacent to $y$, define
@@ -452,6 +467,24 @@ The key count uses the normalized deletion colors of [the view](Erdos917/Profile
 | [`Profile.View.priced`](Erdos917/ProfilePriced.lean) | Locates both witnesses and verifies their degree bounds and the cut. |
 
 The result is local. No induced matching bound is needed once the two frequency tests hold. There is no claim that every core satisfies the missing pair hypothesis.
+
+### From missing degrees to total payments
+
+Take integer thresholds $\alpha,\beta'$ on $A,B$ and define
+
+$$
+ \begin{aligned}
+ c_D(u,\lambda)&=\mathbf{1}_{d_D(u)>0}(\lambda-d_D(u))_+,\\
+ F_D(\lambda)&=\sum_{u\in O}c_D(u,\lambda),\\
+ R_D(x,\lambda)&=(\lambda-m_D(x)-r)_+.
+ \end{aligned}
+$$
+
+In the preceding bridge theorem, $u$ pays at least $R_A(y,\alpha)$ and $v$ pays at least $R_B(x,\beta')$. This includes the requirement that a charged external vertex has an actual neighbor on the indicated shore. See [`Profile.Priced.charges`](Erdos917/ProfileContact.lean).
+
+[`Profile.fund_bound`](Erdos917/ProfileFund.lean) applies the [two-price inequality](#two-simultaneous-entry-prices) to any family of marked edges with such certificates. In its notation use $L=\alpha$, $a_{yx}=R_A(y,\alpha)$, $v_{yx}^2\le \sigma R_B(x,\beta')$ for an integer scale $\sigma$, and a common representative budget $D$. The two payment terms become $D F_A(\alpha)$ and $\sigma F_B(\beta')$. An induced matching bound $\mu$ supplies both private set bounds $30\mu$.
+
+Under the global missing pair hypothesis with $\beta=\theta$, [`Profile.Parts.fund_regular`](Erdos917/ProfileBothPrices.lean) gives this estimate directly on every retained edge between $A$ and $B$. The graph assumptions now supply all certificates. [`Profile.Parts.reverse_price`](Erdos917/ProfileBothPrices.lean) lets the same count be used with the shores exchanged. A global upper bound on the available payments is a separate requirement.
 
 ## Independent sets with prescribed edge charges
 

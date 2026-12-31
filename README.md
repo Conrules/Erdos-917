@@ -143,6 +143,9 @@ The conditional implication proved in R3 remains valid. These graphs address the
 
 ## Checked results
 
+<details>
+<summary>Browse the earlier Lean modules and their statements</summary>
+
 * [Critical](Erdos917/Critical.lean) works with mathlib's `SimpleGraph`. For a graph of chromatic number $k+1$ whose every edge deletion is $k$-colorable, every such coloring identifies the deleted endpoints. Each endpoint has a neighbor of every color in the original graph. The module also assembles the witnesses simultaneously for all ordered edges. The definition permits isolated vertices.
 * [Bridge](Erdos917/Bridge.lean) derives a bridge in a bipartite trace graph from an anchor triangle and six-criticality. A cut certificate excludes alternating bypasses of arbitrary length, including four-cycles.
 * [BridgeCount](Erdos917/BridgeCount.lean) proves a finite bound by linear algebra over $\mathbb Q$. With one representative per witness set, the number of certified targets avoiding their two representatives is at most the sum of three counts of missing cross pairs. Repeated representatives are allowed.
@@ -661,6 +664,8 @@ The conditional implication proved in R3 remains valid. These graphs address the
 * [LinkPairPrice](Erdos917/LinkPairPrice.lean) permits exceptions among the ordered triangles.
 * [LinkLimit](Erdos917/LinkLimit.lean) proves the asymptotic upper bound of $1/4$ when almost every triangle has small local products.
 
+</details>
+
 ## Block representations of neighbor incidences
 
 [FitRows](Erdos917/FitRows.lean) allows a block of $k$ copies of each vertex and $r$ common generators. Every represented incidence must give the identity on the selected vertex and zero on non-neighbors. [FitCount](Erdos917/FitCount.lean) prices this family at $r/k$ per side. [FitSplit](Erdos917/FitSplit.lean) charges a private-selection bound only on incidences outside the represented family.
@@ -874,6 +879,8 @@ The [priced bridge estimate](Erdos917/TollMissing.lean) allows the cost of a rig
 ## Two degree bounds for the same bridge
 
 Suppose $A,B,C$ are the independent parts of a high minimum degree core with $a=|A|$, $|B|=a(1+q-\theta)$, $|C|=a(q+\theta)$ and $0<q\le\theta\le1/2$. If $B,C$ miss at most $a^2q\theta$ pairs, the [finite bridge theorem](Erdos917/ProfilePriced.lean) gives two external witnesses for each eligible edge between $A$ and $B$. Their degrees are bounded by the two missing degrees at the edge, up to the error allowance. [The guide](THEOREMS.md#two-degree-bounds-for-the-same-bridge) gives the exact assumptions and a stronger test for individual rows.
+
+[The two-price theorem](Erdos917/TollSum.lean) counts both payments on each marked edge. [The graph application](Erdos917/ProfileBothPrices.lean) adds the payments for all eligible edges, charging external witnesses according to their actual degrees. The [finite formulas](THEOREMS.md#from-missing-degrees-to-total-payments) include the private set errors.
 
 ## Verification
 

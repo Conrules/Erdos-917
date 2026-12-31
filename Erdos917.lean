@@ -5627,3 +5627,12 @@ import Erdos917.ProfileVoteLoss
 import Erdos917.ProfileVoteBridge
 import Erdos917.ProfileVoteBound
 import Erdos917.ProfileVoteCharge
+import Erdos917.RayStar
+import Erdos917.RayClosure
+import Erdos917.RayCounting
+import Erdos917.RaySlots
+import Erdos917.RayCost
+import Erdos917.RayOutside
+import Erdos917.RayPrivate
+import Erdos917.RayMatch
+import Erdos917.RayTransfer

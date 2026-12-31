@@ -139,6 +139,19 @@ $$
  4|E(F[Y])|\le4k M(Y)+(|Y|-kT)^2.
 $$
 
+## Comparing three deletion colorings
+
+Let $G$ admit no proper $k$-coloring. Take a $k$-coloring $f$ of $G-xy$ and two $k$-colorings $r,c$ obtained by deleting distinct edges. If $r(x)=c(x)\ne f(x)$, there is a simple path $x=x_0,\ldots,x_m$ in $G-xy$ with
+
+$$
+ f(x_j)\ne r(x_j)=c(x_j)=f(x_{j+1})\quad (j<m),\qquad r(x_m)\ne c(x_m).
+$$
+
+[`Overlay.three_deletions`](Erdos917/OverlayCritical.lean) proves this assertion. It follows from a list-coloring criterion that also applies to finite construction searches.
+
+* Give each vertex $v$ the list $\{f(v),r(v)\}\cap\{f(v),c(v)\}$. Start with the singleton lists. Whenever a fixed neighbor has color $r(v)$, mark $v$ fixed as well. If $f$ is proper and $r$ is proper on the vertices where it agrees with $c$, [`Overlay.fixed_iff`](Erdos917/Overlay.lean) proves that the marked vertices are exactly those forced to keep their $f$-color. A single coloring changes all unmarked vertices simultaneously.
+* [Following the implications](Erdos917/OverlayRoute.lean) produces a path without repeated vertices. When $d,f,r,c$ are all proper and the forced value at $x$ differs from each of the other three values there, [`Overlay.forced_spare`](Erdos917/OverlaySpare.lean) gives a path to a vertex with three distinct colors among the four maps. Before that vertex, $r=c=d$ and the next $f$-color is this common value.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

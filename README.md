@@ -843,6 +843,10 @@ $$
 
 A vertex of $W$ can have cost below $c_b$. [The compensation estimate](Erdos917/PivotReserve.lean) pays for this loss using the common neighbors of $a$ and a cheapest neighbor of $a$. [The proof guide](THEOREMS.md#an-edge-of-minimum-cost-inside-a-neighborhood) explains the resulting bound and a [four-clique refinement](Erdos917/PivotTangent.lean). These are local inequalities. The coefficient $0.3021$ above comes from the earlier greedy selection.
 
+## Forced colors and simple paths
+
+[Comparing three deletion colorings](Erdos917/OverlayCritical.lean) produces a simple path when two of the colorings agree on a replacement for the third coloring's conflicting endpoint. The path follows forced color changes until the other two colorings disagree. [The proof guide](THEOREMS.md#comparing-three-deletion-colorings) gives the precise hypotheses and an exact criterion for when intersections of two-element lists force a color.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

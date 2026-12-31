@@ -8399,3 +8399,12 @@ import Erdos917
 #print axioms Erdos917.Profile.ContactPlan.pays
 #print axioms Erdos917.Profile.Subrect.plan_charges
 #print axioms Erdos917.Profile.plan_bound
+#print axioms Erdos917.Budget.CoverSupply.union_pair
+#print axioms Erdos917.Budget.Admissible.union_pair
+#print axioms Erdos917.Budget.Admissible.union_three
+#print axioms Erdos917.Budget.Shared.common_rows
+#print axioms Erdos917.Budget.Shared.union_deficit
+#print axioms Erdos917.Budget.Shared.union_total
+#print axioms Erdos917.Budget.Links.shared
+#print axioms Erdos917.Budget.Links.fixed
+#print axioms Erdos917.Budget.Links.weighted

@@ -5728,3 +5728,6 @@ import Erdos917.ProfileContactCost
 import Erdos917.ProfileContactRequest
 import Erdos917.ProfileContactFund
 import Erdos917.ProfileContactBound
+import Erdos917.BudgetContactUnion
+import Erdos917.BudgetJointUnion
+import Erdos917.BudgetThirdUnion

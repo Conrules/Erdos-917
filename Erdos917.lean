@@ -5581,3 +5581,17 @@ import Erdos917.ProfileSubrect
 import Erdos917.ProfileSelective
 import Erdos917.ProfileTails
 import Erdos917.ProfileAverage
+import Erdos917.ProfileIncidence
+import Erdos917.ProfileCorners
+import Erdos917.ProfileFixed
+import Erdos917.ProfileReady
+import Erdos917.ProfileGuard
+import Erdos917.ProfileDepth
+import Erdos917.ProfileNeighbors
+import Erdos917.ProfilePaths
+import Erdos917.ProfileReach
+import Erdos917.ProfilePathCost
+import Erdos917.ProfileExpense
+import Erdos917.ProfileSumExpense
+import Erdos917.ProfilePathScale
+import Erdos917.ProfileAllCores

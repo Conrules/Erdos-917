@@ -290,6 +290,43 @@ The earlier joint test using rank and residual private sets must fail on these s
 
 [`ColumnElim.star_limit`](Erdos917/RouteLimit.lean) gives the upper coefficient $1/4$ if the number of such triples is $o(n^3)$ for every fixed pair of positive thresholds, with a common $o(n)$ deletion budget and $o(n^2)$ lost edges. The required scarcity of these triples remains open in this development.
 
+## High minimum degree subsets
+
+The following results concern a six-chromatic graph $G$ on $n$ vertices in which deleting any edge allows a five-coloring. Write $\mu$ for an upper bound on its induced matching number. There is no criticality or coloring assumption on the subset $S$.
+
+**A size bound.** For each $\eta>0$, [`Region.strict_79`](Erdos917/RegionStrict.lean) gives $\gamma>0$ and $N$ such that if $n\ge N$ and $\mu\le\gamma n$, then every $S$ of minimum internal degree at least $(1/2+\eta)|S|$ satisfies
+$$
+ |S| < \left(\frac{79}{100}-c_\eta\right)n,\qquad
+ c_\eta=\frac1{20}\min\left\{\frac1{10},\frac{(\eta/2)^2}{26843545600}\right\}.
+$$
+The constants are conservative. The matching hypothesis is essential to the current proof. The conclusion does not give a quarter bound on the edge count of the host.
+
+**A vertex deletion theorem.** For each $\eta,\zeta>0$, [`Region.trim_critical`](Erdos917/RegionCritical.lean) gives a sufficiently small $\gamma>0$ and a sufficiently large $N$ with the same uniformity. There is $W\subseteq S$ with $|S\setminus W|\le\zeta n$, a proper three-coloring of $G[W]$ and minimum internal degree at least $(1/2+\eta/2)|W|$. In particular the vertex loss is $o(n)$ for $\mu=o(n)$ and fixed $\eta$.
+
+For an explicit version, choose $0<a\le1/100$ and $\delta=a^{20}/16384$. If $\delta n\ge1$, $30\mu\le\delta^4 n$ and the minimum internal degree in $S$ is at least $|S|/2+80an$, [`Region.quantitative_trim`](Erdos917/RegionCritical.lean) gives a three-colorable $G[W]$ at cost at most $3a^2 n$ vertices. The proof works with the original graph. In particular none of the edges of the final induced subgraph are discarded.
+
+### From individual colorings to simultaneous tests
+
+[`Region.Deep.twins`](Erdos917/RegionTwin.lean) bounds the edges at a fixed vertex for which the same pair of principal colors can occur at both ends. Every such edge supplies many adjacent pairs of principal neighbors. For a fixed pair, the possible other endpoints of the edge lie in a triple intersection of size at most the allowance for rare colors.
+
+After choosing one deletion coloring for each ordered edge, count triples $(x,z,t)$ where edge $xt$ has no suitable coloring or the chosen coloring fails at $z$. [`Region.Book.volume_bound`](Erdos917/RegionBook.lean) controls this count using the ordered exceptional pairs from [`Profile.matching_exceptions`](Erdos917/ProfileRare.lean). Declare $x,z$ compatible if both orders have at most $b$ failed tests in the $t$ coordinate. [`Region.make_zone`](Erdos917/RegionFinite.lean) discards at most $b$ vertices to obtain $U$. Each remaining point has at most $b$ incompatible partners. For any fixed $x\in U$ and any compatible set of test points, only a controlled number of $t$ fail a simultaneous test.
+
+### Why a spindle matters
+
+For every successful edge $xt$, [`Region.Works.local_three`](Erdos917/RegionUnion.lean) recolors both endpoints and gives a proper three-coloring on the tested vertices in the union of their neighborhoods. In a Moser spindle give the shared vertex of the two diamonds weight two, and the other six labels weight one each. [`Region.Local.load`](Erdos917/RegionLoad.lean) bounds the total weight seen by each successful extra vertex by four. Summing over that vertex contradicts the minimum degree bound when the seven labels are pairwise compatible. This is [`Region.Zone.no_spindle`](Erdos917/RegionSpindle.lean).
+
+Let $A\subset U$ be a largest set with maximum internal degree at most $2d$, and put $T=U\setminus A$. [`Region.Cut.maximal`](Erdos917/RegionMaximal.lean) shows that every point of $T$ sees more than $2d$ vertices of $A$. Each compatible edge of $T$ in a compatible triangle with a point of $A$ has at most $3b$ common neighbors in $T$. Otherwise one could complete a spindle. See [`Region.Cut.no_dual`](Erdos917/RegionDual.lean).
+
+### Recovering the original edges and excluding odd walks
+
+For each $i\in T$ let $L_i$ consist of its neighbors in $T$ that have at most $3b$ common neighbors with $i$ in $T$. [`Region.Cut.light_floor`](Erdos917/RegionLight.lean) gives a lower bound on $|L_i|$. For most ordered edges $ij$, the intersection $L_i\cap N_T(j)$ is small. On a triangle $ijk$, comparing $N_T(i),L_j,L_k$ in all three orders gives [`Region.Cut.no_three`](Erdos917/RegionTriple.lean). The resulting bound on common neighbors is first proved for [regular pairs](Erdos917/RegionSmooth.lean).
+
+A second application of the coloring tests proves [independence of the entire set $A$](Erdos917/RegionTarget.lean) and bounds common neighbors on [every original edge](Erdos917/RegionRecover.lean) of the remaining $T'\subseteq T$. A shortest odd closed walk of length $\ell\ge5$ has at most two positions adjacent to any given vertex of $T'$ by [`Region.Shortest.visits`](Erdos917/RegionOdd.lean). Each point of $A$ compatible with the entire walk must miss at least two positions by [`Region.Cut.misses`](Erdos917/RegionCircuitTest.lean). [`Region.Cut.binary`](Erdos917/RegionBalance.lean) rules out both triangles and longer odd walks by degree counting. This proves [`Region.Zone.trim`](Erdos917/RegionThree.lean).
+
+### The strict size estimate
+
+Applying the tripartite result below gives [`Region.region_79`](Erdos917/RegionFraction.lean) with any positive additive error in the vertex fraction. For a strict saving, [`Profile.drop_positive`](Erdos917/ProfileShift.lean) prices a small decrease in both witness bounds. [`Profile.Parts.buy`](Erdos917/ProfileAllowance.lean) fits that cost into the error budget and [`Profile.tuned_gap`](Erdos917/ProfileMargin79.lean) improves the tripartite bound. The vertex loss in the reduction is chosen smaller than the resulting saving.
+
 ## A conditional size bound for a tripartite core
 
 [`Profile.tripartite_79`](Erdos917/ProfileTripartite.lean) proves the following statement in the original graph. For every $\eta>0$ there exist $\gamma>0$ and $N$ such that if

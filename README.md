@@ -861,9 +861,11 @@ In a bipartite graph with shores $X,Y$, mark edges that are bridges in at least 
 
 [The two-star estimate](Erdos917/RouteSampling.lean) samples two groups of representatives in each left witness. It counts uncovered columns and pairs of representatives without a common neighbor in a right witness. [The combined theorem](Erdos917/RouteLimit.lean) gives an additional necessary condition on dense examples at all three corners of many triangles. [The guide](THEOREMS.md#sampling-two-stars-of-representatives) gives the formula and the remaining hypothesis.
 
-## Size of a tripartite core
+## High minimum degree subsets
 
-[The uniform 79% theorem](Erdos917/ProfileTripartite.lean) assumes that the maximum induced matching size is $o(n)$. For every fixed $\eta>0$, in all sufficiently large graphs in the sequence, each three-colorable induced subgraph with minimum degree at least $(1/2+\eta)$ times its order has fewer than $0.79n$ vertices. [The proof guide](THEOREMS.md#a-conditional-size-bound-for-a-tripartite-core) explains how deletion colorings and the weighted rectangle inequalities give this bound.
+Suppose the largest induced matching in the six-critical graph has size $o(n)$. Fix $\eta>0$. Every subset $S$ with minimum internal degree at least $(1/2+\eta)|S|$ can be made three-colorable by deleting $o(n)$ vertices. [The deletion theorem](Erdos917/RegionCritical.lean) keeps all original edges between the surviving vertices. [The size theorem](Erdos917/RegionStrict.lean) gives $|S|<(0.79-c_\eta)n$ for a fixed $c_\eta>0$ and all sufficiently large $n$, with no coloring assumption on $S$.
+
+[The proof guide](THEOREMS.md#high-minimum-degree-subsets) gives the constants, the spindle argument, the treatment of odd walks and the [tripartite estimate](Erdos917/ProfileTripartite.lean). The 79 percent figure is a vertex fraction.
 
 ## Verification
 

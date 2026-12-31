@@ -6908,3 +6908,15 @@ import Erdos917
 #print axioms Erdos917.FourFrame.terminal_floors
 #print axioms Erdos917.terminal_mass
 #print axioms Erdos917.terminal_cost
+#print axioms Erdos917.terminals_subset
+#print axioms Erdos917.AnchorTriple.terminals_three
+#print axioms Erdos917.AnchorTriple.terminal_raw
+#print axioms Erdos917.AnchorTriple.terminal_reach
+#print axioms Erdos917.hiddenReserve_nonneg
+#print axioms Erdos917.AnchorTriple.terminal_bill
+#print axioms Erdos917.AnchorTriple.terminal_reserve
+#print axioms Erdos917.AnchorTriple.terminal_volume
+#print axioms Erdos917.reserve_quadratic
+#print axioms Erdos917.reserve_sum
+#print axioms Erdos917.AnchorTriple.volume_square
+#print axioms Erdos917.AnchorTriple.reach_square

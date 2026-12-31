@@ -5343,3 +5343,7 @@ import Erdos917.MissShared
 import Erdos917.MissSingle
 import Erdos917.MissSeven
 import Erdos917.MissCost
+import Erdos917.MissCommon
+import Erdos917.MissAccount
+import Erdos917.MissSquare
+import Erdos917.MissTriangle

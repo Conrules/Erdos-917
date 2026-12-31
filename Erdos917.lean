@@ -5639,3 +5639,9 @@ import Erdos917.RayTransfer
 import Erdos917.SampleTouches
 import Erdos917.SampleRows
 import Erdos917.SampleFour
+import Erdos917.BudgetLines
+import Erdos917.BudgetGuard
+import Erdos917.BudgetCuts
+import Erdos917.BudgetRank
+import Erdos917.BudgetTrim
+import Erdos917.BudgetProduct

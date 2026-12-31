@@ -857,6 +857,10 @@ A vertex of $W$ can have cost below $c_b$. [The compensation estimate](Erdos917/
 
 In a bipartite graph with shores $X,Y$, mark edges that are bridges in at least one rectangle from two given families of witnesses. Suppose the number of left witnesses is asymptotic to $|X|$, the number of right witnesses is asymptotic to $|Y|$, both shores grow, and [private sets](THEOREMS.md#density-bounds-for-certified-rectangles) on each shore have sublinear size there. [The limiting density of marks](Erdos917/GradeLimit.lean) is at most $\sqrt{1/2}$. [The two general inequalities](Erdos917/GradeDensity.lean) also allow other witness ratios. These bounds concern the marked fraction of a rectangle. They do not change the unconditional upper bound for the entire graph.
 
+## Size of a tripartite core
+
+[The finite 79% theorem](Erdos917/ProfileCritical.lean) bounds the number of vertices in a tripartite subgraph of high minimum degree under [explicit conditions on the deletion colorings and error terms](THEOREMS.md#a-conditional-size-bound-for-a-tripartite-core). It gives a restriction on the structure of a possible dense example.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

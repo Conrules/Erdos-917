@@ -254,6 +254,41 @@ $$
 
 [`ColumnElim.make_chain`](Erdos917/GradeChain.lean) builds nested subsets of a column by minimizing rank minus a multiple of cardinality. [`ColumnElim.Display.weighted`](Erdos917/GradeLocal.lean) bounds the sum of the resulting charges at one witness. [`ColumnElim.graded_linear`](Erdos917/GradeDual.lean) permits a separate coefficient for each column.
 
+## A conditional size bound for a tripartite core
+
+Take a partition into independent sets $A,B,C$ and a remainder $O$. Put $a=|A|>0$, $|B|=(1+q-\theta)a$, $|C|=(q+\theta)a$ with $0<q\le\theta\le1/2$. Require every vertex of $S=A\cup B\cup C$ to have more than $(1+q)a+r$ neighbors in $S$. The integer $r$ is also the tolerance for color exceptions below. The edge-critical hypothesis applies to the whole graph.
+
+Given the two deletion-coloring hypotheses below, an upper bound $\mu$ on the induced matching size and an integer $g\ge1$, [`Profile.whole_79`](Erdos917/ProfileCritical.lean) proves
+
+$$
+                      100|S|<79|V(G)|.
+$$
+
+This is a restriction on a vertex subset. The coefficient $0.79$ is unrelated to the normalization of the edge count by $n^2$.
+
+### What is required of the colorings
+
+Use $(I,J,\beta)=(B,C,\theta)$ and $(C,B,1-\theta)$ in turn. Let $d_A(y)$ count neighbors in $A$ and $r_y=1-d_A(y)/a$. Use all columns $y\in B$ in the first direction, and the columns $y\in C$ with $r_y\le\theta$ in the second.
+
+For each direction [Profile.Typical](Erdos917/ProfileData.lean) allows a set of omitted edges in the $A,I$ rectangle. Each retained edge $xy$ in a selected column must have a [Profile.View](Erdos917/ProfileColors.lean). In a five-coloring after deleting $xy$, both endpoints have color 4 and all vertices in $A$ avoid colors 1 and 2. There are at most $r$ exceptions to **each** of the following rules.
+
+* Neighbors of $y$ in $A$ have color 0.
+* Neighbors of $x$ in $I$ have color 1 or 2.
+* Neighbors of $y$ in $J$ have color 2.
+
+Let $L$ be [Profile.lossAt](Erdos917/ProfileTest.lean) for the retained edges in this direction. It includes twice the number of omitted edges, as well as the finite error in the rectangle bound. With $K=6\,710\,886\,400$, the required tolerances are $KL\le a^2q$ and $K(|J|L+2|I|ar)\le a^3q^2$. These hypotheses are part of the theorem.
+
+### How the size bound follows
+
+| Lean theorem | Role |
+| --- | --- |
+| [`Profile.View.center_cut`](Erdos917/ProfileCuts.lean) | For a center in $J$ with color 2, certifies bridges on the neighboring selected columns. The witness sets lie in $O$ and $J\cup O$. |
+| [`Profile.View.large_cut`](Erdos917/ProfileCuts.lean) | If $q+r_y>\beta$, both witnesses can be taken in $O$. |
+| [`Profile.Palette.summed_loss`](Erdos917/ProfileTally.lean) | Accounts for the same missing mark at different centers. |
+| [`Profile.Parts.shore`](Erdos917/ProfileData.lean) | Supplies both families of tests from the degree and coloring hypotheses. |
+| [`Profile.two_shores`](Erdos917/ProfileCore.lean) | Combines the weighted rectangle estimates with the degree sum on $A$. |
+| [`Profile.size_79`](Erdos917/Profile79.lean) | Uses 111 parameter regions with rational certificates. Under the contrary size assumption, the two lower bounds for the total normalized deficit exceed the available budget. |
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

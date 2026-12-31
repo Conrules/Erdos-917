@@ -902,6 +902,10 @@ When $2M_{BC}<|A|^2\theta(1-\theta)$, [two fixed subsets](Erdos917/ProfileAnchor
 
 For the same two subsets, [a frequency cutoff](Erdos917/ProfileFrequency.lean) controls how much is lost when the colors on the exceptional vertices vary with the deletion. A [positive request](Erdos917/ProfileVoteCharge.lean) certifies a bridge with both blocking vertices outside the three parts. The [guide](THEOREMS.md#a-frequency-cutoff-for-reversed-colors) gives the weighted bound and the assumptions on the deletion colorings.
 
+## Four-cliques with one retained center
+
+For a four-clique with the three edges at one center retained, the [outside color estimate](Erdos917/RayCost.lean) bounds the number of vertices outside that neighborhood using a noncentral anchor color. The [guide](THEOREMS.md#an-outside-color-count-for-a-four-clique) explains the relation to Seijo's Theorem R and the supplementary estimates for matchings.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

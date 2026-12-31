@@ -627,6 +627,33 @@ $$
 $$
 The bridge assertion uses $\nu\le aq+r$, edge criticality, the three degree margins, retention of $W$ and $C$, and the visibility condition $m_A(w)\le a\min(\beta,1-\beta)$, where $\lvert C\rvert=a(q+\beta)$. The rectangle estimate additionally uses an induced matching bound and $W\subseteq D'$. These are finite implications. The estimates alone do not establish the quarter bound.
 
+## An outside color count for a four-clique
+
+This is a version of [Theorem R in Daniel Seijo's argument](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#5-an-inequality-at-a-k4-with-one-arbitrary-edge). The bound below has additive loss five. Only the three edges at the center must survive in the narrow subgraph.
+
+Let $G$ be six-chromatic and edge critical, and let $F\le G$ satisfy the narrow neighborhood condition. Consider a four-clique $a,b,x,y$ of $G$ with $ab,ax,ay$ in $F$. Put $N=N_F(a)$ and write $c_H(z)=n-d_H(z)$. Delete $au$ for $u\in N\setminus\{b,x,y\}$ and normalize a five-coloring on the four anchors. Let $E$ count the vertices outside $N$ using one of the colors of $b,x,y$.
+
+[`Ray.Star.cost`](Erdos917/RayCost.lean) gives
+$$
+  2n+E\le 2c_F(a)+c_G(b)+c_G(x)+c_G(y)+5.
+$$
+[`Ray.triangle_cost`](Erdos917/RayMatch.lean) gives the bound with $E$ omitted even when there is no eligible $u$.
+
+| Declaration | Role |
+|---|---|
+| [`Ray.Star.palette`](Erdos917/RayStar.lean) | Every retained neighbor other than the target uses a noncentral anchor color. |
+| [`Ray.Pinned.new_slot`](Erdos917/RayClosure.lean) | Deleting the edge to the next vertex reveals a previously uncounted blocked color. |
+| [`Ray.Star.stop`](Erdos917/RayCounting.lean) | At a maximal set of forced vertices the remaining test vertices have two choices each. |
+| [`Ray.Star.slots`](Erdos917/RaySlots.lean) | Sums the counts of blocked and available colors. |
+| [`Ray.Star.cover`](Erdos917/RayOutside.lean) | The vertices counted by $E$ cover all edges outside $N\cup\{a\}$ whose two ends see $u$ in $G$. |
+| [`Ray.Star.matched`](Erdos917/RayMatch.lean) | A matching of such edges can replace $E$ on the left. |
+| [`Ray.Star.match_miss`](Erdos917/RayMatch.lean) | For an arbitrary outside matching, add the number of outside nonneighbors of $u$ to the right. |
+| [`Ray.Pocket.family`](Erdos917/RayPrivate.lean) | With a second center, a set of at least three suitable common neighbors supplies disjoint private edges. |
+| [`Ray.Star.common_all`](Erdos917/RayTransfer.lean) | The common-neighbor version allows loss seven for sets of arbitrary size. |
+| [`Ray.shared_sum`](Erdos917/RayTransfer.lean) | Sums the matched bound over all the tested third vertices adjacent to a given pair. |
+
+The last result allows a pair joined only in $G$. The pair and every third vertex must lie in $N$, and one fixed endpoint of the pair must be distinct from and nonadjacent to $u$ in $G$. This is a local inequality. Changing the additive constant has no effect on a limiting density by itself.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

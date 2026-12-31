@@ -5686,3 +5686,11 @@ import Erdos917.BudgetGroupCut
 import Erdos917.BudgetFive
 import Erdos917.BudgetFiveQuiet
 import Erdos917.BudgetFiveTotal
+import Erdos917.RayMoves
+import Erdos917.RaySwitch
+import Erdos917.RaySpace
+import Erdos917.RayListCost
+import Erdos917.RayBarred
+import Erdos917.RayForced
+import Erdos917.RaySpare
+import Erdos917.RayJoint

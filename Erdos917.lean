@@ -5505,3 +5505,7 @@ import Erdos917.RouteAverage
 import Erdos917.RouteSelection
 import Erdos917.RouteChoose
 import Erdos917.RouteRepeat
+import Erdos917.RouteOmit
+import Erdos917.RouteDisjoint
+import Erdos917.RouteSum
+import Erdos917.RouteSampling

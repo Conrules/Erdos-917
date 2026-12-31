@@ -7498,3 +7498,15 @@ import Erdos917
 #print axioms Erdos917.ColumnElim.Overlap.price
 #print axioms Erdos917.ColumnElim.visits_mean
 #print axioms Erdos917.ColumnElim.Law.choose_pair
+#print axioms Erdos917.ColumnElim.not_hit
+#print axioms Erdos917.ColumnElim.missed_price
+#print axioms Erdos917.ColumnElim.skip_sum
+#print axioms Erdos917.ColumnElim.choose_leaves
+#print axioms Erdos917.ColumnElim.plan_pair
+#print axioms Erdos917.ColumnElim.jointMiss_pos
+#print axioms Erdos917.ColumnElim.failures_sum
+#print axioms Erdos917.ColumnElim.Law.local_price
+#print axioms Erdos917.ColumnElim.pair_fee
+#print axioms Erdos917.ColumnElim.pick_pair
+#print axioms Erdos917.ColumnElim.pair_count
+#print axioms Erdos917.ColumnElim.two_stars

@@ -5432,3 +5432,9 @@ import Erdos917.GradeRows
 import Erdos917.GradeScale
 import Erdos917.GradeDirection
 import Erdos917.GradeRectangle
+import Erdos917.GradeUnits
+import Erdos917.GradeRatio
+import Erdos917.GradeBoth
+import Erdos917.GradeConverge
+import Erdos917.GradeLimit
+import Erdos917.GradeDensity

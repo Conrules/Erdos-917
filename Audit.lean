@@ -7197,3 +7197,13 @@ import Erdos917
 #print axioms Erdos917.ColumnElim.square_from_tests
 #print axioms Erdos917.ColumnElim.blank_direction
 #print axioms Erdos917.ColumnElim.blank_square
+#print axioms Erdos917.ColumnElim.price_units
+#print axioms Erdos917.ColumnElim.price_test
+#print axioms Erdos917.ColumnElim.normalized_test
+#print axioms Erdos917.ColumnElim.both_prices
+#print axioms Erdos917.ColumnElim.pair_limit
+#print axioms Erdos917.ColumnElim.pair_end
+#print axioms Erdos917.ColumnElim.price_limit
+#print axioms Erdos917.ColumnElim.equal_ratios
+#print axioms Erdos917.ColumnElim.drop_one_ratio
+#print axioms Erdos917.ColumnElim.both_limits

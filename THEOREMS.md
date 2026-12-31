@@ -67,6 +67,10 @@ These estimates are available separately from the proof of the upper bound above
 * [`Pooled.certified`](Erdos917/PoolBridge.lean) permits the common neighbor to vary with a triple of vertices in the rectangle. [`pooled_rank`](Erdos917/PoolFinal.lean) combines this observation with cost bounds to lower-bound the number of missing pairs across two classes.
 * [`AnchorTriple.fan_rank`](Erdos917/FanRank.lean) applies two rank estimates to the exclusive neighborhoods of an edge inside $N_F(b)$. [`FanTariff.threshold`](Erdos917/FanThreshold.lean) tests the combined cost and the combined missing degree of its endpoints. [`ShoreData.fan_flow`](Erdos917/FanFlow.lean) applies this test to the missing pairs from a set of additional rows.
 
+## Independent sets with prescribed edge charges
+
+* [`Charge.independent`](Erdos917/ChargeIndependent.lean) gives an additive bound in terms of the weighted edge count and the ordered triangles with two or more charges. [`Charge.independent_large`](Erdos917/ChargeIndependent.lean) gives an independent set of size at least $a|V|/160$ under explicit size, edge and triangle inequalities. [ChargeMap](Erdos917/ChargeMap.lean) defines the charges and counts. [ChargeRates](Erdos917/ChargeRates.lean) supplies a choice of parameters for every positive number of classes.
+
 ## Checking the results
 
 Use the versions fixed by [lean-toolchain](lean-toolchain) and [lakefile.toml](lakefile.toml). From the repository root run

@@ -738,6 +738,20 @@ $$
 
 [FanThreshold](Erdos917/FanThreshold.lean) gives conditions under which either $c_x+c_y>T$ or $z>t$. [FanMarked](Erdos917/FanMarked.lean) accounts for the missing degrees on matched edges. [FanFlow](Erdos917/FanFlow.lean) uses the increased prices to estimate missing pairs while retaining the original excess cost in the row bound.
 
+## Independent sets in graphs with an endpoint class assigned to each edge
+
+For a finite graph $J$, partition the vertices into $t\ge 1$ classes. Assign each edge to the class of one of its endpoints. Call this class the charge of the edge. The partition and charges need not give a proper coloring. Count ordered adjacent pairs with weight $1$ within each class and $1/t$ between classes, and write $P$ for their total weight. Let $R$ count ordered triangles with at least two different charges. Triangles with only one charge are unrestricted.
+
+Take the [standard parameters](Erdos917/ChargeRates.lean) $B=1000t$ and $K=\exp(2\cdot 10^{12}t^4)$. For any $a>0$ with $Kae^B\le 1$, [Charge.independent](Erdos917/ChargeIndependent.lean) gives an independent set $U$ satisfying
+
+$$
+\frac78 a|V(J)|\le 100|U|+a^2P+\frac t8 K(ae^B)^3R.
+$$
+
+In particular, if $a^2P\le a|V(J)|/8$ and $tK(ae^B)^3R\le a|V(J)|$, then [Charge.independent_large](Erdos917/ChargeIndependent.lean) gives $|U|\ge a|V(J)|/160$.
+
+The proof [maximizes a score](Erdos917/ChargeOpt.lean) over independent sets and vertex weights. It chooses one class for a [random extension](Erdos917/ChargeTest.lean) and adjusts the weights of vertices that remain available. A second calculation uses [correlated random weights](Erdos917/ChargePick.lean) to bound the [cost within the class](Erdos917/ChargeWithin.lean) and the [cost of common neighbors](Erdos917/ChargeAcross.lean). Only the mixed triangles enter the error term. This estimate on an auxiliary graph does not by itself change the unconditional density bound.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

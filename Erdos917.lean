@@ -5576,3 +5576,8 @@ import Erdos917.TollSum
 import Erdos917.ProfileContact
 import Erdos917.ProfileFund
 import Erdos917.ProfileBothPrices
+import Erdos917.ProfileCommon
+import Erdos917.ProfileSubrect
+import Erdos917.ProfileSelective
+import Erdos917.ProfileTails
+import Erdos917.ProfileAverage

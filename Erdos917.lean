@@ -5645,3 +5645,9 @@ import Erdos917.BudgetCuts
 import Erdos917.BudgetRank
 import Erdos917.BudgetTrim
 import Erdos917.BudgetProduct
+import Erdos917.BudgetCover
+import Erdos917.BudgetMarked
+import Erdos917.BudgetPeak
+import Erdos917.BudgetCharge
+import Erdos917.BudgetPrivate
+import Erdos917.BudgetQuiet

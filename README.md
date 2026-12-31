@@ -4,6 +4,8 @@
 
 **Start with the [guide to the main Lean theorems](THEOREMS.md).** It gives the hypotheses, conclusions and source locations of the principal results. The unconditional upper coefficient proved here is **0.3021**. Several sufficient conditions give the conjectured **0.25** for restricted families. Establishing 0.25 for all six-critical graphs remains the main gap in this development.
 
+[A sufficient condition after vertex deletion](Erdos917/ColumnDelete.lean) lets $m_n$ denote the largest induced matching size after removing any $o(n)$ vertices. If $m_n^4\log\log n=o(n^2\log n)$, the upper bound is $1/4+o(1)$. [The guide](THEOREMS.md#the-fourth-power-condition-after-vertex-deletion) also explains what a counterexample would have to contain.
+
 ## The upper bound of 0.3021
 
 For every $\varepsilon>0$ and all sufficiently large $n$, each six-critical graph $G$ of order $n$ satisfies
@@ -846,6 +848,10 @@ A vertex of $W$ can have cost below $c_b$. [The compensation estimate](Erdos917/
 ## Forced colors and simple paths
 
 [Comparing three deletion colorings](Erdos917/OverlayCritical.lean) produces a simple path when two of the colorings agree on a replacement for the third coloring's conflicting endpoint. The path follows forced color changes until the other two colorings disagree. [The proof guide](THEOREMS.md#comparing-three-deletion-colorings) gives the precise hypotheses and an exact criterion for when intersections of two-element lists force a color.
+
+## One-sided rank and private sets
+
+[One fitted shore](Erdos917/ColumnPairs.lean) now suffices to count bridges with a represented incidence. The other shore needs only a bound on private sets. Applying the estimate in both directions gives [a conditional quarter bound](Erdos917/ColumnLimit.lean) using the product of the two residual bounds. [The guide](THEOREMS.md#one-sided-rank-and-private-sets) explains which incidences are represented and what remains to be proved.
 
 ## Verification
 

@@ -44,6 +44,7 @@ For $n\ge2{,}000{,}000$, [`Screened.arcs_6042`](Erdos917/Density3021.lean) bound
 
 Let $G_n$ be an eventually edge-critical six-chromatic graph sequence on $n$ vertices. Write $\mu(G)$ for the maximum number of **edges** in an induced matching. Such a matching has no additional edges of $G$ among its endpoints.
 
+* [`ColumnElim.after_deletion`](Erdos917/ColumnDelete.lean) permits testing the fourth-power condition after removing any $o(n)$ vertices. [Details and the packing consequence](#the-fourth-power-condition-after-vertex-deletion) appear below.
 * [`Variation.fourth_power`](Erdos917/VariationLimit.lean) proves that $\mu(G_n)^4\log\log n=o(n^2\log n)$ suffices. For example, this covers $\mu(G_n)=O(\sqrt n(\log n)^\gamma)$ for every fixed $\gamma<1/4$. See the [finite threshold](Erdos917/VariationThreshold.lean).
 * [`Variation.with_exceptions`](Erdos917/VariationDelete.lean) allows $`B_n`=o(n)$, $K_n\ge\max(\sqrt n,30\mu(G_n))$ and $r_n=\mu(G_n-B_n)$. It suffices that $K_n=o(n)$ and $(r_nK_n)^2(1+\log\log(n/K_n))=o(n^2\log(n/K_n))$.
 * [`Bias.cube_root`](Erdos917/BiasLimit.lean) proves that $\mu(G_n)^6=o(n^3\log n)$ suffices. Equivalently, $\mu(G_n)^2=o(n(\log n)^{1/3})$. The [finite threshold](Erdos917/BiasThreshold.lean) is explicit.
@@ -151,6 +152,65 @@ $$
 
 * Give each vertex $v$ the list $\{f(v),r(v)\}\cap\{f(v),c(v)\}$. Start with the singleton lists. Whenever a fixed neighbor has color $r(v)$, mark $v$ fixed as well. If $f$ is proper and $r$ is proper on the vertices where it agrees with $c$, [`Overlay.fixed_iff`](Erdos917/Overlay.lean) proves that the marked vertices are exactly those forced to keep their $f$-color. A single coloring changes all unmarked vertices simultaneously.
 * [Following the implications](Erdos917/OverlayRoute.lean) produces a path without repeated vertices. When $d,f,r,c$ are all proper and the forced value at $x$ differs from each of the other three values there, [`Overlay.forced_spare`](Erdos917/OverlaySpare.lean) gives a path to a vertex with three distinct colors among the four maps. Before that vertex, $r=c=d$ and the next $f$-color is this common value.
+
+## One-sided rank and private sets
+
+A bridge certificate for $xy$ restricts the two shores to neighborhoods of witnesses $p,q$ so that $xy$ becomes a bridge. The following statements are in `Erdos917.ColumnElim`.
+
+### The fourth-power condition after vertex deletion
+
+Choose any $o(n)$ vertices $D_n$ and write $m_n$ for the maximum induced matching size **after** deleting them. Then
+
+$$
+m_n^4\log\log n=o(n^2\log n)
+\quad\Longrightarrow\quad e(G_n)\le(1/4+o(1))n^2.
+$$
+
+See [`ColumnElim.after_deletion`](Erdos917/ColumnDelete.lean). The fourth-power condition involves no separate term for the matching number before deletion. The same file proves [`ColumnElim.fitted_subgraph`](Erdos917/ColumnDelete.lean) for a spanning subgraph containing all unfitted incidences in the retained test set.
+
+More generally, [`ColumnElim.fourth_limit`](Erdos917/ColumnPower.lean) allows $m_n$ to be the residual private-set bound after removing $o(n)$ vertices and fitting a selected family at cost $o(n)$. The proof uses [the selection estimate on residual conflicts](Erdos917/ColumnVariation.lean) and [the resulting rectangle bound](Erdos917/ColumnScale.lean).
+
+For fixed positive excess over $1/4$, [`ColumnElim.fourth_packing`](Erdos917/ColumnPacking.lean) requires vertex-disjoint induced matchings covering a positive fraction of all vertices. Each matching separately has more than $s$ edges. Its finite hypotheses allow $s$ of order $\sqrt n(\log n/\log\log n)^{1/4}$ with a sufficiently small constant depending on the excess. The statement allows edges between distinct matchings. The existence of such a packing remains compatible with the current necessary conditions.
+
+### The local test for one quarter
+
+On a set $X$, select incidences $(p,x)$ with $x\in X$ adjacent to $p$. A **fit of cost $t$** gives at most $bt$ common vectors for some $b\ge1$, on $b$ copies of each row. For each selected incidence and requested copy there is a linear combination that is the corresponding unit vector at $x$ and vanishes outside the neighborhood of $p$ in $X$. See [the definition of a fit](Erdos917/FitRows.lean).
+
+A **private selection** is a subset $S$ in which each $x$ has a witness $p$ adjacent to $x$ and to no other member of $S$. The residual bound counts selections for which all the chosen incidences lie outside the fitted family.
+
+- [`ColumnElim.mixed_limit`](Erdos917/ColumnLimit.lean) proves the quarter bound if, after discarding $o(n)$ vertices, a fit of cost $o(n)$ leaves a residual bound $o(\sqrt n)$.
+- [`ColumnElim.local_limit`](Erdos917/ColumnLimit.lean) permits removing $o(n^2)$ edges before choosing triangles. Use a common $t=o(n)$. For each fixed $\rho>0$, all but $o(n^3)$ ordered triangles of the retained graph must admit the following choice. Take two of the three common neighborhoods of their edges. From each delete at most $t$ vertices and fit a family at cost at most $t$. For the two residual bounds $m,r$ require $(m+1)(r+1)\le\rho n$. Test the incidences in the original graph.
+- [`ColumnElim.many`](Erdos917/ColumnMany.lean) gives the finite obstruction if the graph is denser than the proposed bound. [`ColumnElim.small_rectangle`](Erdos917/ColumnBudget.lean) connects the new condition with the existing triangle argument.
+
+These are conditional results. The existence of such fits and residual bounds for general six-critical graphs is open in this development.
+
+### Why a fit on one side suffices for the represented edges
+
+Let $M$ be the number of distinct certified edges admitting a fitted incidence on the left. If the cost is $t$ and every private selection on the right has size at most $s$, [`ColumnElim.pairs_one_shore`](Erdos917/ColumnPairs.lean) gives, for $k\ge1$,
+
+$$
+kM \le k((k+1)t+s)n+2n^2.
+$$
+
+[`ColumnElim.isolate_copy`](Erdos917/ColumnLift.lean) uses a different linear combination for every target and copy. [`ColumnElim.private_sum`](Erdos917/ColumnPrivate.lean) bounds a full private selection by the cost of the fit plus its residual bound.
+
+Apply this estimate in both directions. For the edges left over, both witnesses have unrepresented incidences. [`ColumnElim.second_moment`](Erdos917/ColumnRemainder.lean) charges only the product $m(1+r)$. If $m(1+r)\le\delta^2 n$ with $\delta>0$, [`ColumnElim.rectangle`](Erdos917/ColumnJoin.lean) bounds the number of edges of an available rectangle by
+
+$$
+\delta n^2+(2(k+2)t+m+r)n+4n^2/k.
+$$
+
+### The underlying linear algebra
+
+[`ColumnElim.scalar_count`](Erdos917/ColumnLaw.lean) estimates the number of entries of a matrix that can be isolated by a row function, column-dependent linear forms on shared vectors and a witness-dependent error space. [`ColumnElim.trim`](Erdos917/ColumnTrim.lean) chooses a common restriction of each column. [`ColumnElim.add_column`](Erdos917/ColumnStep.lean) and [`ColumnElim.Display.ordered`](Erdos917/ColumnOrder.lean) bound dimension growth. Using [both orders](Erdos917/ColumnTwice.lean) leaves only private sets to count. The summation is in [`ColumnElim.cover_sum`](Erdos917/ColumnCover.lean) and [`ColumnElim.Scheme.count`](Erdos917/ColumnCount.lean). [Coordinate independence](Erdos917/ColumnUnits.lean) and [assembly](Erdos917/ColumnScalar.lean) turn separate scalar identities into a single vector argument.
+
+For a direct graph application, put weights on each left witness set $P_i$ and let $b_i$ bound its heaviest point. Count the pairs $(i,y)$ for which the weight of the neighbors of $y$ in $P_i$ is at most half the total weight plus $b_i/2$. If this count is $D$, the right side has $|J|$ witnesses and private bound $s$, and the row set is $X$, [`ColumnElim.majority_count`](Erdos917/ColumnMajority.lean) bounds the number of certified edges by
+
+$$
+|X|s+(k+1)D+2|J||X|/k.
+$$
+
+See [the cut identity](Erdos917/ColumnCut.lean), [correction with an error space](Erdos917/ColumnCorrect.lean) and [the special case with no error](Erdos917/ColumnAligned.lean).
 
 ## Independent sets with prescribed edge charges
 

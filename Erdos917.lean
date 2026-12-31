@@ -5492,3 +5492,7 @@ import Erdos917.ProfileBudget
 import Erdos917.ProfileAutomatic
 import Erdos917.ProfileScale
 import Erdos917.ProfileTune
+import Erdos917.ProfilePartition
+import Erdos917.ProfileSort
+import Erdos917.ProfileNormalize
+import Erdos917.ProfileTripartite

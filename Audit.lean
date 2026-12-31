@@ -7462,3 +7462,17 @@ import Erdos917
 #print axioms Erdos917.Profile.charge_fit
 #print axioms Erdos917.Profile.tune_aux
 #print axioms Erdos917.Profile.parameters
+#print axioms Erdos917.Profile.count_near
+#print axioms Erdos917.Profile.HighInside.two
+#print axioms Erdos917.Profile.Division.second_cover
+#print axioms Erdos917.Profile.Division.third_cover
+#print axioms Erdos917.Profile.Division.largest
+#print axioms Erdos917.Profile.order_three
+#print axioms Erdos917.Profile.Three.divide
+#print axioms Erdos917.Profile.Division.shape
+#print axioms Erdos917.Profile.Division.parts
+#print axioms Erdos917.Profile.Division.partition
+#print axioms Erdos917.Profile.Tune.budget
+#print axioms Erdos917.Profile.Tune.room
+#print axioms Erdos917.Profile.tuned_79
+#print axioms Erdos917.Profile.tripartite_79

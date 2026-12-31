@@ -5487,3 +5487,8 @@ import Erdos917.ProfileNames
 import Erdos917.ProfileOverlap
 import Erdos917.ProfileRename
 import Erdos917.ProfileTypical
+import Erdos917.ProfileRetain
+import Erdos917.ProfileBudget
+import Erdos917.ProfileAutomatic
+import Erdos917.ProfileScale
+import Erdos917.ProfileTune

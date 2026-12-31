@@ -7449,3 +7449,16 @@ import Erdos917
 #print axioms Erdos917.Profile.Parts.orient
 #print axioms Erdos917.Profile.Parts.view
 #print axioms Erdos917.Profile.Parts.regular_view
+#print axioms Erdos917.Profile.retain_sub
+#print axioms Erdos917.Profile.missed_total
+#print axioms Erdos917.Profile.missed_orientations
+#print axioms Erdos917.Profile.Parts.sizes
+#print axioms Erdos917.Profile.loss_nonneg
+#print axioms Erdos917.Profile.Parts.control
+#print axioms Erdos917.Profile.Parts.retained
+#print axioms Erdos917.Profile.Parts.automatic
+#print axioms Erdos917.Profile.numeric_79
+#print axioms Erdos917.Profile.charge_le
+#print axioms Erdos917.Profile.charge_fit
+#print axioms Erdos917.Profile.tune_aux
+#print axioms Erdos917.Profile.parameters

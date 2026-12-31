@@ -5326,3 +5326,13 @@ import Erdos917.VariationLower
 import Erdos917.VariationShift
 import Erdos917.VariationUpper
 import Erdos917.VariationIndependent
+import Erdos917.VariationRates
+import Erdos917.VariationVolume
+import Erdos917.VariationSelection
+import Erdos917.VariationLog
+import Erdos917.VariationUpperEdge
+import Erdos917.VariationGrowth
+import Erdos917.VariationPass
+import Erdos917.VariationThreshold
+import Erdos917.VariationLimit
+import Erdos917.VariationDelete

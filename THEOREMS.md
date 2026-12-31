@@ -676,6 +676,31 @@ For fixed $H$, division by $n^3$ makes the error at most $36H/n$. The seven vert
 | [`Sample.observed_weight`](Erdos917/SampleRows.lean) | If each row and column sum is at most $R$, the error in the weighted observation for each fixed $z$ is at most $24R$. |
 | [`Sample.repeat_test`](Erdos917/SampleFour.lean) | Before using the entrywise bound, the error is $24nR+12W$ and the left side retains a further nonnegative term. |
 
+## Counting only low-degree witnesses
+
+Work in an edge-critical six-chromatic graph $G$. Let $a,b,c$ be a triangle and $A,B$ be disjoint sets outside it. Each vertex of $A$ sees $b,c$, and each vertex of $B$ sees $a,c$. Fix positive integers $r\le d\le 2r$ and nonnegative integers $i,j$. Choose $S\subseteq A$, $T\subseteq B$. Count a vertex $p$ on the first side if it misses $a$, sees a member of $S$, and satisfies
+$$
+ d\,|N_G(p)\cap A|+2\le 2ri+d .
+$$
+Let $P$ include all such vertices, and define $Q$ using $b,T,B,j$. This is the [supply condition](Erdos917/BudgetRank.lean) when $|S|\ge i+|P|$ and $|T|\ge j+|Q|$.
+
+[`Budget.anchor_product`](Erdos917/BudgetProduct.lean) then bounds the number $M_F(A,B)$ of missing pairs for every spanning subgraph $F\le G$ by
+$$
+ d\,M_F(A,B)\ \ge\ r\,i j.
+$$
+The degree test always uses the larger sets $A,B$. The equation count only uses $S,T$. At [`Budget.full_rate`](Erdos917/BudgetProduct.lean) the two degree limits are $2i-1,2j-1$ and the lower bound is $ij$. At [`Budget.half_rate`](Erdos917/BudgetProduct.lean) the limits become $i,j$ and the bound is $ij/2$.
+
+The proof adapts the trimming and rank argument of [Seijo's Theorem F](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#3-missing-pairs-between-two-shores). The hypotheses here require neither a minimum vertex cover nor a narrow approximation. The conclusion does not yet include the extra credit for internal matchings in that theorem.
+
+| Declaration | Role |
+|---|---|
+| [`Budget.of_anchors`](Erdos917/BudgetCuts.lean) | Each deleted cross edge determines a bridge in two witness neighborhoods. |
+| [`Budget.Guard.only`](Erdos917/BudgetGuard.lean) | If a witness exceeds its degree limit while all opposite missing degrees are small, a second neighbor on the other side would give a four-cycle through the bridge. |
+| [`Budget.test_product`](Erdos917/BudgetLines.lean) | An isolated position determined by a single equation can be used alongside positions determined by two equations. |
+| [`Budget.rank`](Erdos917/BudgetRank.lean) | When all missing degrees are small, the rank bound already gives $ij$ missing pairs in $S\times T$. |
+| [`Budget.Supply.erase`](Erdos917/BudgetTrim.lean) | Removing a vertex and reducing the reserve by one keeps the same witness set valid. |
+| [`Budget.product`](Erdos917/BudgetProduct.lean) | Induction proves the estimate whenever every cross edge admits the specified cut. |
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

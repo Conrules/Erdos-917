@@ -910,6 +910,10 @@ For a four-clique with the three edges at one center retained, the [outside colo
 
 The [seven-vertex test](Erdos917/SampleFour.lean) estimates repeated contacts using only the edges of the retained graph. The [guide](THEOREMS.md#testing-repeated-contacts-with-two-samples) explains the choice of weights and the finite error term.
 
+## A choice of witness degree thresholds
+
+A [missing-pair bound](Erdos917/BudgetProduct.lean) lets one reduce the maximum degree of the witnesses counted on each side. The [guide](THEOREMS.md#counting-only-low-degree-witnesses) gives the tradeoff and the two endpoints.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

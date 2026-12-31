@@ -5293,3 +5293,10 @@ import Erdos917.SelectorScale
 import Erdos917.SelectorRare
 import Erdos917.SelectorObstruction
 import Erdos917.SelectorLog
+import Erdos917.SelectorPairs
+import Erdos917.SelectorRectangle
+import Erdos917.SelectorUpper
+import Erdos917.SelectorPower
+import Erdos917.SelectorThreshold
+import Erdos917.SelectorDelete
+import Erdos917.SelectorLimit

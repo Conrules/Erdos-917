@@ -752,6 +752,31 @@ In particular, if $a^2P\le a|V(J)|/8$ and $tK(ae^B)^3R\le a|V(J)|$, then [Charge
 
 The proof [maximizes a score](Erdos917/ChargeOpt.lean) over independent sets and vertex weights. It chooses one class for a [random extension](Erdos917/ChargeTest.lean) and adjusts the weights of vertices that remain available. A second calculation uses [correlated random weights](Erdos917/ChargePick.lean) to bound the [cost within the class](Erdos917/ChargeWithin.lean) and the [cost of common neighbors](Erdos917/ChargeAcross.lean). Only the mixed triangles enter the error term. This estimate on an auxiliary graph does not by itself change the unconditional density bound.
 
+## A fourth root of a logarithm in the induced matching bound
+
+Let $\mu(G)$ be the number of edges in a largest induced matching. For any eventually edge-critical six-chromatic graph sequence $G_n$ on $n$ vertices, [Selector.fourth_root](Erdos917/SelectorLimit.lean) proves
+
+$$
+\mu(G_n)^8=o(n^4\log n)\quad\Longrightarrow\quad
+\limsup_{n\to\infty}\frac{|E(G_n)|}{n^2}\le\frac14.
+$$
+
+The theorem states the eventual strict inequality with $1/4+\varepsilon$ for each $\varepsilon>0$. It allows isolated vertices. The hypothesis is equivalent to $\mu(G_n)^2=o(n(\log n)^{1/4})$. This extends the range of the earlier [double logarithm estimate](Erdos917/DrawLimit.lean). The unconditional coefficient remains $0.3021$.
+
+[Selector.with_exceptions](Erdos917/SelectorDelete.lean) allows a different matching bound after removing $o(n)$ vertices. Write $r_n$ for the bound after deletion and take $K_n\ge\max(\sqrt n,30\mu(G_n))$. The hypotheses are $K_n=o(n)$ and $(r_n K_n)^4=o(n^4\log(n/K_n))$. Vertices in the deleted set are isolated in the formal graph used for the smaller matching bound. They remain available in the original graph for the other bound.
+
+### The finite selection inequality
+
+Consider a table with $n$ rows and $n$ columns and at least $2n^2/L$ eligible cells, $L\ge1$. Each pair of distinct rows has at most $k$ conflict columns, where $k\ge\sqrt n$. In a set of rows, each row wants a column eligible for every row in the set and free of conflicts between that row and all the others. If every such simultaneous selection has size at most $m$, [Selector.necessary](Erdos917/SelectorLog.lean) gives
+
+$$
+\log(n/k)<(3\cdot10^{12}+5L)\left(1+\frac{40960L^2mk}{n}\right)^4.
+$$
+
+The [sample](Erdos917/SelectorSample.lean) consists of $t$ columns drawn with replacement. Make one copy of every common row at every position. Two distinct copies are adjacent when their rows coincide or conflict at either position. Charge the edge to a witnessing position. [Selector.cost_bound](Erdos917/SelectorCost.lean) controls the weighted edge count. Every triangle with multiple charges has an edge whose charge occurs once. [Selector.refresh](Erdos917/SelectorExchange.lean) averages over that coordinate, and [Selector.mixed_bound](Erdos917/SelectorMixed.lean) counts the exceptional triangles, including those with repeated rows. The independent set estimate above now gives [distinct rows with simultaneous choices](Erdos917/SelectorProject.lean). [Selector.selection](Erdos917/SelectorObstruction.lean) and the logarithm calculation finish the table estimate.
+
+In the graph application the two sides of a [bridge rectangle](Erdos917/CrossingCorner.lean) play the roles of the rows and columns. A conflict column is selected by a witness as the sole common neighbor of two rows on the column side. The [private choices](Erdos917/DrawResidual.lean) and the [matching bounds](Erdos917/DrawMatch.lean) control the two parameters separately. [Selector.rectangle](Erdos917/SelectorRectangle.lean) combines the estimates with the rank bound for incidences involving the exceptional set. The [finite graph theorem](Erdos917/SelectorThreshold.lean) gives the explicit threshold in terms of the requested density surplus.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

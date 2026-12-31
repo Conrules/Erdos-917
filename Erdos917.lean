@@ -5707,3 +5707,11 @@ import Erdos917.BudgetActiveCount
 import Erdos917.BudgetActivePrice
 import Erdos917.BudgetQuietSquare
 import Erdos917.BudgetQuietTest
+import Erdos917.ProfileRowMass
+import Erdos917.ProfileColumnCost
+import Erdos917.ProfileColumnCut
+import Erdos917.ProfileColumnBridge
+import Erdos917.ProfileColumnSum
+import Erdos917.ProfileColumnTotal
+import Erdos917.ProfileColumnFund
+import Erdos917.ProfileColumnPay

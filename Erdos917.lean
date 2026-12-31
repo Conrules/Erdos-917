@@ -5360,3 +5360,9 @@ import Erdos917.RepeatFrame
 import Erdos917.RepeatFour
 import Erdos917.RepeatClean
 import Erdos917.RepeatRows
+import Erdos917.PivotPair
+import Erdos917.PivotGap
+import Erdos917.PivotHigh
+import Erdos917.PivotReserve
+import Erdos917.PivotBudget
+import Erdos917.PivotWindow

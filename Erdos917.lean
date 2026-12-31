@@ -5286,3 +5286,10 @@ import Erdos917.SelectorGraph
 import Erdos917.SelectorMixed
 import Erdos917.SelectorProject
 import Erdos917.SelectorCost
+import Erdos917.SelectorBalance
+import Erdos917.SelectorEnergy
+import Erdos917.SelectorSample
+import Erdos917.SelectorScale
+import Erdos917.SelectorRare
+import Erdos917.SelectorObstruction
+import Erdos917.SelectorLog

@@ -5702,3 +5702,8 @@ import Erdos917.BudgetQuietValue
 import Erdos917.BudgetQuietBase
 import Erdos917.BudgetQuietStep
 import Erdos917.BudgetQuietProduct
+import Erdos917.BudgetActive
+import Erdos917.BudgetActiveCount
+import Erdos917.BudgetActivePrice
+import Erdos917.BudgetQuietSquare
+import Erdos917.BudgetQuietTest

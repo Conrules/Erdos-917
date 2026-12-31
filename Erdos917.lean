@@ -5556,3 +5556,13 @@ import Erdos917.ProfileAllowance
 import Erdos917.ProfileGap
 import Erdos917.ProfileMargin79
 import Erdos917.RegionStrict
+import Erdos917.TollCover
+import Erdos917.TollLine
+import Erdos917.TollBudget
+import Erdos917.TollIsolate
+import Erdos917.TollSlots
+import Erdos917.TollRows
+import Erdos917.TollAligned
+import Erdos917.TollMass
+import Erdos917.TollCharge
+import Erdos917.TollMissing

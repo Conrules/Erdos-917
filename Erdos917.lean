@@ -5571,3 +5571,8 @@ import Erdos917.ProfileTintLoss
 import Erdos917.ProfileClearance
 import Erdos917.ProfileSplit
 import Erdos917.ProfilePriced
+import Erdos917.TollThreshold
+import Erdos917.TollSum
+import Erdos917.ProfileContact
+import Erdos917.ProfileFund
+import Erdos917.ProfileBothPrices

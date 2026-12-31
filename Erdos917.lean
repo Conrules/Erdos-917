@@ -5300,3 +5300,8 @@ import Erdos917.SelectorPower
 import Erdos917.SelectorThreshold
 import Erdos917.SelectorDelete
 import Erdos917.SelectorLimit
+import Erdos917.BiasScale
+import Erdos917.BiasLikelihood
+import Erdos917.BiasCount
+import Erdos917.BiasPair
+import Erdos917.BiasMiss

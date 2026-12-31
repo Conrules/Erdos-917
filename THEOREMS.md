@@ -654,6 +654,28 @@ $$
 
 The last result allows a pair joined only in $G$. The pair and every third vertex must lie in $N$, and one fixed endpoint of the pair must be distinct from and nonadjacent to $u$ in $G$. This is a local inequality. Changing the additive constant has no effect on a limiting density by itself.
 
+## Testing repeated contacts with two samples
+
+Let $G$ be six-chromatic and edge critical. Let $F\le G$ satisfy [the coupled neighborhood conditions](Erdos917/Coupled.lean). Fix four vertices $v_i$ spanning a clique of $F$. Write $L(z)$ for the set of indices $i$ for which $z$ misses $v_i$ in $F$, and $C_j$ for the number of vertices with $|L(z)|=j$. Put $S=\sum_i (n-d_F(v_i))$.
+
+For samples $t,u$, count each $i\in L(z)$ once if at least one sample is adjacent to $z$ in $F$ and has list $\{i\}$. Multiply this count by three when $|L(z)|\ge 3$. Call the result $B(z,t,u)$. The samples can coincide with each other or with the anchors.
+
+Take any integer weights $0\le w(t,u)\le H$ independent of $z$, and put $W=\sum_{t,u}w(t,u)$. They may depend on both samples' adjacencies to the anchors and to each other. [`Sample.seven_test`](Erdos917/SampleFour.lean) proves
+
+$$
+7nW+\sum_{t,u}w(t,u)\sum_z B(z,t,u)
+\le W(4S+C_3+3C_4)+36Hn^2.
+$$
+
+For fixed $H$, division by $n^3$ makes the error at most $36H/n$. The seven vertices are the four anchors and $z,t,u$.
+
+| Declaration | Role |
+|---|---|
+| [`Sample.Touch.in_cell`](Erdos917/SampleTouches.lean) | A sample that contributes to the count cannot be an anchor. |
+| [`Sample.rare_size`](Erdos917/SampleTouches.lean) | For each $z,i$, at most one sample can contribute that label when $z$ has fewer than two contacts in the corresponding cell of $G$. |
+| [`Sample.observed_weight`](Erdos917/SampleRows.lean) | If each row and column sum is at most $R$, the error in the weighted observation for each fixed $z$ is at most $24R$. |
+| [`Sample.repeat_test`](Erdos917/SampleFour.lean) | Before using the entrywise bound, the error is $24nR+12W$ and the left side retains a further nonnegative term. |
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

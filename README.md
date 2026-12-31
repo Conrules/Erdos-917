@@ -906,6 +906,10 @@ For the same two subsets, [a frequency cutoff](Erdos917/ProfileFrequency.lean) c
 
 For a four-clique with the three edges at one center retained, the [outside color estimate](Erdos917/RayCost.lean) bounds the number of vertices outside that neighborhood using a noncentral anchor color. The [guide](THEOREMS.md#an-outside-color-count-for-a-four-clique) explains the relation to Seijo's Theorem R and the supplementary estimates for matchings.
 
+## Two samples at a retained four-clique
+
+The [seven-vertex test](Erdos917/SampleFour.lean) estimates repeated contacts using only the edges of the retained graph. The [guide](THEOREMS.md#testing-repeated-contacts-with-two-samples) explains the choice of weights and the finite error term.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

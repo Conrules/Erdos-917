@@ -914,6 +914,10 @@ The [seven-vertex test](Erdos917/SampleFour.lean) estimates repeated contacts us
 
 A [missing-pair bound](Erdos917/BudgetProduct.lean) lets one reduce the maximum degree of the witnesses counted on each side. The [guide](THEOREMS.md#counting-only-low-degree-witnesses) gives the tradeoff and the two endpoints.
 
+## An exact bound from two matchings
+
+For two shores of a retained triangle, [the matching theorem](Erdos917/BudgetShore.lean) gives at least $ij$ missing pairs for the two maximum reserves $i,j$ in Seijo's Theorem F. The [guide](THEOREMS.md#an-exact-missing-pair-bound-with-internal-matchings) gives the definition, the finite improvement, and a version with adjustable degree limits.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

@@ -690,7 +690,7 @@ $$
 $$
 The degree test always uses the larger sets $A,B$. The equation count only uses $S,T$. At [`Budget.full_rate`](Erdos917/BudgetProduct.lean) the two degree limits are $2i-1,2j-1$ and the lower bound is $ij$. At [`Budget.half_rate`](Erdos917/BudgetProduct.lean) the limits become $i,j$ and the bound is $ij/2$.
 
-The proof adapts the trimming and rank argument of [Seijo's Theorem F](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#3-missing-pairs-between-two-shores). The hypotheses here require neither a minimum vertex cover nor a narrow approximation. The conclusion does not yet include the extra credit for internal matchings in that theorem.
+The proof adapts the trimming and rank argument of [Seijo's Theorem F](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#3-missing-pairs-between-two-shores). The hypotheses here require neither a minimum vertex cover nor a narrow approximation. The next section includes the internal matchings under the narrowness hypothesis.
 
 | Declaration | Role |
 |---|---|
@@ -700,6 +700,53 @@ The proof adapts the trimming and rank argument of [Seijo's Theorem F](https://g
 | [`Budget.rank`](Erdos917/BudgetRank.lean) | When all missing degrees are small, the rank bound already gives $ij$ missing pairs in $S\times T$. |
 | [`Budget.Supply.erase`](Erdos917/BudgetTrim.lean) | Removing a vertex and reducing the reserve by one keeps the same witness set valid. |
 | [`Budget.product`](Erdos917/BudgetProduct.lean) | Induction proves the estimate whenever every cross edge admits the specified cut. |
+
+## An exact missing-pair bound with internal matchings
+
+This section uses the matching parameter of [Theorem F in Daniel Seijo's proof](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#3-missing-pairs-between-two-shores). His stated lower bound is $ij-2(i+j)$. [`Budget.full_product`](Erdos917/BudgetShore.lean) gives the finite bound
+
+$$
+ M_G(A,B)\ \ge\ i j .
+$$
+
+The difference is linear in the graph order. Removing this loss alone does not improve an asymptotic upper coefficient.
+
+Let $G$ be edge critical and six-chromatic and let $F\le G$ be narrow. Take a triangle $a,b,c$ in $F$ and disjoint sets $A,B$ outside it. Each vertex of $A$ sees $b,c$ in $F$ and misses $a$ in $G$. Each vertex of $B$ sees $a,c$ in $F$ and misses $b$ in $G$. The count $M_G(A,B)$ is the number of nonedges in $A\times B$ in the original graph.
+
+Choose a maximum independent set $U$ of $G[A]$. Write $K=A\setminus U$, $k=|K|$. For an integer $i\ge k$, let $L_i$ contain all $p\notin A\cup\{a\}$ missing $a$ in $G$ with at most $2i-1$ neighbors in $A$. The first reserve $i$ is the largest such integer with
+$$
+ i+\nu_G(K\cup L_i,U)\le |A|,
+$$
+where $\nu_G$ is the maximum size of a matching between the indicated sets. Define $j$ on $B$ with the roles of $a,b$ reversed. The theorem holds for every choice of the two maximum independent sets.
+
+### Changing the degree threshold
+
+[`Budget.Admissible.product`](Erdos917/BudgetShore.lean) allows integers $d>0$ and $r\le d\le 2r$. Change the test on each external witness to
+
+$$
+ d\,|N_G(p)\cap A|+2\le 2\big(d k+r(i-k)\big)+d
+$$
+
+and use the corresponding test on $B$. For **any** admissible reserves, $dM_G(A,B)\ge r i j$. At $d=2,r=1$ the first degree limit is $i+k$ and [`Budget.half_product`](Erdos917/BudgetShore.lean) gives $2M_G(A,B)\ge ij$ with the new reserves.
+
+### How to follow the proof
+
+| Declaration | Role |
+|---|---|
+| [`Budget.largest_exists`](Erdos917/BudgetObstruction.lean) | The reserve has a largest admissible value. |
+| [`Budget.full_pool`](Erdos917/BudgetExtension.lean) | Identifies the matching domain at full rate with the union of $K$ and $L_i$. |
+| [`Budget.admissible_iff`](Erdos917/BudgetObstruction.lean) | Converts the matching bound to a subset $S\subseteq U$ with $i+|P|\le |S|+k$, where $P$ contains every eligible witness touching $S$. |
+| [`Budget.Demand.precise`](Erdos917/BudgetAugment.lean) | A prescribed set of matchable left endpoints can remain covered when reaching a specified matching size. |
+| [`Budget.Largest.extend`](Erdos917/BudgetExtension.lean) | At the next threshold one matching covers $K$ and $|U|-i$ external vertices. |
+| [`Budget.Extension.degree`](Erdos917/BudgetExtension.lean) | At full rate each selected external vertex has at most $2i+1$ neighbors in $A$. |
+| [`Budget.no_cross`](Erdos917/BudgetCross.lean) | The four possible cross edges between two internal edges cannot all be present. Deleting $ca$ leaves at most three colors on the endpoints. |
+| [`Budget.CoverSupply.pair`](Erdos917/BudgetCommon.lean) | An internal edge of $B$ misses at least $i$ pairs into $A$, counted with multiplicity. This also covers small shores. |
+| [`Budget.CoverSupply.charged`](Erdos917/BudgetCharge.lean) | The two residual dimensions multiply and designated missing pairs can be counted separately. |
+| [`Budget.light_full`](Erdos917/BudgetSmall.lean) | If both missing degrees are below their thresholds and the second reserve exceeds its cover size, the full product holds. |
+| [`Budget.repair_or_tight`](Erdos917/BudgetTight.lean) | Hall's theorem either permits a single removal or supplies a tight family of matched pairs. |
+| [`Budget.Tight.trim`](Erdos917/BudgetReduce.lean) | Removing a tight family keeps the witness and cardinality conditions. |
+| [`Budget.step`](Erdos917/BudgetStep.lean) | The deleted pairs pay for the decrease of the product in either case. |
+| [`Budget.exact_bound`](Erdos917/BudgetExact.lean) | Induction combines the cases for the formulation with explicit sets $S,P$. |
 
 ## Independent sets with prescribed edge charges
 

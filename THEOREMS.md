@@ -748,6 +748,25 @@ and use the corresponding test on $B$. For **any** admissible reserves, $dM_G(A,
 | [`Budget.step`](Erdos917/BudgetStep.lean) | The deleted pairs pay for the decrease of the product in either case. |
 | [`Budget.exact_bound`](Erdos917/BudgetExact.lean) | Induction combines the cases for the formulation with explicit sets $S,P$. |
 
+## Total deficit over common neighbors of a triangle
+
+Keep the assumptions on $a,b,c,A,U$ and $i$ from the previous section at full rate. Let $D$ be any subset of the common $F$-neighbors of all three anchors. For $y\in D$ put $m(y)=|A\setminus N_G(y)|$ and $k=|A\setminus U|$. [`Budget.triangle_deficit`](Erdos917/BudgetTriangle.lean) proves
+
+$$
+ \sum_{y\in D}\max(0,i-m(y))\ \le\ i-k.
+$$
+
+[`Budget.retained_deficit`](Erdos917/BudgetTriangle.lean) also gives this bound when missing degrees are measured in $F$. The right side in [Seijo's Theorem D](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#4-vertices-adjacent-to-the-whole-triangle) is $|U|$. Here $i\le |U|$, and every internal matching edge decreases the new right side by another unit for a fixed $i$. This is a finite improvement.
+
+| Declaration | Role |
+|---|---|
+| [`Budget.common_binary`](Erdos917/BudgetTriangle.lean) | The common neighborhood of $b,c$ contains the other anchor $a$. Its removal leaves a two-colorable set containing all of $A$ and $D$. |
+| [`Budget.fixed_spoke`](Erdos917/BudgetSpoke.lean) | Every deleted edge into $D$ admits a bridge with the same second witness $b$. |
+| [`Budget.CoverSupply.spoke_point`](Erdos917/BudgetSpokePoint.lean) | If the first witness is too large, the single equation for the other side suffices. |
+| [`Budget.CoverSupply.spoke_drop`](Erdos917/BudgetSpokePoint.lean) | A matched edge and a vertex of $D$ determine a missing pair that can be counted separately. |
+| [`Budget.CoverSupply.spoke_rank`](Erdos917/BudgetSpokeRank.lean) | For a nonempty subset $Y$ where $m(y)<i$, the lower bound on missing pairs is $(i-k)(|Y|-1)+k|Y|$. |
+| [`Budget.Admissible.full_deficit`](Erdos917/BudgetDeficit.lean) | It suffices to have an admissible reserve, a matching out of the cover, and an independent set of neighbors in $A$ for every vertex of $D$. |
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

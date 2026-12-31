@@ -918,6 +918,10 @@ A [missing-pair bound](Erdos917/BudgetProduct.lean) lets one reduce the maximum 
 
 For two shores of a retained triangle, [the matching theorem](Erdos917/BudgetShore.lean) gives at least $ij$ missing pairs for the two maximum reserves $i,j$ in Seijo's Theorem F. The [guide](THEOREMS.md#an-exact-missing-pair-bound-with-internal-matchings) gives the definition, the finite improvement, and a version with adjustable degree limits.
 
+## A sum over common neighbors
+
+At the same triangle, the [total deficit](Erdos917/BudgetTriangle.lean) in missing degrees over all common neighbors is at most the reserve minus the cover size. The [guide](THEOREMS.md#total-deficit-over-common-neighbors-of-a-triangle) explains how a single witness gives this bound.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

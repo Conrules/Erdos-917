@@ -8408,3 +8408,9 @@ import Erdos917
 #print axioms Erdos917.Budget.Links.shared
 #print axioms Erdos917.Budget.Links.fixed
 #print axioms Erdos917.Budget.Links.weighted
+#print axioms Erdos917.Budget.private_row
+#print axioms Erdos917.Budget.active_row
+#print axioms Erdos917.Budget.private_double
+#print axioms Erdos917.Budget.together_active
+#print axioms Erdos917.Budget.linked_row
+#print axioms Erdos917.Budget.linked_double

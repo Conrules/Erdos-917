@@ -5731,3 +5731,5 @@ import Erdos917.ProfileContactBound
 import Erdos917.BudgetContactUnion
 import Erdos917.BudgetJointUnion
 import Erdos917.BudgetThirdUnion
+import Erdos917.BudgetPrivateRow
+import Erdos917.BudgetRowPair

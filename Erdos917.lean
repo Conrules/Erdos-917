@@ -5609,3 +5609,12 @@ import Erdos917.ProfileSimultaneous
 import Erdos917.ProfileReserved
 import Erdos917.ProfilePathTails
 import Erdos917.ProfileThreeFunds
+import Erdos917.ProfileSideCost
+import Erdos917.ProfileFringe
+import Erdos917.ProfilePoolMass
+import Erdos917.ProfilePoolDegree
+import Erdos917.ProfileMinority
+import Erdos917.ProfileWholeShade
+import Erdos917.ProfilePoolColors
+import Erdos917.ProfileAnchors
+import Erdos917.ProfileAnchorCaps

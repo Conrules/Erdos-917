@@ -857,6 +857,10 @@ A vertex of $W$ can have cost below $c_b$. [The compensation estimate](Erdos917/
 
 In a bipartite graph with shores $X,Y$, mark edges that are bridges in at least one rectangle from two given families of witnesses. Suppose the number of left witnesses is asymptotic to $|X|$, the number of right witnesses is asymptotic to $|Y|$, both shores grow, and [private sets](THEOREMS.md#density-bounds-for-certified-rectangles) on each shore have sublinear size there. [The limiting density of marks](Erdos917/GradeLimit.lean) is at most $\sqrt{1/2}$. [The two general inequalities](Erdos917/GradeDensity.lean) also allow other witness ratios. These bounds concern the marked fraction of a rectangle. They do not change the unconditional upper bound for the entire graph.
 
+## A sampling test at triangles
+
+[The two-star estimate](Erdos917/RouteSampling.lean) samples two groups of representatives in each left witness. It counts uncovered columns and pairs of representatives without a common neighbor in a right witness. [The combined theorem](Erdos917/RouteLimit.lean) gives an additional necessary condition on dense examples at all three corners of many triangles. [The guide](THEOREMS.md#sampling-two-stars-of-representatives) gives the formula and the remaining hypothesis.
+
 ## Size of a tripartite core
 
 [The uniform 79% theorem](Erdos917/ProfileTripartite.lean) assumes that the maximum induced matching size is $o(n)$. For every fixed $\eta>0$, in all sufficiently large graphs in the sequence, each three-colorable induced subgraph with minimum degree at least $(1/2+\eta)$ times its order has fewer than $0.79n$ vertices. [The proof guide](THEOREMS.md#a-conditional-size-bound-for-a-tripartite-core) explains how deletion colorings and the weighted rectangle inequalities give this bound.

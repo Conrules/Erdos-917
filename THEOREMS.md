@@ -254,6 +254,42 @@ $$
 
 [`ColumnElim.make_chain`](Erdos917/GradeChain.lean) builds nested subsets of a column by minimizing rank minus a multiple of cardinality. [`ColumnElim.Display.weighted`](Erdos917/GradeLocal.lean) bounds the sum of the resulting charges at one witness. [`ColumnElim.graded_linear`](Erdos917/GradeDual.lean) permits a separate coefficient for each column.
 
+## Sampling two stars of representatives
+
+Use the same marked rectangle as above. Put $a=|X|$, $b=|Y|$, $s=|J|$, and let $m$ bound the size of private sets on the right. Give each nonempty left witness $P_i$ its own probability distribution $\alpha_i$. For $N_y$ the set of rows adjacent to $y$, define
+
+$$
+\begin{aligned}
+ U_t&=\sum_{i,y}(1-\alpha_i(N_y))^t,\\
+ V&=\sum_{i,j}\Pr_{u,v\sim\alpha_i}
+       [\,Q_j\text{ contains no common neighbor of }u,v\,],\\
+ L&=\sum_{i,x}\alpha_i(x)^2 .
+\end{aligned}
+$$
+
+The two draws in $V$ are independent. [`ColumnElim.two_stars`](Erdos917/RouteSampling.lean) proves for all positive integers $k,t$ that the number $T$ of marks satisfies
+
+$$
+ kT\le kam+2as+(k+1)\bigl(2kU_t+4tV+kb(t+1)^2L\bigr).
+$$
+
+Each star has a center and $t$ leaves in $P_i$. Use a star avoiding the target row. A leaf and its center agree on the side of a bridge cut if a column in $Q_j$ is adjacent to both. Thus each failure of this common-neighbor test costs at most one dimension. If the two stars intersect, charge all columns for that left witness. This gives the term involving $L$.
+
+| Lean theorem | Role |
+| --- | --- |
+| [`ColumnElim.Cut.routes`](Erdos917/RoutePlan.lean) | Writes a column value using a fixed value and differences along links between representatives. |
+| [`ColumnElim.route_count` and `ColumnElim.route_square`](Erdos917/RouteCount.lean) | Bounds the marks using the number of uncovered columns and failed links. |
+| [`ColumnElim.Stars.count`](Erdos917/RouteFail.lean) | Gives a deterministic version with prescribed stars. |
+| [`ColumnElim.Law.choose_pair`](Erdos917/RouteRepeat.lean) | Chooses two stars by averaging the joint cost of coverage, link failures and repetitions. |
+
+### What this adds to the quarter bound
+
+[`ColumnElim.many_barriers`](Erdos917/RouteLimit.lean) is a necessary condition on any sequence exceeding $1/4$ by a fixed positive amount. A positive fraction of all ordered vertex triples must be triangles whose **three** corners satisfy [ColumnElim.Barrier](Erdos917/RouteBarrier.lean). At each corner the two sets are the common neighborhoods on the two incident edges.
+
+The earlier joint test using rank and residual private sets must fail on these sets. Moreover, after any permitted deletions on both sides there must remain disjoint subsets forming a dense rectangle in which all edges have bridge certificates. This rectangle must fail [the two-star test](Erdos917/RouteGraph.lean) in both orientations, for every permitted $k$, sample size and choice of distributions. The theorem specifies the constants and permits a spanning subgraph for counting density.
+
+[`ColumnElim.star_limit`](Erdos917/RouteLimit.lean) gives the upper coefficient $1/4$ if the number of such triples is $o(n^3)$ for every fixed pair of positive thresholds, with a common $o(n)$ deletion budget and $o(n^2)$ lost edges. The required scarcity of these triples remains open in this development.
+
 ## A conditional size bound for a tripartite core
 
 [`Profile.tripartite_79`](Erdos917/ProfileTripartite.lean) proves the following statement in the original graph. For every $\eta>0$ there exist $\gamma>0$ and $N$ such that if

@@ -5318,3 +5318,11 @@ import Erdos917.BiasPower
 import Erdos917.BiasThreshold
 import Erdos917.BiasLimit
 import Erdos917.BiasDelete
+import Erdos917.VariationMix
+import Erdos917.VariationCompare
+import Erdos917.VariationTriangle
+import Erdos917.VariationInsert
+import Erdos917.VariationLower
+import Erdos917.VariationShift
+import Erdos917.VariationUpper
+import Erdos917.VariationIndependent

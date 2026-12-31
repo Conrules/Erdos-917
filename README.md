@@ -791,6 +791,28 @@ $$
 
 The key change is [Bias.independent](Erdos917/BiasIndependent.lean). It retains the additive estimate on independent sets with the smaller factor $K=\exp(11000t^3)$ when $B=1000t$. Starting with independent marks of probabilities $e^{-4B}w_z$, [BiasLikelihood](Erdos917/BiasLikelihood.lean) changes the probabilities on a specified set to $t w_z$. A [first moment estimate](Erdos917/BiasCount.lean) controls truncation. For two sets, separate the cases with and without a [mark in their intersection](Erdos917/BiasPair.lean). This bounds their joint contribution without the second moment of either full likelihood ratio. [BiasMiss](Erdos917/BiasMiss.lean) handles the triangles with a single charge by excluding vertices with a marked neighbor in their own class.
 
+## A fourth power test for the induced matching number
+
+For edge-critical six-chromatic graphs, [Variation.fourth_power](Erdos917/VariationLimit.lean) gives the eventual bound $|E(G_n)|<(1/4+\varepsilon)n^2$ for each $\varepsilon>0$ assuming
+
+$$
+ \mu(G_n)^4\log\log n=o(n^2\log n).
+$$
+
+Here $\mu(G_n)$ is the number of edges in a largest induced matching. For example, the condition holds if $\mu(G_n)=O(\sqrt n(\log n)^\gamma)$ for any fixed $\gamma<1/4$. [Variation.finite](Erdos917/VariationThreshold.lean) gives an explicit threshold. [Variation.with_exceptions](Erdos917/VariationDelete.lean) allows deletion of $o(n)$ vertices before bounding the matching number by $r_n$. Take $K_n\ge\max(\sqrt n,30\mu(G_n))$ with $K_n=o(n)$. The required product bound is
+
+$$
+ (r_nK_n)^2(1+\log\log(n/K_n))=o(n^2\log(n/K_n)).
+$$
+
+For the selection problem above, put $g(u)=u^2(1+\log u)$. [Variation.necessary](Erdos917/VariationLog.lean) proves
+
+$$
+ \log(n/k)<(10000+5L)\,g\left(1+\frac{35840 L^2 m k}{n}\right).
+$$
+
+[Variation.independent](Erdos917/VariationIndependent.lean) uses two deterministic changes of the maximizing weights. The [first change](Erdos917/VariationInsert.lean) inserts a vertex into the independent set and drops the weights on its closed neighborhood. The [second change](Erdos917/VariationShift.lean) increases weights on one group of neighbors and decreases them on another. The same weighted triples appear in a [lower bound](Erdos917/VariationLower.lean) and an [upper bound](Erdos917/VariationUpper.lean). Comparing the two leaves only triangles with more than one charge in the error term. The price parameter $t$ can be chosen independently of the number of classes.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

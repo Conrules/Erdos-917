@@ -44,6 +44,8 @@ For $n\ge2{,}000{,}000$, [`Screened.arcs_6042`](Erdos917/Density3021.lean) bound
 
 Let $G_n$ be an eventually edge-critical six-chromatic graph sequence on $n$ vertices. Write $\mu(G)$ for the maximum number of **edges** in an induced matching. Such a matching has no additional edges of $G$ among its endpoints.
 
+* [`Variation.fourth_power`](Erdos917/VariationLimit.lean) proves that $\mu(G_n)^4\log\log n=o(n^2\log n)$ suffices. For example, this covers $\mu(G_n)=O(\sqrt n(\log n)^\gamma)$ for every fixed $\gamma<1/4$. See the [finite threshold](Erdos917/VariationThreshold.lean).
+* [`Variation.with_exceptions`](Erdos917/VariationDelete.lean) allows $`B_n`=o(n)$, $K_n\ge\max(\sqrt n,30\mu(G_n))$ and $r_n=\mu(G_n-B_n)$. It suffices that $K_n=o(n)$ and $(r_nK_n)^2(1+\log\log(n/K_n))=o(n^2\log(n/K_n))$.
 * [`Bias.cube_root`](Erdos917/BiasLimit.lean) proves that $\mu(G_n)^6=o(n^3\log n)$ suffices. Equivalently, $\mu(G_n)^2=o(n(\log n)^{1/3})$. The [finite threshold](Erdos917/BiasThreshold.lean) is explicit.
 * [`Bias.with_exceptions`](Erdos917/BiasDelete.lean) allows $|B_n|=o(n)$ and $K_n\ge\max(\sqrt n,30\mu(G_n))$. With $r_n=\mu(G_n-B_n)$ the two conditions are $K_n=o(n)$ and $(r_nK_n)^3=o(n^3\log(n/K_n))$.
 * [`Selector.fourth_root`](Erdos917/SelectorLimit.lean) proves that $\mu(G_n)^8=o(n^4\log n)$ suffices. Equivalently, $\mu(G_n)^2=o(n(\log n)^{1/4})$. The [finite statement](Erdos917/SelectorThreshold.lean) includes explicit constants.
@@ -73,7 +75,8 @@ These estimates are available separately from the proof of the upper bound above
 
 ## Independent sets with prescribed edge charges
 
-* [`Bias.independent_large`](Erdos917/BiasIndependent.lean) gives the same independent set bound with $K=\exp(11000t^3)$ for $B=1000t$. [`Bias.necessary`](Erdos917/BiasLog.lean) uses it to prove the cubic logarithmic inequality for selections.
+* [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.
+* [`Bias.independent_large`](Erdos917/BiasIndependent.lean) gives an independent set of size at least $a|V|/160$ under its hypotheses with $K=\exp(11000t^3)$ for $B=1000t$. [`Bias.necessary`](Erdos917/BiasLog.lean) uses it to prove the cubic logarithmic inequality for selections.
 * [`Charge.independent`](Erdos917/ChargeIndependent.lean) gives an additive bound in terms of the weighted edge count and the ordered triangles with two or more charges. [`Charge.independent_large`](Erdos917/ChargeIndependent.lean) gives an independent set of size at least $a|V|/160$ under explicit size, edge and triangle inequalities. [ChargeMap](Erdos917/ChargeMap.lean) defines the charges and counts. [ChargeRates](Erdos917/ChargeRates.lean) supplies a choice of parameters for every positive number of classes.
 * [`Selector.necessary`](Erdos917/SelectorLog.lean) bounds the size of a dense incidence table in terms of the maximum simultaneous selections and the number of conflict columns per pair. [`Selector.selection`](Erdos917/SelectorObstruction.lean) proves the finite bound at a prescribed sample size. [`Selector.rectangle`](Erdos917/SelectorRectangle.lean) applies it in both directions to a rectangle with bridge certificates.
 

@@ -5651,3 +5651,10 @@ import Erdos917.BudgetPeak
 import Erdos917.BudgetCharge
 import Erdos917.BudgetPrivate
 import Erdos917.BudgetQuiet
+import Erdos917.BudgetGather
+import Erdos917.BudgetCross
+import Erdos917.BudgetCommon
+import Erdos917.BudgetSmall
+import Erdos917.BudgetPairs
+import Erdos917.BudgetHall
+import Erdos917.BudgetTight

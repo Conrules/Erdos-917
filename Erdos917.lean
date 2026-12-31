@@ -5740,3 +5740,9 @@ import Erdos917.ProfileOpenPool
 import Erdos917.ProfileRestore
 import Erdos917.ProfileRestoreCount
 import Erdos917.ProfileSharpContact
+import Erdos917.ProfileScaledCut
+import Erdos917.ProfileScaledPlan
+import Erdos917.ProfileScaledLoss
+import Erdos917.ProfileScaledMark
+import Erdos917.ProfileScaledWitness
+import Erdos917.ProfileScaledBound

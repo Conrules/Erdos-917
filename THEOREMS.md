@@ -73,6 +73,34 @@ These estimates are available separately from the proof of the upper bound above
 * [`Pooled.certified`](Erdos917/PoolBridge.lean) permits the common neighbor to vary with a triple of vertices in the rectangle. [`pooled_rank`](Erdos917/PoolFinal.lean) combines this observation with cost bounds to lower-bound the number of missing pairs across two classes.
 * [`AnchorTriple.fan_rank`](Erdos917/FanRank.lean) applies two rank estimates to the exclusive neighborhoods of an edge inside $N_F(b)$. [`FanTariff.threshold`](Erdos917/FanThreshold.lean) tests the combined cost and the combined missing degree of its endpoints. [`ShoreData.fan_flow`](Erdos917/FanFlow.lean) applies this test to the missing pairs from a set of additional rows.
 
+## Independent sets from four anchors
+
+Let $G$ be six-critical in the edge sense, and suppose $F\subseteq G$ satisfies `Coupled G F`. Fix a four-clique $v$ of $F$. Write $\ell_x=n-d_F(x)$, $S_4=\sum_i\ell_{v_i}$ and $L(x)=\{i:v_i x\notin E(F)\}$. Each pair of a center and a label realized by a [terminal conflict](Erdos917/StopHit.lean) counts once at its terminal vertex. Let $H$ be the [set of vertices with at least ten such pairs](Erdos917/MissSingle.lean).
+
+* [`FourFrame.hidden_all`](Erdos917/MissLabels.lean) shows that every member of $H$ misses all four anchors. For any two members, [`Terminal.common_pair`](Erdos917/MissPair.lean) finds one anchor edge whose deletion forces both members into the color of the deleted edge. This proves [`FourFrame.heavy_independent`](Erdos917/MissShared.lean) in $G$.
+* [`terminal_seven_cost`](Erdos917/MissSeven.lean) gives $7n\le4S_4+|\{x:|L(x)|=3\}|+3|H|+24$. The label incidence sum and a bound on neighbors in the singleton cells give [`terminal_mass` and `terminal_cost`](Erdos917/MissCost.lean).
+
+$$
+ |H|\ge5n-3S_4-16,\qquad \ell_z\ge9n-5S_4-28\quad(z\in H).
+$$
+
+Now fix a triangle in $F$. Write $U$ for the common neighborhood and $Z$ for the vertices adjacent to none of the triangle, both taken in $F$. Let $u=|U|$, $N=n+2$, $c_z=\ell_z+4$ and let $S$ be the sum of the three anchor costs. Choose $P\le c_z$ on $Z$. Let $Q$ count nonanchor vertices seeing precisely two anchors in $F$ and no member of $U$ in $G$. Put $D=9N-5S-P$ and $R=\sum_{z\in Z}(c_z-P)$.
+
+The following choices for $A,B$ give a common estimate.
+
+| Theorem | $B$ | Permitted $A$ |
+| --- | --- | --- |
+| [`AnchorTriple.volume_square`](Erdos917/MissTriangle.lean) | $3$ | $A\le5N-3S$ |
+| [`AnchorTriple.reach_square`](Erdos917/MissTriangle.lean) | $5$ | $A\le7N+u+Q-4S-\lvert Z\rvert-5$ |
+
+For every $r\ge5A+u-BD$,
+
+$$
+ 20uA\le20B\left(R+\sum_{x\in U}c_x\right)+r^2.
+$$
+
+For a fourth anchor $x\in U$ the corresponding set $H_x$ lies in $Z$ by [`AnchorTriple.terminals_three`](Erdos917/MissCommon.lean). Its size satisfies $A-Bc_x\le |H_x|$ and [`AnchorTriple.terminal_reserve`](Erdos917/MissAccount.lean) gives $|H_x|(D-5c_x)\le R$. [`reserve_sum`](Erdos917/MissSquare.lean) uses a minimum-cost $x$ when $U$ is nonempty, so $R$ enters the bound only once even if the sets overlap.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

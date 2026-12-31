@@ -813,6 +813,16 @@ $$
 
 [Variation.independent](Erdos917/VariationIndependent.lean) uses two deterministic changes of the maximizing weights. The [first change](Erdos917/VariationInsert.lean) inserts a vertex into the independent set and drops the weights on its closed neighborhood. The [second change](Erdos917/VariationShift.lean) increases weights on one group of neighbors and decreases them on another. The same weighted triples appear in a [lower bound](Erdos917/VariationLower.lean) and an [upper bound](Erdos917/VariationUpper.lean). Comparing the two leaves only triangles with more than one charge in the error term. The price parameter $t$ can be chosen independently of the number of classes.
 
+## An independent set forced by four anchors
+
+Choose four vertices spanning a clique in the screened graph $F$. Let $S_4$ be the sum of their missing degrees $\ell_x=n-d_F(x)$, counting each vertex itself. The [four-clique estimates](Erdos917/MissCost.lean) give a set $H$ independent in $G$ satisfying
+
+$$
+ |H|\ge 5n-3S_4-16,\qquad \ell_z\ge 9n-5S_4-28\quad(z\in H).
+$$
+
+When $S_4\le1.64n$, for instance, this gives at least $0.08n-16$ vertices of degree at most $0.20n+28$ in $F$. [Two estimates at a triangle](Erdos917/MissTriangle.lean) account for the possible overlap of these sets as the fourth vertex varies. See the [proof guide](THEOREMS.md#independent-sets-from-four-anchors) for the hypotheses and the cost inequalities.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

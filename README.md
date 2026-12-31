@@ -833,6 +833,16 @@ $$
 
 vertices. In particular this is $o(n)$ if $S_4\le7n/4+o(n)$ and $C+D=o(n)$. The [proof guide](THEOREMS.md#combining-different-deletion-colorings) explains why labels inferred from different deletions can be used together, and how [repeated contacts](Erdos917/RepeatRows.lean) further restrict neighborhoods near equality.
 
+## A different choice of triangle
+
+Pick a vertex $a$ of minimum cost $c_x=n-d_F(x)+4$. Among all edges in its neighborhood choose $bc$ of minimum endpoint sum, with $c_b\le c_c$. Every edge $xy$ inside $W=N_F(a)\setminus N_F(b)$ then satisfies
+
+$$
+ (c_x-c_b)+(c_y-c_b)\ge c_c-c_b.
+$$
+
+A vertex of $W$ can have cost below $c_b$. [The compensation estimate](Erdos917/PivotReserve.lean) pays for this loss using the common neighbors of $a$ and a cheapest neighbor of $a$. [The proof guide](THEOREMS.md#an-edge-of-minimum-cost-inside-a-neighborhood) explains the resulting bound and a [four-clique refinement](Erdos917/PivotTangent.lean). These are local inequalities. The coefficient $0.3021$ above comes from the earlier greedy selection.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

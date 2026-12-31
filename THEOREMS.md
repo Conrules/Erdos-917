@@ -118,6 +118,27 @@ $$
 
 The [weighted version](Erdos917/RepeatFour.lean) counts a repeat three times when the list has size three or four. A [repeat](Erdos917/CellRepeat.lean) precludes a terminal charge of that label and [uses three slots](Erdos917/RepeatBudget.lean) on a long list. For two-label lists, [`repeat_frame`](Erdos917/RepeatFrame.lean) makes the repeated contacts disjoint from the loss $B_0$. [`frame_exceptions_bound`](Erdos917/RepeatClean.lean) bounds one exceptional set for all four cells.
 
+## An edge of minimum cost inside a neighborhood
+
+Use $c_x=n-d_F(x)+4$ and $N=n+2$. [Choose a vertex $a$ of minimum cost and an edge $bc$ of minimum cost sum in its neighborhood](Erdos917/PivotPair.lean), with $A=c_a$, $B=c_b\le D=c_c$. When $n>0$ and the total cost is less than $n^2/2$, `exists_pivot` supplies such a triangle. Write $W=N_F(a)\setminus N_F(b)$. Subtract $A$ on the nonneighbors of $a$, $B$ on $W$, and $D$ on the common neighbors of $a,b$. Call the resulting residual $r_x$ and put $L=\sum_x r_x$.
+
+* [Negative residuals](Erdos917/PivotPair.lean) occur only on $X=W\setminus N_F(c)$. Set $s=|X|$, $K=n-A-B+8$, $M(Y)=\sum_{x\in Y}\max(r_x,0)$, $H=M(V\setminus N_F(a))$, and $J=M(N_F(a))$.
+* If $p$ is a cheapest neighbor of $a$ and $t=B-c_p$, then [the total negative part is at most $st$](Erdos917/PivotGap.lean). At least $K+t$ [common neighbors of $a,p$](Erdos917/PivotHigh.lean) have cost at least $D+t$. Thus [$J\ge(K+t)t$](Erdos917/PivotReserve.lean), with a further correction for common nonneighbors.
+* For every $q\ge0$, [`Pivot.square`](Erdos917/PivotBudget.lean) gives $4q(H+(1-q)J-L)\le\max(s-qK,0)^2$. If $s\le qK$, then $H+(1-q)J\le L$.
+* For $Y,Z\subseteq W$, [`Pivot.rectangle`](Erdos917/PivotWindow.lean) gives $(D-B)e_F(Y,Z)\le|Z|M(Y)+|Y|M(Z)$, counting ordered edges from $Y$ to $Z$. This includes $Y=Z$.
+
+For a six-edge-critical $G$ and a coupled $F\subseteq G$, each four-clique containing $a$ has total cost $S$ satisfying
+
+$$
+ \max(5N-3S,0)\max(9N-5S-A,0)\le H.
+$$
+
+This [common bound for all four-cliques through one vertex](Erdos917/AbsentFour.lean) also applies with a lower bound on costs of nonneighbors in place of $A$, adjusting $H$ accordingly. If $2N-3A+10r>0$ and $3H+5r^2\le (2N-3A+10r)(5N-3S_0)$, [the tangent inequality](Erdos917/AbsentTangent.lean) gives $S\ge S_0$. For $Y\subseteq W$, $k\ge0$, $T\le D-B$ and $kT+|Y|\le k(S_0-A-3B)$, [`Pivot.tangent`](Erdos917/PivotTangent.lean) then gives
+
+$$
+ 4|E(F[Y])|\le4k M(Y)+(|Y|-kT)^2.
+$$
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

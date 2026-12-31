@@ -254,6 +254,45 @@ $$
 
 [`ColumnElim.make_chain`](Erdos917/GradeChain.lean) builds nested subsets of a column by minimizing rank minus a multiple of cardinality. [`ColumnElim.Display.weighted`](Erdos917/GradeLocal.lean) bounds the sum of the resulting charges at one witness. [`ColumnElim.graded_linear`](Erdos917/GradeDual.lean) permits a separate coefficient for each column.
 
+### Individual witness prices
+
+Use the same rectangles, now with left witnesses $P_i$, right witnesses $Q_j$ and neighborhoods $N_y$ of the columns on the row set $X$. Write $M_y\subseteq N_y$ for the marks. For each mark $(x,y)$ fix a certificate $(i,j)$.
+Take nonnegative integers $r_x\le H$, $w_{yx}\le H_1$, $v_{yx}^2\le B$, $u_y$ and $z_j$. Take positive integers $l,h,k$. Require
+
+$$
+\begin{aligned}
+ v_{yx}^2 &\le z_j, &
+ w_{yx}+u_y^2+v_{yx}^2(l+1)&\le2u_yv_{yx}l\qquad(x\in M_y),\\
+ r_x\sum_{y:x\notin N_y}u_y^2&\le D_i &&\qquad(x\in P_i).
+\end{aligned}
+$$
+
+Set $T=(h-1)l^3 B(2hm_0)+hl\sum_j z_j$. [`ColumnElim.priced_bridges`](Erdos917/TollMissing.lean) proves
+
+$$
+\begin{split}
+ (h-1)(k-1)\sum_y\sum_{x\in M_y}r_xw_{yx}\le{}&
+ (h-1)H b(k-1)2kn_0 H_1\\
+ &+k\left((h-1)l\sum_i D_i+T\sum_xr_x\right).
+\end{split}
+$$
+
+The maximum entry price $B$ only appears with $m_0$. The other term uses the sum of the individual right prices.
+
+* [`ColumnElim.toll_cover`](Erdos917/TollCover.lean) counts the entries in a fixed band by integer price thresholds. Keeping the same bands at every threshold allows one rank estimate to cover them all.
+* [`ColumnElim.toll_isolate`](Erdos917/TollIsolate.lean) combines the estimates for the right witnesses with a supporting line at each entry.
+* [`ColumnElim.paid_mass`](Erdos917/TollMass.lean) and [`ColumnElim.paid_sum`](Erdos917/TollCharge.lean) retain the price condition when choosing a left representative.
+
+Here is a consequence of the finite result. Suppose both private set bounds are $o(n)$ and both shore sizes and both witness counts are $O(n)$. For uniformly bounded nonnegative real weights $r_x,u_y,z_j$, write $\Phi(u,z)=u^2-(u-\sqrt z)_+^2$. The chosen right witness for $(x,y)$ is $j(x,y)$. Then
+
+$$
+ \sum_y\sum_{x\in M_y}r_x\Phi(u_y,z_{j(x,y)})\le
+ \sum_i\max_{x\in P_i}\left(r_x\sum_{y:x\notin N_y}u_y^2\right)
+ +\left(\sum_xr_x\right)\sum_j z_j+o(n^2).
+$$
+
+Take an empty maximum to be zero. To obtain this deduction, approximate the weights and square roots of the prices on a fixed rational grid. Use $v_{yx}=\min(u_y,\sqrt{z_{j(x,y)}})$, omit the marks of zero value and clear denominators. Choose $l$ large enough to take equality in the bound on $w_{yx}$ at the remaining marks. Divide by $(h-1)(k-1)l$ and the scaling factors. First take the graph limit, then let $h,k,l$ grow and refine the grid. This limit deduction is given here on paper. The displayed integer bound is the Lean statement.
+
 ## Sampling two stars of representatives
 
 Use the same marked rectangle as above. Put $a=|X|$, $b=|Y|$, $s=|J|$, and let $m$ bound the size of private sets on the right. Give each nonempty left witness $P_i$ its own probability distribution $\alpha_i$. For $N_y$ the set of rows adjacent to $y$, define

@@ -867,6 +867,10 @@ Suppose the largest induced matching in the six-critical graph has size $o(n)$. 
 
 [The proof guide](THEOREMS.md#high-minimum-degree-subsets) gives the constants, the spindle argument, the treatment of odd walks and the [tripartite estimate](Erdos917/ProfileTripartite.lean). The 79 percent figure is a vertex fraction.
 
+## Individual witness prices
+
+The [priced bridge estimate](Erdos917/TollMissing.lean) allows the cost of a right witness to vary with the witness. It also permits different weights on entries of the same column. [The guide](THEOREMS.md#individual-witness-prices) gives the finite inequality and its consequence for bounded real weights.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

@@ -508,6 +508,44 @@ $$
 
 These are finite bounds. Further estimates on the payments are needed to deduce an upper edge density.
 
+## Payment for a contact in the largest part
+
+[`Profile.all_cores`](Erdos917/ProfileAllCores.lean) is a finite statement for an edge-critical six-chromatic graph of order $n$ with induced matching number at most $\mu$. Choose $0<\eta\le1$ with
+
+$$
+          \eta^4 n\ge 1024,\qquad 30\mu\le(\eta^4/1024)^4 n .
+$$
+
+It gives one set $R$ of size at least $(1-\eta)n$ before any core is chosen. Take a core as in [the bridge theorem](#two-degree-bounds-for-the-same-bridge), entirely in $R$, with the two larger parts first, $\beta=\theta\le1/2$, and a degree margin $r\ge\eta n$. Put $a=|A|$, $b=|B|=a(1+q-\theta)$, $c=|C|=a(q+\theta)$, and
+
+$$
+        M^+=M_{BC}+2r(b+c),\qquad
+        D_p=\big(a(1+q)-d_A(p)-d_B(p)-d_C(p)\big)_+ .
+$$
+
+For $p\in R$ touching $A$ set $v=d_B(p)$ and $w=d_C(p)$. If $v+w>b$, then $v,w>aq$ and
+
+$$
+             M^+\ge a^2q+(v-aq)(w-aq).
+$$
+
+Use the test supplied by $R$, [`Profile.Tested.guarded`](Erdos917/ProfileExpense.lean), [`Profile.Guard.above_B`](Erdos917/ProfileNeighbors.lean) on the two shores, and [`Profile.Guard.path_floor`](Erdos917/ProfilePathCost.lean). The argument first rules out edges between $N_B(p)$ and $N_C(p)$, even when $p$ has just one neighbor in $A$. It counts paths of length three starting in one of these sets and ending at a fixed neighbor of the other set. [`Profile.Guard.sparse_start`](Erdos917/ProfileReach.lean) selects a start for each direction. [`Profile.corner_floor`](Erdos917/ProfileCorners.lean) counts the missing pairs without charging any pair twice.
+
+In particular $M^+\le a^2q$ implies $v+w\le b$. For every integer $0\le\alpha\le a\theta$, [`Profile.AllCores.total_full`](Erdos917/ProfileAllCores.lean) then gives
+
+$$
+ \sum_{p\in O}\mathbf 1_{d_A(p)>0}\,(\alpha-d_A(p))_+
+ \ \le\ \sum_{p\in O} D_p+\eta n\alpha .
+$$
+
+[`Profile.AllCores.total`](Erdos917/ProfileAllCores.lean) also permits $M^+>a^2q$ when $\alpha\le aq$ or when
+
+$$
+         M^+\le a^2q + a(1-\theta-q)(a\theta-\alpha).
+$$
+
+This bounds the total payment on the first list. Combining several lists requires additional estimates.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

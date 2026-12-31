@@ -886,6 +886,10 @@ Suppose $A,B,C$ are the independent parts of a high minimum degree core with $a=
 
 The same certificate follows when every two vertices of $B$ have more than $r$ common neighbors in $C$. The [common neighbor theorem](Erdos917/ProfileCommon.lean) proves that the degree margins suffice when $|A|\le |B|+r$. For other sizes, a [pair of missing degree thresholds](Erdos917/ProfileAverage.lean) controls the cost of restricting the column set. The [guide](THEOREMS.md#common-neighbors-and-smaller-rectangles) explains how to charge the full degrees after this restriction.
 
+## Payment for a contact in the largest part
+
+The [uniform core theorem](Erdos917/ProfileAllCores.lean) bounds the total cost of external witnesses with a contact in $A$ by the sum of their degree deficits plus an explicit error. Its [path estimate](Erdos917/ProfilePathCost.lean) works with a single such contact. The [guide](THEOREMS.md#payment-for-a-contact-in-the-largest-part) states the induced matching condition and the allowed number of missing pairs.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

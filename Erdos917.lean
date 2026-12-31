@@ -5427,3 +5427,8 @@ import Erdos917.GradeEntries
 import Erdos917.GradeCosts
 import Erdos917.GradeKeptSum
 import Erdos917.GradeWeights
+import Erdos917.GradeRisk
+import Erdos917.GradeRows
+import Erdos917.GradeScale
+import Erdos917.GradeDirection
+import Erdos917.GradeRectangle

@@ -7183,3 +7183,17 @@ import Erdos917
 #print axioms Erdos917.ColumnElim.total_mass
 #print axioms Erdos917.ColumnElim.mass_kept
 #print axioms Erdos917.ColumnElim.weighted_missing
+#print axioms Erdos917.ColumnElim.exposure_cap
+#print axioms Erdos917.ColumnElim.exposure_lower
+#print axioms Erdos917.ColumnElim.exposure_cost
+#print axioms Erdos917.ColumnElim.exposure_sum
+#print axioms Erdos917.ColumnElim.blanks_count
+#print axioms Erdos917.ColumnElim.blanks_total
+#print axioms Erdos917.ColumnElim.missed_const
+#print axioms Erdos917.ColumnElim.mass_const
+#print axioms Erdos917.ColumnElim.mass_floor
+#print axioms Erdos917.ColumnElim.shrink_scale
+#print axioms Erdos917.ColumnElim.charge_scale
+#print axioms Erdos917.ColumnElim.square_from_tests
+#print axioms Erdos917.ColumnElim.blank_direction
+#print axioms Erdos917.ColumnElim.blank_square

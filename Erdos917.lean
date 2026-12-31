@@ -5354,3 +5354,9 @@ import Erdos917.FrameAnchor
 import Erdos917.FrameAvoid
 import Erdos917.FrameCount
 import Erdos917.FrameSize
+import Erdos917.CellRepeat
+import Erdos917.RepeatBudget
+import Erdos917.RepeatFrame
+import Erdos917.RepeatFour
+import Erdos917.RepeatClean
+import Erdos917.RepeatRows

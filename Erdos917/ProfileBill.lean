@@ -25,9 +25,17 @@ theorem inside_extra (h : Inside f q β w) :
 theorem mix_sum (p : Fits q β w ω u seen) (h : Inside f q β w) (hz : m.z ≤ 40) :
     (∑ y, ω y * tested seen (fun i => (m.ray f).value f.d f.k (u i)) y) ≤
       (m.cost f:ℝ) := by
+  rcases Nat.eq_zero_or_pos m.z with zero|pos
+  · have value (i : Y) : (m.ray f).value f.d f.k (u i) = 0 := by
+      have t : 0 ≤ ((400:ℝ)*base*f.W)*u i :=
+        mul_nonneg (by positivity) (p.inputs i)
+      simp [Ray.value,Mix.ray,zero,t]
+    simp [tested,value,Mix.cost,zero]
   let α := (m.z:ℝ)/20
-  have pc := p.center α (by unfold α; positivity) (mix_small hz)
-  have pe := p.outside α (by unfold α; positivity) (mix_small hz)
+  have low : 1/20 ≤ α := div_le_div_of_nonneg_right
+    (by exact_mod_cast pos : (1:ℝ) ≤ m.z) (by norm_num)
+  have pc := p.center α low (mix_small hz)
+  have pe := p.outside α low (mix_small hz)
   have kc := pc.trans (mul_le_mul_of_nonneg_left
     (add_le_add_left (inside_center h) _) (sq_nonneg α))
   have ke := pe.trans (mul_le_mul_of_nonneg_left

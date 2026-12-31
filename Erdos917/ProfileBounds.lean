@@ -29,15 +29,15 @@ noncomputable def external (q β x : ℝ) (v : ℝ) : ℝ :=
   if β < q*(1+x) then v else 0
 
 /-- A weighted profile on a shore of size 1+q-β. The other shore
-has size q+β. Both estimates allow a fixed, positive error. -/
+has size q+β. Only slopes from 1/20 through 2 are needed. Both estimates allow a fixed, positive error. -/
 structure Fits (q β w : ℝ) (ω u : Y → ℝ) (seen : Y → Prop) : Prop where
   nonneg : ∀ y, 0 ≤ ω y
   inputs : ∀ y, 0 ≤ u y
   size : ∑ y, ω y = 1+q-β
-  center : ∀ α : ℝ, 0 ≤ α → α ≤ 2 →
+  center : ∀ α : ℝ, 1/20 ≤ α → α ≤ 2 →
     (∑ y, ω y * tested seen (fun i => (1+u i)*benefit α q w (u i)) y) ≤
       α^2*((q+β)*(q+β+w) + 1/16777216)
-  outside : ∀ α : ℝ, 0 ≤ α → α ≤ 2 →
+  outside : ∀ α : ℝ, 1/20 ≤ α → α ≤ 2 →
     (∑ y, ω y * tested seen
       (fun i => external q β (u i) (benefit α q w (u i))) y) ≤
       α^2*(q*w+1/16777216)

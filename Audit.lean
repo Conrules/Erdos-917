@@ -7366,3 +7366,10 @@ import Erdos917
 #print axioms Erdos917.Profile.cell110
 #print axioms Erdos917.Profile.coverage
 #print axioms Erdos917.Profile.size_79
+#print axioms Erdos917.ColumnElim.PriceTest.trimmed
+#print axioms Erdos917.ColumnElim.real_tangent
+#print axioms Erdos917.ColumnElim.price_rescale
+#print axioms Erdos917.ColumnElim.first_noise
+#print axioms Erdos917.ColumnElim.second_noise
+#print axioms Erdos917.ColumnElim.real_direction
+#print axioms Erdos917.ColumnElim.PriceTest.direction

@@ -5461,3 +5461,10 @@ import Erdos917.Profile79
 import Erdos917.GradeFull
 import Erdos917.GradeNoise
 import Erdos917.GradeMargin
+import Erdos917.GradeSubtest
+import Erdos917.GradeLoss
+import Erdos917.GradeSubsets
+import Erdos917.ProfileGain
+import Erdos917.ProfileLayer
+import Erdos917.ProfileShore
+import Erdos917.ProfileCore

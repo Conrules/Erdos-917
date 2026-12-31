@@ -5550,3 +5550,9 @@ import Erdos917.RegionUnits
 import Erdos917.RegionRates
 import Erdos917.RegionCritical
 import Erdos917.RegionFraction
+import Erdos917.ProfileShift
+import Erdos917.ProfileReserve
+import Erdos917.ProfileAllowance
+import Erdos917.ProfileGap
+import Erdos917.ProfileMargin79
+import Erdos917.RegionStrict

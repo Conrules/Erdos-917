@@ -5419,3 +5419,11 @@ import Erdos917.GradeSlope
 import Erdos917.GradeLinear
 import Erdos917.GradeDual
 import Erdos917.GradeCut
+import Erdos917.GradeSlots
+import Erdos917.GradeWindow
+import Erdos917.GradeSample
+import Erdos917.GradeLong
+import Erdos917.GradeEntries
+import Erdos917.GradeCosts
+import Erdos917.GradeKeptSum
+import Erdos917.GradeWeights

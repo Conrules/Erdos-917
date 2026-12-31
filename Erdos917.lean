@@ -5595,3 +5595,17 @@ import Erdos917.ProfileExpense
 import Erdos917.ProfileSumExpense
 import Erdos917.ProfilePathScale
 import Erdos917.ProfileAllCores
+import Erdos917.ProfileProbe
+import Erdos917.ProfileTouch
+import Erdos917.ProfileDensePaths
+import Erdos917.ProfileBroad
+import Erdos917.ProfileNoTriangle
+import Erdos917.ProfilePopular
+import Erdos917.ProfileSelectedFund
+import Erdos917.ProfileSelectedBound
+import Erdos917.ProfileJointRate
+import Erdos917.ProfileEligible
+import Erdos917.ProfileSimultaneous
+import Erdos917.ProfileReserved
+import Erdos917.ProfilePathTails
+import Erdos917.ProfileThreeFunds

@@ -8079,3 +8079,16 @@ import Erdos917
 #print axioms Erdos917.Ray.Star.common_all
 #print axioms Erdos917.Ray.shared_price
 #print axioms Erdos917.Ray.shared_sum
+#print axioms Erdos917.Sample.Touch.in_cell
+#print axioms Erdos917.Sample.Touch.contact
+#print axioms Erdos917.Sample.rare_size
+#print axioms Erdos917.Sample.noise_total
+#print axioms Erdos917.Sample.observed_subset
+#print axioms Erdos917.Sample.observed_point
+#print axioms Erdos917.Sample.first_error
+#print axioms Erdos917.Sample.second_error
+#print axioms Erdos917.Sample.observed_weight
+#print axioms Erdos917.Sample.sample_sum_bound
+#print axioms Erdos917.Sample.repeat_test
+#print axioms Erdos917.Sample.total_le
+#print axioms Erdos917.Sample.seven_test

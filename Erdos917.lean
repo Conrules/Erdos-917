@@ -5636,3 +5636,6 @@ import Erdos917.RayOutside
 import Erdos917.RayPrivate
 import Erdos917.RayMatch
 import Erdos917.RayTransfer
+import Erdos917.SampleTouches
+import Erdos917.SampleRows
+import Erdos917.SampleFour

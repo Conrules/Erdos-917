@@ -8226,3 +8226,11 @@ import Erdos917
 #print axioms Erdos917.Budget.common_quiet
 #print axioms Erdos917.Budget.triangle_deficit
 #print axioms Erdos917.Budget.retained_deficit
+#print axioms Erdos917.Budget.JointOdd.of_set
+#print axioms Erdos917.Budget.JointOdd.away
+#print axioms Erdos917.Budget.JointOdd.forced
+#print axioms Erdos917.Budget.JointOdd.private_contact
+#print axioms Erdos917.Budget.JointOdd.stable
+#print axioms Erdos917.Budget.JointOdd.bound
+#print axioms Erdos917.Budget.JointOdd.large
+#print axioms Erdos917.Budget.JointOdd.cost

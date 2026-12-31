@@ -5676,3 +5676,6 @@ import Erdos917.BudgetSpokePoint
 import Erdos917.BudgetSpokeRank
 import Erdos917.BudgetDeficit
 import Erdos917.BudgetTriangle
+import Erdos917.BudgetOdd
+import Erdos917.BudgetOddBound
+import Erdos917.BudgetOddCost

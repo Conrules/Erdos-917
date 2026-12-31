@@ -8456,3 +8456,11 @@ import Erdos917
 #print axioms Erdos917.Profile.Ballots.scaled_mark
 #print axioms Erdos917.Profile.Subrect.scaled_witness
 #print axioms Erdos917.Profile.scaled_bound
+#print axioms Erdos917.Profile.root_weight_bounds
+#print axioms Erdos917.Profile.root_weight_cap
+#print axioms Erdos917.Profile.root_weight_rational
+#print axioms Erdos917.Profile.root_weight_entry
+#print axioms Erdos917.Profile.root_weight_mean
+#print axioms Erdos917.Profile.root_mass
+#print axioms Erdos917.Profile.root_total
+#print axioms Erdos917.Profile.RootTest.product

@@ -5746,3 +5746,6 @@ import Erdos917.ProfileScaledLoss
 import Erdos917.ProfileScaledMark
 import Erdos917.ProfileScaledWitness
 import Erdos917.ProfileScaledBound
+import Erdos917.ProfileRootWeight
+import Erdos917.ProfileRootMass
+import Erdos917.ProfileRootProduct

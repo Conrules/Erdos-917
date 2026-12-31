@@ -5336,3 +5336,10 @@ import Erdos917.VariationPass
 import Erdos917.VariationThreshold
 import Erdos917.VariationLimit
 import Erdos917.VariationDelete
+import Erdos917.MissStars
+import Erdos917.MissPair
+import Erdos917.MissLabels
+import Erdos917.MissShared
+import Erdos917.MissSingle
+import Erdos917.MissSeven
+import Erdos917.MissCost

@@ -5658,3 +5658,9 @@ import Erdos917.BudgetSmall
 import Erdos917.BudgetPairs
 import Erdos917.BudgetHall
 import Erdos917.BudgetTight
+import Erdos917.BudgetRate
+import Erdos917.BudgetSingle
+import Erdos917.BudgetBlock
+import Erdos917.BudgetReduce
+import Erdos917.BudgetStep
+import Erdos917.BudgetExact

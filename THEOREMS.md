@@ -546,6 +546,41 @@ $$
 
 This bounds the total payment on the first list. Combining several lists requires additional estimates.
 
+## Simultaneous payments in three parts
+
+Keep the notation of [the preceding theorem](#payment-for-a-contact-in-the-largest-part), with $a=|A|$, $b=|B|$, $c=|C|$. For $y\in B$ and $z\in C$, count the edges between $N_B(z)$ and $N_C(y)$. These count the walks of length three from $y$ to $z$ alternating between the two parts. Repetitions are allowed. Choose $U\subseteq B$ such that this count is greater than $r(b+c)$ for every $y\in U,z\in C$. Choose $W\subseteq C$ by reversing the parts. The two requirements hold separately even when one selected set is empty.
+
+For a set $I$ and a subset $J$ define
+$$
+ P(I,J,h)=\sum_{p\in O\colon N_J(p)\ne\varnothing}(h-d_I(p))_+.
+$$
+The [selected contact definition](Erdos917/ProfileSelectedFund.lean) tests membership in $J$ and charges the degree into the whole of $I$. In particular, shrinking $J$ can only decrease this sum. [`Profile.selected_bound`](Erdos917/ProfileSelectedBound.lean) gives the same inequality as the earlier two-price estimate with each fund replaced by the corresponding $P(I,J,h)$, where $J$ is the set of vertices of that part used in the rectangle.
+
+Take integer thresholds $\alpha,\kappa,\nu\ge0$. Use the previous affordability test for $\alpha$, and assume $\kappa+r,\nu+r\le aq$. Choose $1\le\Omega\le2$ satisfying at least one of
+$$
+  2aq\le a-\alpha,\qquad
+  2(\alpha+aq)\le \Omega a(1+\theta-q).
+$$
+Then [`Profile.AllCores.funds`](Erdos917/ProfileThreeFunds.lean) proves
+$$
+ P(A,A,\alpha)+P(B,U,\kappa)+P(C,W,\nu)
+ \le \Omega\sum_{p\in O}D_p+\eta n(\alpha+\kappa+\nu).
+$$
+In particular, if $2q+\theta\le1$ and $M^+\le a^2q$, the coefficient can be one for the whole range $\alpha\le a\theta$. The exceptional set is the same for every allowed choice of the parts, subsets and thresholds.
+
+| Declaration | Content |
+|---|---|
+| [`Profile.Probe.pair_columns`](Erdos917/ProfileTouch.lean) | A common neighborhood bound obtained by testing four fixed vertices. |
+| [`Profile.Probe.opposite`](Erdos917/ProfileBroad.lean) | A path count also controls the intersection in $A$ at the $C$ endpoint with parameter $\theta$. |
+| [`Profile.Probe.no_pair`](Erdos917/ProfileNoTriangle.lean) | If $p$ touches $A$ and has an adjacent pair of neighbors in $B,C$, then $d_B(p)+d_C(p)\le2aq$. |
+| [`Profile.Probe.caps`](Erdos917/ProfilePopular.lean) | One sufficiently large path count between two contacts bounds $d_A(p)$ and two sums of degrees. |
+| [`Profile.Parts.scope_eligible`](Erdos917/ProfilePathTails.lean) | The missing degree tails give a sufficient condition for $U$ or $W$. |
+| [`Profile.Tested.simultaneous`](Erdos917/ProfileSimultaneous.lean) | At thresholds $\kappa,\nu\le aq$, the three prices at a tested point sum to at most $\Omega D_p+r$. |
+| [`Profile.Tested.reserved`](Erdos917/ProfileReserved.lean) | Reserving $r$ at each smaller part removes the additive error at every tested point. |
+| [`Profile.AllCores.unit_funds`](Erdos917/ProfileThreeFunds.lean) | The stated special case for the total payments. |
+
+This estimate leaves open whether enough marked edges admit certificates on such subsets. The induced matching condition remains in effect.
+
 ## Independent sets with prescribed edge charges
 
 * [`Variation.independent_large`](Erdos917/VariationIndependent.lean) gives an independent set of size at least $a|V|/140$ under its edge, triangle and weight conditions, with $B\ge t(1+t)\log(1+t)$ in addition to the rate assumptions. [`Variation.compare`](Erdos917/VariationCompare.lean) bounds the cost of two opposite changes of vertex weights. [`Variation.necessary`](Erdos917/VariationLog.lean) gives the resulting selection bound using $u^2(1+\log u)$.

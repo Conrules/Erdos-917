@@ -890,6 +890,10 @@ The same certificate follows when every two vertices of $B$ have more than $r$ c
 
 The [uniform core theorem](Erdos917/ProfileAllCores.lean) bounds the total cost of external witnesses with a contact in $A$ by the sum of their degree deficits plus an explicit error. Its [path estimate](Erdos917/ProfilePathCost.lean) works with a single such contact. The [guide](THEOREMS.md#payment-for-a-contact-in-the-largest-part) states the induced matching condition and the allowed number of missing pairs.
 
+## Simultaneous payments in three parts
+
+The [three-part bound](Erdos917/ProfileThreeFunds.lean) charges witnesses in the largest part and on selected subsets of the two other parts to one sum of degree deficits. A [test using missing degrees](Erdos917/ProfilePathTails.lean) certifies the required counts of walks of length three. The [guide](THEOREMS.md#simultaneous-payments-in-three-parts) explains when the coefficient of the sum can be one.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

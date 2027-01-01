@@ -8746,3 +8746,16 @@ import Erdos917
 #print axioms Erdos917.Profile.FullCharges.unit
 #print axioms Erdos917.Profile.Space.charge
 #print axioms Erdos917.Profile.matching_charge
+#print axioms Erdos917.Profile.Parts.clipped_nonneg
+#print axioms Erdos917.Profile.Parts.clipSum_nonneg
+#print axioms Erdos917.Profile.clipped_point
+#print axioms Erdos917.Profile.ContactPlan.clipSum_eq
+#print axioms Erdos917.Profile.ContactPlan.clipSum_bound
+#print axioms Erdos917.Profile.Parts.gap_spent
+#print axioms Erdos917.Profile.ContactPlan.clip_budget
+#print axioms Erdos917.Profile.ContactPlan.transfer
+#print axioms Erdos917.Profile.restored_restricted
+#print axioms Erdos917.Profile.ContactPlan.transfer_restored
+#print axioms Erdos917.Profile.clip_total
+#print axioms Erdos917.Profile.Ballots.clipped_total
+#print axioms Erdos917.Profile.ContactPlan.transfer_column

@@ -5835,3 +5835,7 @@ import Erdos917.ProfileAllContacts
 import Erdos917.ProfileSpineRoom
 import Erdos917.ProfileUniformCharge
 import Erdos917.ProfileMatchingCharge
+import Erdos917.ProfileClippedPlan
+import Erdos917.ProfileClippedTransfer
+import Erdos917.ProfileClippedTotal
+import Erdos917.ProfileTransferChoice

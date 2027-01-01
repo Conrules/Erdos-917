@@ -8561,3 +8561,17 @@ import Erdos917
 #print axioms Erdos917.Variation.refined_mass
 #print axioms Erdos917.Variation.refined_start
 #print axioms Erdos917.Variation.refined_large
+#print axioms Erdos917.Variation.quick_wide
+#print axioms Erdos917.Variation.quick_scale
+#print axioms Erdos917.Variation.quick_le
+#print axioms Erdos917.Variation.failed_sample
+#print axioms Erdos917.Variation.compact_selection
+#print axioms Erdos917.Variation.threshold_mono
+#print axioms Erdos917.Variation.sharp_log_volume
+#print axioms Erdos917.Variation.sharp_volume_ok
+#print axioms Erdos917.Variation.sharp_necessary
+#print axioms Erdos917.Variation.sharp_obstruction
+#print axioms Erdos917.Variation.table_of_corner
+#print axioms Erdos917.Variation.dense_table
+#print axioms Erdos917.Variation.DenseTable.necessary
+#print axioms Erdos917.Variation.sharp_edge

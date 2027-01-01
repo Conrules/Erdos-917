@@ -5780,3 +5780,9 @@ import Erdos917.VariationOverlap
 import Erdos917.VariationPure
 import Erdos917.VariationLedger
 import Erdos917.VariationRefined
+import Erdos917.VariationShort
+import Erdos917.VariationFailed
+import Erdos917.VariationCompact
+import Erdos917.VariationSharp
+import Erdos917.VariationTable
+import Erdos917.VariationFinite

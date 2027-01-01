@@ -723,6 +723,39 @@ $$
 
 The proof uses [the choice](Erdos917/ProfileRootWeight.lean) $v_x=\sqrt{1-f_x}$ and [a lower bound for the sum of requests](Erdos917/ProfileRootMass.lean). The rational inequality $c\le 77/200$ is also verified. This is a conditional estimate on finite sums.
 
+## Using only the rows with a consistent color order
+
+Suppose the degree and coloring hypotheses in `Profile.Probe` hold. Write $a=|A|$ and $d_X(p)=|N(p)\cap X|$. Assume `Profile.Anchors` on a subset $W\subseteq A$ of the rows, with the same columns $B,C$ and tolerance $r$. The following are estimates for points in the tested set $R$.
+
+* When $a\le |W|+|B|$ and $|C|\le|B|$, a point $p$ touching $A$ satisfies $d_B(p)+d_C(p)\le |B|$. The deficit $(a(1+q)-d_A(p)-d_B(p)-d_C(p))_+$ is at least $(a\beta-d_A(p))_+$. See [`Profile.Probe.oriented_total` and `Profile.Probe.oriented_price`](Erdos917/ProfileGoodPayment.lean).
+* Put $V_\rho=\{p\in R:d_B(p)>0,\ d_A(p)\ge a-\rho\}$. If $|W|\ge a\beta+\rho$, every point of $V_\rho$ avoids $C$ by [`Profile.Anchors.close_avoids`](Erdos917/ProfileGoodTriple.lean).
+* Let $p\in V_\rho$ be adjacent to $u\in R$. If $u$ touches $A$ and $|W|\ge 2a\beta+\rho$, then $d_B(u)\le aq$ by [`Profile.Anchors.neighbor_B`](Erdos917/ProfileGoodAdjacent.lean). If $u$ touches $B$, then $d_A(u)+|W|<a(1+2\beta)+\rho$ by [`Profile.Anchors.neighbor_A`](Erdos917/ProfileGoodOverlap.lean). Thus $V_\rho$ is [independent](Erdos917/ProfileGoodSeparate.lean) when $|W|\ge2a\beta+2\rho$.
+
+There is also a way to charge missing pairs on the selected rows. For $|Q|<aq$ and $M(A,C)\le(a-H)(aq-|Q|)$, [`Profile.restored_allowance`](Erdos917/ProfileGoodAverage.lean) gives $H\le |W|$ and $Haq+M(W,C)\le |W|aq$ for the specific set `restored`. Here $M$ counts missing pairs. This last arithmetic bound uses no coloring hypothesis.
+
+## Counting classes of columns separated by cuts
+
+In a bipartite graph on $X,Y$, write $N_y\subseteq X$ for the neighbors of $y$ and $M_y\subseteq N_y$ for the marks. Suppose each marked edge is a bridge in at least one witness rectangle $P_i\times Q_j$. A [cut](Erdos917/ColumnCut.lean) labels rows and columns by bits that agree across every edge of that rectangle except its target.
+
+Fix any $A_y\subseteq M_y$ of retained marks. For each rectangle, put two columns of $Q_j$ in the [same class](Erdos917/ColumnCutClass.lean) if their bits agree on every cut of the original rectangle. Let $c_{ij}$ count the classes containing a column $w$ with $A_w\cap P_i\ne\varnothing$. Set $T=\sum_y|M_y|$, $L=\sum_y|M_y\setminus A_y|$, and $B_x=\{y:x\in A_y\}$. Let $S_h$ count pairs $(x,y)$ with $y\in B_x$ and $y\in Q_j$ for some $j$ satisfying $|B_x\cap Q_j|\le h$.
+
+For integers $h\ge1$, [`ColumnElim.fragment_exact`](Erdos917/ColumnActual.lean) gives
+
+$$
+ hT\le h(L+S_h)+(h+1)\sum_{i,j}(c_{ij}-1)_+.
+$$
+
+One label per rectangle can be absorbed by the row terms in the [dimension argument](Erdos917/ColumnRowSpace.lean). A row with a retained position outside the selected targets needs no new dimension. Every other row containing a selected target accounts for at least $h+1$ targets.
+
+Now discard all marks lying in any $M_y\cap P_i$ of size $\le k$. If $c_{ij}>0$, then [`ColumnElim.cutClass_rows`](Erdos917/ColumnCutRows.lean) implies that $d_{ij}=|\bigcup_{w\in Q_j}(M_w\cap P_i)|$ is at least $1+kc_{ij}$. In a [split by a cut](Erdos917/ColumnCutSplit.lean), the two sets of rows overlap in at most the target row. If private selections from the two families have sizes at most $n_L,n_R$, [`ColumnElim.excess_count`](Erdos917/ColumnFragmentCost.lean) yields
+
+$$
+ khT\le 2kh\big((k+1)n_L|Y|+(h+1)n_R|X|\big)
+            +(h+1)\sum_{i,j}(d_{ij}-k-1)_+ .
+$$
+
+Applying these bounds to rule out a positive density of marks still requires control of the final sums.
+
 ## An outside color count for a four-clique
 
 This is a version of [Theorem R in Daniel Seijo's argument](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#5-an-inequality-at-a-k4-with-one-arbitrary-edge). The bound below has additive loss five. Only the three edges at the center must survive in the narrow subgraph.

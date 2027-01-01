@@ -960,6 +960,12 @@ For a target rectangle with the stated color and degree margins, a [selection of
 
 A [row criterion](Erdos917/ProfileRestore.lean) recovers both color restrictions from either missing degree. On a rectangle satisfying the required margins, a [scaled selection](Erdos917/ProfileScaledCut.lean) imposes [two degree tests](Erdos917/ProfileNarrowList.lean) on right witnesses. The guide gives [the hypotheses and list estimates](THEOREMS.md#two-degree-tests-for-one-list) and an alternative [product bound with square root weights](THEOREMS.md#square-root-weights-for-variable-requests).
 
+## Oriented rows and cuts of a rectangle
+
+The [degree estimates](Erdos917/ProfileGoodPayment.lean) use rows on which deletion colors have a consistent order. They also identify an [independent set](Erdos917/ProfileGoodSeparate.lean). See [the precise thresholds](THEOREMS.md#using-only-the-rows-with-a-consistent-color-order).
+
+In the separate problem of counting marked bridges, two columns can share a coordinate when they agree on every relevant cut. The [count after removing marks](Erdos917/ColumnActual.lean) and [row estimate](Erdos917/ColumnCutRows.lean) explain how such agreement limits the number of marks. See [the two bounds](THEOREMS.md#counting-classes-of-columns-separated-by-cuts).
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

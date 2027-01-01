@@ -8676,3 +8676,12 @@ import Erdos917
 #print axioms Erdos917.Profile.ShorePath.row_sum
 #print axioms Erdos917.Profile.ShorePath.length_cost
 #print axioms Erdos917.Profile.Probe.separate_contacts
+#print axioms Erdos917.Profile.cut_capacity
+#print axioms Erdos917.Profile.Parts.enclosed
+#print axioms Erdos917.Profile.Parts.split_cost
+#print axioms Erdos917.Profile.Joined.self
+#print axioms Erdos917.Profile.Joined.extend
+#print axioms Erdos917.Profile.Parts.joined_of_cost
+#print axioms Erdos917.Profile.Parts.joined
+#print axioms Erdos917.Profile.Probe.two_contacts
+#print axioms Erdos917.Profile.Probe.single_shore

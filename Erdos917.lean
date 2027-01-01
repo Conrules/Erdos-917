@@ -5814,3 +5814,5 @@ import Erdos917.ProfilePathDegrees
 import Erdos917.ProfilePathCount
 import Erdos917.ProfilePathShort
 import Erdos917.ProfilePathSeparation
+import Erdos917.ProfileTwoBlocks
+import Erdos917.ProfileShoreJoined

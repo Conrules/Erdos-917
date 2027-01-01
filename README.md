@@ -990,6 +990,10 @@ Under the [simultaneous deletion tests and degree assumptions](THEOREMS.md#separ
 
 The [same two sets](THEOREMS.md#one-choice-of-sets-for-all-deletions) work for every normalized deletion at a row in the largest part under a [weaker missing-pair hypothesis](Erdos917/ProfileCommonRange.lean). If one column accounts for a large loss on a small set of rows, [two estimates for weighted entries](THEOREMS.md#two-estimates-for-weighted-entries) explain how to use the resulting variance.
 
+## Which columns need a discount
+
+A [degree test](Erdos917/ProfileColumnVacancy.lean) gives full color restrictions on many columns. The [joint count](THEOREMS.md#columns-that-require-a-discount) controls the other columns with the missing pairs between the two retained sets. A separate [path argument and payment estimate](THEOREMS.md#remaining-charges-on-a-second-list) bounds the part of a second witness list still to be paid for.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

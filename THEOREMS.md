@@ -952,6 +952,38 @@ $$
  L=((H-qm)(1-m)-HE+qV)_+ .
 $$
 
+## Columns that require a discount
+
+Use the notation of [the common set construction](#one-choice-of-sets-for-all-deletions) and let $B_0=B\setminus P$, $C_0=C\setminus Q$. For a normalized deletion at $xy$ with $x\in A,\ y\in B$, a vertex of $B$ with the shared principal color has at most $r$ common neighbors in $C$ with $y$. Its degree into $C$ exceeds $aq+r$. Thus [Profile.Parts.column_full](Erdos917/ProfileColumnVacancy.lean) gives both full color exclusions whenever $m_C(y)\le aq$.
+
+Write $D_B=\{y\in B_0:m_C(y)>aq\}$. If there is a split at $x$, the [joint cost](Erdos917/ProfileJointVacancy.lean) gives
+
+$$
+ |D_B|(aq-z)\le M(B_0,C_0)\le M(B,C)-M_0-p(\Delta_C-r)-z(\Delta_B-r).
+$$
+
+[Profile.Ballots.thin_total](Erdos917/ProfileThinRequest.lean) uses the full request outside $D_B$. For nonnegative column weights $\phi$ of total at most one, the [clipped loss](Erdos917/ProfileClipFilter.lean) is at most $(\max_w L_w)\sum_{y\in D_B}\phi_y$. The [bridge certificates](Erdos917/ProfileThinMark.lean) use a [single bound on the payments](Erdos917/ProfileThinBound.lean).
+
+An outside vertex $h$ with a contact in $A$ and $d_B(h)+d_C(h)>2aq$ cannot see both ends of an edge between $B$ and $C$ under the [fixed point tests](Erdos917/ProfileNoTriangle.lean). Consequently [Profile.Probe.inner_cost](Erdos917/ProfileInnerCost.lean) gives
+
+$$
+ M_0+M(B_0,C_0)+d_P(h)d_Q(h)\le M(B,C).
+$$
+
+If $h$ meets both retained parts, [Profile.Probe.kept_total](Erdos917/ProfileInnerCap.lean) also gives $d_A(h)+d_C(h)<a\theta$. The [payment for two retained contacts](Erdos917/ProfileInnerSingle.lean) uses a cutoff in the largest part determined by the preceding bound on the product.
+
+## Remaining charges on a second list
+
+If a vertex with degree $d$ into one part and missing degree $m$ into another has $q+m\le D+d,\ d\le q+\xi,\ 0\le D\le\rho<q$, then for $\rho>0,\ \xi\ge0$,
+
+$$
+ (1-D/\rho)m\le\frac{\xi+(\rho-\xi)_+^2/(4\rho)}{q+\xi}\,d.
+$$
+
+[Profile.residual_regular](Erdos917/ProfileResidualRatio.lean) provides a version with $m+\eta$ in the denominator, and [Profile.residual_test](Erdos917/ProfileResidualSum.lean) combines the remaining charge with a product bound.
+
+For the second family of targets suppose each $v\in U$ has a [path of length three](Erdos917/ProfileRelay.lean) ending at $v$ and starting in a set that avoids color 1 in Lean's numbering. Suppose the first three vertices miss at most $t,\ell,\gamma$ rows, respectively. Under the weighted tests with error $\delta$, the [total weighted number of reversals](Erdos917/ProfileRelayMass.lean) at vertices of $U$ is at most $|U|(t+\ell+\gamma+3\delta)$. The [degree bound](Erdos917/ProfileRelayBlock.lean) rules out certain internal blockers. [Profile.relay_payment](Erdos917/ProfileRelayPayment.lean) gives a variable price and [Profile.Ballots.relay_total](Erdos917/ProfileRelayTotal.lean) sums it over the targets. The results here are finite inequalities under their stated hypotheses.
+
 ## An outside color count for a four-clique
 
 This is a version of [Theorem R in Daniel Seijo's argument](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#5-an-inequality-at-a-k4-with-one-arbitrary-edge). The bound below has additive loss five. Only the three edges at the center must survive in the narrow subgraph.

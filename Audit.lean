@@ -8471,3 +8471,17 @@ import Erdos917
 #print axioms Erdos917.Profile.close_regularized
 #print axioms Erdos917.Profile.short_list_payment
 #print axioms Erdos917.Profile.short_list_product
+#print axioms Erdos917.Profile.Guard.oriented_impossible
+#print axioms Erdos917.Profile.Probe.oriented_total
+#print axioms Erdos917.Profile.Probe.oriented_price
+#print axioms Erdos917.Profile.Anchors.good_inter
+#print axioms Erdos917.Profile.Anchors.good_triple
+#print axioms Erdos917.Profile.Anchors.close_avoids
+#print axioms Erdos917.Profile.Anchors.neighbor_inter
+#print axioms Erdos917.Profile.Anchors.neighbor_B
+#print axioms Erdos917.Profile.Anchors.neighbor_rows
+#print axioms Erdos917.Profile.Anchors.neighbor_A
+#print axioms Erdos917.Profile.Anchors.close_nonadjacent
+#print axioms Erdos917.Profile.Anchors.close_independent
+#print axioms Erdos917.Profile.retained_mass
+#print axioms Erdos917.Profile.restored_allowance

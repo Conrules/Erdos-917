@@ -5752,3 +5752,9 @@ import Erdos917.ProfileRootProduct
 import Erdos917.ProfileNarrowList
 import Erdos917.ProfileNarrowBound
 import Erdos917.ProfileNarrowPrice
+import Erdos917.ProfileGoodPayment
+import Erdos917.ProfileGoodTriple
+import Erdos917.ProfileGoodAdjacent
+import Erdos917.ProfileGoodOverlap
+import Erdos917.ProfileGoodSeparate
+import Erdos917.ProfileGoodAverage

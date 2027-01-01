@@ -5850,3 +5850,8 @@ import Erdos917.ProfileChordAverage
 import Erdos917.ProfileChordProduct
 import Erdos917.ProfileEntryCap
 import Erdos917.ProfileEntryTail
+import Erdos917.ProfileCaptureVariance
+import Erdos917.ProfileCaptureRoot
+import Erdos917.ProfileCaptureMass
+import Erdos917.ProfileCaptureProduct
+import Erdos917.ProfileCaptureColumn

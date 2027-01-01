@@ -8796,3 +8796,15 @@ import Erdos917
 #print axioms Erdos917.Profile.bounded_entry_sum
 #print axioms Erdos917.Profile.EntryPrice.bounded_rows
 #print axioms Erdos917.Profile.EntryPrice.tail
+#print axioms Erdos917.Profile.Capture.variance_line
+#print axioms Erdos917.Profile.Capture.variance
+#print axioms Erdos917.Profile.root_line
+#print axioms Erdos917.Profile.Capture.root_lines
+#print axioms Erdos917.Profile.root_optimum
+#print axioms Erdos917.Profile.Capture.root_bound
+#print axioms Erdos917.Profile.variance_mass
+#print axioms Erdos917.Profile.Capture.mass
+#print axioms Erdos917.Profile.RootTest.concentrated
+#print axioms Erdos917.Profile.Parts.normalized_range
+#print axioms Erdos917.Profile.missed_sum
+#print axioms Erdos917.Profile.ContactPlan.capture

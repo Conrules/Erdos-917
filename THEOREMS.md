@@ -922,6 +922,36 @@ $$
 
 In particular, use $J=A\setminus J_w$. If $a^2q-M(A,B)-L_w\le (|J|-g)\tau$, then [Profile.RecoverCut.transfer](Erdos917/ProfileSplitFloor.lean) gives $|W_J|\ge g$ and $|W_J|aq-M(W_J,C)\ge gaq$. These are finite results for the specified core and contact plan.
 
+## One choice of sets for all deletions
+
+Retain the notation of [the rectangle count](#four-rectangles-for-one-split). Set $g=a(1-\theta)$, $t=a\theta$, $e=aq-r$ and suppose $2\theta\le1$. Under [the enlarged range](Erdos917/ProfileShiftedColor.lean)
+
+$$
+ 4M(B,C)<2(g+e)t-e^2,
+$$
+
+[Profile.Parts.uniform_sets](Erdos917/ProfileCommonColors.lean) supplies fixed $P,Q$ for every available normalized deletion at a row in $A$. Of the two principal colors, the one less frequent on $B$ is absent from $B\setminus P$ and the other is absent from $C\setminus Q$. In a tie the ordering can be chosen either way. The [common pair](Erdos917/ProfileCommonPair.lean) satisfies
+
+$$
+ pt\le M(B,C),\quad zg\le M(B,C),\quad M_0+e\min(p,z)\le M(B,C).
+$$
+
+Every exceptional vertex has at most $aq$ neighbors in the opposite retained part. Every retained vertex has more than $aq$. The [union calculation](Erdos917/ProfileReversalUnion.lean) keeps the two sets on the smaller side of both size thresholds when the row changes. [Profile.Parts.common_recovered](Erdos917/ProfileCommonRecover.lean) restores the full restrictions on the recovered rows.
+
+[Profile.Parts.range_closed and uniform_sets_316](Erdos917/ProfileCommonRange.lean) give two sufficient tests. The first allows $2M(B,C)\le gt$ including equality. The second uses $M(B,C)\le a^2q$, $200r\le aq$ and $q/\theta\le79/250$. The ratio concerns the core dimensions.
+
+## Two estimates for weighted entries
+
+The next estimates require hypotheses on the weights and entry prices. Use a probability distribution on rows, a fraction $0\le f\le1$ on each row and entry fractions between zero and $1-f$. The row contribution, with the allowed loss added back, must cover $(H-qf)(1-f)$. Write $HE$ for the allowance on average.
+
+* [Profile.EntryPrice.chord](Erdos917/ProfileChordProduct.lean) applies when the mean of $f$ is at most $m$, $0<m<1$, $k>0$, $(1+k)m\le k$, $q m\le H$ and $4kb\ge(1+k)^2$. Under its entry test, $L=((H-qm)\sqrt{1-m}-(1+k)HE)_+$ satisfies $\alpha L^2\le (bmX+z)(Y+L)$. The proof uses a [supporting line](Erdos917/ProfileChordTangent.lean). A [separate test](Erdos917/ProfileEntryTail.lean) bounds the mass of a set of rows on which $f$ is uniformly small.
+* [Profile.ContactPlan.capture](Erdos917/ProfileCaptureColumn.lean) takes $f=m_B(x)/(aq)$ under the uniform distribution on $A$. The selected set $J_w$ carries at least $L_w/(a^2q)$ of the total mass of $1-f$. Now let $m$ be the exact mean of $f$. Suppose $|J_w|/a\le j\le1/2$, $j>0$, $1-m\le D$, $jD\le\ell\le L_w/(a^2q)$ and $\ell<D$. Then [the variance](Erdos917/ProfileCaptureVariance.lean) is at least $V=(\ell-jD)^2/(j(1-j))$, and [the mean of the square root of $1-f$](Erdos917/ProfileCaptureRoot.lean) is at most $R=\sqrt{(1-j)(D-\ell)}+\sqrt{j\ell}$. Under its weight and loss hypotheses [Profile.RootTest.concentrated](Erdos917/ProfileCaptureProduct.lean) gives
+
+$$
+ \alpha L^2\le (\sqrt{4/27}\,X+z)(RY+L),\qquad
+ L=((H-qm)(1-m)-HE+qV)_+ .
+$$
+
 ## An outside color count for a four-clique
 
 This is a version of [Theorem R in Daniel Seijo's argument](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#5-an-inequality-at-a-k4-with-one-arbitrary-edge). The bound below has additive loss five. Only the three edges at the center must survive in the narrow subgraph.

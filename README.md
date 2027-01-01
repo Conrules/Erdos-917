@@ -986,6 +986,10 @@ Under the [simultaneous deletion tests and degree assumptions](THEOREMS.md#separ
 
 [Four disjoint rectangles](Erdos917/ProfileResidualCorners.lean) give an [extra cost for a split](THEOREMS.md#four-rectangles-for-one-split). The resulting threshold applies to all normalized deletions at a given row, including those with an outside endpoint. [One choice of column](THEOREMS.md#one-column-for-both-estimates) bounds a weighted loss on one part and the number of missing pairs on the other.
 
+## Common exceptional sets and weighted bounds
+
+The [same two sets](THEOREMS.md#one-choice-of-sets-for-all-deletions) work for every normalized deletion at a row in the largest part under a [weaker missing-pair hypothesis](Erdos917/ProfileCommonRange.lean). If one column accounts for a large loss on a small set of rows, [two estimates for weighted entries](THEOREMS.md#two-estimates-for-weighted-entries) explain how to use the resulting variance.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

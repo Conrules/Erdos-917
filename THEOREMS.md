@@ -940,6 +940,22 @@ Every exceptional vertex has at most $aq$ neighbors in the opposite retained par
 
 [Profile.Parts.range_closed and uniform_sets_316](Erdos917/ProfileCommonRange.lean) give two sufficient tests. The first allows $2M(B,C)\le gt$ including equality. The second uses $M(B,C)\le a^2q$, $200r\le aq$ and $q/\theta\le79/250$. The ratio concerns the core dimensions.
 
+## Opposite exclusions at all targets
+
+The [crossing argument](Erdos917/ProfileCrossing.lean) keeps separate estimates on two rectangles after taking a union. This allows $2M(B,C)<(g+\Omega)t$ with a common lower bound $\Omega$ on the sum of the two row margins after the traces have been removed. The default is $\Omega=aq-r$. The [row hypotheses](Erdos917/ProfileShiftedColor.lean) allow a larger value. [Profile.CommonPair.caps and kept_cost](Erdos917/ProfileCommonPair.lean) give
+
+$$
+ 2p\le g+\Omega,\qquad 2z\le t+\Omega,\qquad 2(p+z)\le g+t+\Omega,
+ \qquad M_0+\Omega\min(p,z)+M(B\setminus P,C\setminus Q)\le M(B,C).
+$$
+
+[Profile.Parts.uniform_sets_third](Erdos917/ProfileThird.lean) uses $M(B,C)\le a^2q$, $3q\le\theta$, $2\theta\le1$ and at least $a(1+q)+2r+\eta$ neighbors in $B\cup C$ at each row for some $\eta>0$. It gives both sets with $\Omega=aq+\eta$, the color restrictions on the retained columns, and the full color restrictions on the recovered rows. This is a selection theorem for a three-part core. It makes no assertion about a density of $1/3$.
+
+Put $X=B\setminus P$ and $Y=C\setminus Q$. [Profile.Parts.both_sides](Erdos917/ProfileTwoSides.lean) records the two opposite exclusions on $X,Y$ for every normalized deletion at a row of $A$, without restricting the other endpoint. The following tests use the fixed-vertex test hypotheses in [Profile.Probe](Erdos917/ProfileProbe.lean). Write $d_I$ for the number of neighbors of a retained point in $I$.
+
+* A contact in each of $A,X,Y$ gives $d_B+d_C\le2aq$ by [Profile.TwoSides.contact_total](Erdos917/ProfileTwoSides.lean). The [simultaneous payment](Erdos917/ProfileContactSum.lean) then covers all three positive parts at cutoffs $a\theta,aq,aq$ on $A,X,Y$ if $\theta+3q\le1$ and the stated degree test holds on $Y$.
+* With contacts in $A,Y$ and $d_B>aq$, [Profile.TwoSides.thin_neighbor](Erdos917/ProfileThinNeighbor.lean) gives a neighbor in $B$ with at most $r$ neighbors in $Y$. If $d_B+d_C>2aq$, then $d_B\le p$ and $d_Q+aq<z$. Consequently [Profile.TwoSides.single_bound](Erdos917/ProfileContactRoom.lean) gives $d_B+d_Q\le\max(2aq,aq+z,p+z-aq)$. The [one-sided payments](Erdos917/ProfileContactRoom.lean) use this estimate when the first charge is positive.
+
 ## Two estimates for weighted entries
 
 The next estimates require hypotheses on the weights and entry prices. Use a probability distribution on rows, a fraction $0\le f\le1$ on each row and entry fractions between zero and $1-f$. The row contribution, with the allowed loss added back, must cover $(H-qf)(1-f)$. Write $HE$ for the allowance on average.

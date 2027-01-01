@@ -994,6 +994,10 @@ The [same two sets](THEOREMS.md#one-choice-of-sets-for-all-deletions) work for e
 
 A [degree test](Erdos917/ProfileColumnVacancy.lean) gives full color restrictions on many columns. The [joint count](THEOREMS.md#columns-that-require-a-discount) controls the other columns with the missing pairs between the two retained sets. A separate [path argument and payment estimate](THEOREMS.md#remaining-charges-on-a-second-list) bounds the part of a second witness list still to be paid for.
 
+## The one-third condition for the common sets
+
+With a positive extra margin in the row degrees, [the selection theorem](Erdos917/ProfileThird.lean) now includes $q/\theta=1/3$ when there are at most $a^2q$ missing pairs between the two smaller parts. The [contact estimates](THEOREMS.md#opposite-exclusions-at-all-targets) explain how opposite color exclusions limit the cost of the three charges. The ratio concerns the dimensions of the core.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

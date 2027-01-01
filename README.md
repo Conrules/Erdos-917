@@ -982,6 +982,10 @@ Under a small induced matching bound and explicit hypotheses on a three-part cor
 
 Under the [simultaneous deletion tests and degree assumptions](THEOREMS.md#separating-single-contacts-in-a-three-part-core), a vertex with enough neighbors in the largest part [cannot touch both smaller parts](Erdos917/ProfileShoreJoined.lean) if the number of missing pairs between them is small enough.
 
+## Counting missing pairs in a split
+
+[Four disjoint rectangles](Erdos917/ProfileResidualCorners.lean) give an [extra cost for a split](THEOREMS.md#four-rectangles-for-one-split). The resulting threshold applies to all normalized deletions at a given row, including those with an outside endpoint. [One choice of column](THEOREMS.md#one-column-for-both-estimates) bounds a weighted loss on one part and the number of missing pairs on the other.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

@@ -874,6 +874,54 @@ If a retained vertex $p$ has $d_A(p)\ge a(1-q)$, then **no path in $G[T]$ joins 
 
 The proof permits a single neighbor in each part. On a shortest path with $m$ positions, each vertex of $T$ sees at most two positions. For each position, at most $r$ neighbors of $p$ in $A$ see every other position. A successful deletion test would force alternation with incompatible endpoint colors. Combining the two counts gives $2d_A(p)+(m-4)aq<2a$, which excludes $m\ge6$. For $m=2,4$, [Profile.Probe.endpoint_pair](Erdos917/ProfilePathShort.lean) supplies the stronger endpoint degree sum. The missing pair criterion follows by counting two disjoint empty rectangles in [Profile.Parts.split_cost](Erdos917/ProfileTwoBlocks.lean).
 
+## Four rectangles for one split
+
+Use [Profile.Parts](Erdos917/ProfileParts.lean) with $a=|A|$, $|B|=a(1+q-\theta)$, $|C|=a(q+\theta)$ and trace bound $r$. For $x\in A$ write $m_I(x)=|I|-d_I(x)$ and $\Delta_I=aq-m_I(x)$. Let $M(I,J)$ count the missing pairs between two sets. If $2M(B,C)<a^2\theta(1-\theta)$, [Profile.Parts.pools](Erdos917/ProfilePoolDegree.lean) supplies two fixed exceptional sets $P\subseteq B$, $Q\subseteq C$. Put $p=|P|$, $z=|Q|$, and
+
+$$
+ M_0=p(a\theta-z)+z(a(1-\theta)-p).
+$$
+
+Label the two principal colors at $x$ in a [normalized deletion](Erdos917/RegionDye.lean) by their order of frequency on $B$. If either reversed color class occurs on its part, [both](Erdos917/ProfileShadeLoad.lean) exceed their respective row margins. In this case [Profile.Pools.split_cost](Erdos917/ProfileSplitCost.lean) gives
+
+$$
+ M(B,C)\ge M_0+p(\Delta_C-r)+z(\Delta_B-r).
+$$
+
+In fact, if $U\subseteq P$ and $V\subseteq Q$ are the two reversed classes, count missing pairs on $U\times(C\setminus V)$, $(B\setminus U)\times V$, $(P\setminus U)\times(C\setminus Q)$ and $(B\setminus P)\times(Q\setminus V)$. The [rectangle inequality](Erdos917/ProfileResidualCorners.lean) allows the actual classes to be smaller than the exceptional sets.
+
+[Profile.Pools.recover_anchors](Erdos917/ProfileRecover.lean) gives the full color restrictions on rows where the displayed inequality fails or one of the original size tests succeeds. [Profile.Pools.split_all](Erdos917/ProfileSplitAll.lean) gives them on every row if $M(B,C)<M_0+\min(p,z)aq-pr$. These are assertions about each available normalized deletion. They also cover a second endpoint outside the core.
+
+## One column for both estimates
+
+A [contact plan](Erdos917/ProfileContactPlan.lean) for $P$ associates to each column $w$ a set $J_w\subseteq A$ and a nonnegative discount $d_w$ with $|J_w|+d_w\le p$. Define the [clipped loss](Erdos917/ProfileClippedPlan.lean) by
+
+$$
+ L_w=\sum_{x\in J_w}\min\{aq-m_B(x),d_w\}.
+$$
+
+For any nonempty column set, [Profile.ContactPlan.transfer_column](Erdos917/ProfileTransferChoice.lean) selects **one** column $w$ in that set such that, writing $j=|J_w|$,
+
+$$
+ L_w\le j(p-j),\qquad L_w+M(A,B)+M(A\setminus J_w,C)\le a^2q.
+$$
+
+The same $L_w$ bounds the [weighted loss](Erdos917/ProfileClippedTotal.lean) for every choice of target entries with weights dominated by nonnegative column weights of sum at most one. The column can be fixed before choosing those weights.
+
+For $0<\tau\le aq$, suppose either $\tau\le aq-z$ or
+
+$$
+ M(B,C)<M_0+p(aq-r)-(p-z)_+\tau.
+$$
+
+Write $W_J$ for the recovered rows in $J\subseteq A$. [Profile.RecoverCut.charge](Erdos917/ProfileSplitFloor.lean) gives
+
+$$
+ (|J|-|W_J|)\tau+M(W_J,C)\le M(J,C).
+$$
+
+In particular, use $J=A\setminus J_w$. If $a^2q-M(A,B)-L_w\le (|J|-g)\tau$, then [Profile.RecoverCut.transfer](Erdos917/ProfileSplitFloor.lean) gives $|W_J|\ge g$ and $|W_J|aq-M(W_J,C)\ge gaq$. These are finite results for the specified core and contact plan.
+
 ## An outside color count for a four-clique
 
 This is a version of [Theorem R in Daniel Seijo's argument](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#5-an-inequality-at-a-k4-with-one-arbitrary-edge). The bound below has additive loss five. Only the three edges at the center must survive in the narrow subgraph.

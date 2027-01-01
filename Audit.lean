@@ -8464,3 +8464,10 @@ import Erdos917
 #print axioms Erdos917.Profile.root_mass
 #print axioms Erdos917.Profile.root_total
 #print axioms Erdos917.Profile.RootTest.product
+#print axioms Erdos917.Profile.Subrect.narrow_witness
+#print axioms Erdos917.Profile.narrow_bound
+#print axioms Erdos917.Profile.close_missing
+#print axioms Erdos917.Profile.close_ratio
+#print axioms Erdos917.Profile.close_regularized
+#print axioms Erdos917.Profile.short_list_payment
+#print axioms Erdos917.Profile.short_list_product

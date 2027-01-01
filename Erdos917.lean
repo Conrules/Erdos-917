@@ -5749,3 +5749,6 @@ import Erdos917.ProfileScaledBound
 import Erdos917.ProfileRootWeight
 import Erdos917.ProfileRootMass
 import Erdos917.ProfileRootProduct
+import Erdos917.ProfileNarrowList
+import Erdos917.ProfileNarrowBound
+import Erdos917.ProfileNarrowPrice

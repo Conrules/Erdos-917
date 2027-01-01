@@ -5799,3 +5799,7 @@ import Erdos917.VariationCircuits
 import Erdos917.VariationSupport
 import Erdos917.VariationBookArcs
 import Erdos917.VariationClusters
+import Erdos917.ColumnDenseBare
+import Erdos917.ColumnAfter
+import Erdos917.ColumnCrowded
+import Erdos917.ColumnTwin

@@ -956,6 +956,10 @@ For a target rectangle with the stated color and degree margins, a [selection of
 
 [Pair and triangle estimates](Erdos917/BudgetContactUnion.lean) count missing vertices once even when several neighborhoods overlap. A [weighted test](Erdos917/BudgetThirdUnion.lean) allows a third vertex to vary at a matching link. The [guide](THEOREMS.md#counting-common-rows-at-a-matched-edge) also describes the [common nonneighbor bounds](Erdos917/BudgetRowPair.lean) at each row of the intersection.
 
+## Testing rows and witness lists
+
+A [row criterion](Erdos917/ProfileRestore.lean) recovers both color restrictions from either missing degree. On a rectangle satisfying the required margins, a [scaled selection](Erdos917/ProfileScaledCut.lean) imposes [two degree tests](Erdos917/ProfileNarrowList.lean) on right witnesses. The guide gives [the hypotheses and list estimates](THEOREMS.md#two-degree-tests-for-one-list) and an alternative [product bound with square root weights](THEOREMS.md#square-root-weights-for-variable-requests).
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

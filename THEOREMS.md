@@ -678,6 +678,51 @@ Then [`Profile.WeightedRowTest.product`](Erdos917/ProfileRowOpt.lean) gives
 $\alpha L^2\le(bmqX+z)(Y+L)$.
 The proof uses the [truncated affine weights](Erdos917/ProfileRowSlope.lean) $v_x=(1+k-kt_x/m)_+$ and [their average](Erdos917/ProfileRowAverage.lean). At $k=1$ and $X+Y\le B$, [`Profile.WeightedRowTest.expense`](Erdos917/ProfileRowEntry.lean) gives $4\alpha L^2\le mq(B+L)^2+4z(B+L)$. The hypotheses of the real test still have to be justified in each graph application.
 
+## Recovering both color restrictions from one row
+
+In the setting of [the two fixed subsets](Erdos917/ProfileOpenPool.lean), let $a=|A|$, let $m_I(x)$ count the nonneighbors of $x$ in $I$, and put $\Delta_I(x)=aq-m_I(x)$. Write $P,Q$ for the exceptional subsets of $B,C$. At a normalized deletion $xy$ with $x\in A$, the other endpoint $y$ may lie outside the three parts.
+
+* [`Profile.Pools.open_dichotomy`](Erdos917/ProfileOpenPool.lean) excludes opposite principal colors on $B\setminus P$ and $C\setminus Q$.
+* [`Profile.Pools.full`](Erdos917/ProfileRestore.lean) extends the exclusions to all of $B,C$ if $|P|\le\Delta_B(x)$ **or** $|Q|\le\Delta_C(x)$. A [single point with the opposite orientation](Erdos917/ProfileShadeLoad.lean) would require too many points of the other color on the other side.
+* [`Profile.Parts.restores_small`](Erdos917/ProfileFullShade.lean) gives this condition on every row when $|P|+|Q|\le aq+r$, where $r$ is the allowed number of exceptions to a principal color pair. [`Profile.restored_cost`](Erdos917/ProfileRestoreCount.lean) bounds the missing pairs on rows satisfying the criterion.
+* [`Profile.Pools.both_caps`](Erdos917/ProfileSharpContact.lean) gives $d_A(u)\le r+\min(m_A(y),m_A(z))$ under its fixed point tests when $u$ touches accepted points $y,z$ on opposite sides.
+
+## Two degree tests for one list
+
+Use the sets $K_w(J)$ from the earlier selection of exceptional rows. For $s>1$ choose $J_w$ maximizing $s|K_w(J)|-|J|$. The [scaled selection](Erdos917/ProfileScaledCut.lean) gives $|J_w|\le s|U|$ and $s d_{U\setminus K_w}(j)\le m_A(j)$ for each retained neighbor $j$ of $w$, where $K_w=K_w(J_w)$. Discard targets in $J_w$ and targets with more than $\varepsilon$ remaining reversals. With the column weights and fixed point tests in [`Profile.Ballots.useful`](Erdos917/ProfileScaledLoss.lean), the lost weight is at most
+
+$$
+ s|U|+\frac{|U|}{\varepsilon}\left(|A|\eta+\frac{2\delta}{\eta}\right).
+$$
+
+Suppose $m_B(x)+\varepsilon\le g$ at the surviving targets and $sr+\rho\le(s-1)\xi$. The [degree test](Erdos917/ProfileScaledMark.lean) and [restoration inequality](Erdos917/ProfileScaledPlan.lean) have two consequences for a right witness $j$.
+
+1. Its degree into $B\setminus U$ is at most $g+r$.
+2. If it is retained and $d_A(j)+d_B(j)\ge |A|+g-\rho$, then $d_B(j)\le g+\xi$.
+
+[`Profile.Subrect.narrow_witness`](Erdos917/ProfileNarrowList.lean) uses both restrictions in choosing a list. [`Profile.narrow_bound`](Erdos917/ProfileNarrowBound.lean) applies the finite two-price estimate with this list, given the bridge, private set and weight hypotheses. [`Profile.scaled_bound`](Erdos917/ProfileScaledBound.lean) uses the second test alone.
+
+For a separate real estimate let $J\le N+L$, $L\le Z(p+R)$ and $\rho N+\kappa R\le D-X$. If $q\le C\rho$ and $qZ\le C\kappa$, then [`Profile.short_list_payment`](Erdos917/ProfileNarrowPrice.lean) gives $qJ\le C(D-X)+qZp$ for $N,R,q,C\ge0$. With $X\ge0$, [`Profile.short_list_product`](Erdos917/ProfileNarrowPrice.lean) substitutes that bound into $tK^2\le qX(J+K)$. Applying this estimate requires a proof of the list and cost hypotheses.
+
+## Square root weights for variable requests
+
+Let the rows have a probability distribution and let $f_x\in[0,1]$ have mean $m$. For each entry $e$ in row $x$ take a request $a_e$ with $0\le a_e\le 1-f_x$. For nonnegative entry weights $\omega_e$ assume the rows satisfy $(H-q f_x)(1-f_x)\le g_x+H h_x$, $\mathbb E h_x\le E$ and $\mathbb E g_x\le\sum_e\omega_e a_e$. Write $c=\sqrt{4/27}$ and $L=((H-qm)(1-m)-HE)_+$.
+
+The test in [`Profile.RootTest.product`](Erdos917/ProfileRootProduct.lean) requires, for $0\le s\le1$ and $0\le v_x\le1$ with $v_x f_x\le c$,
+
+$$
+ \alpha\sum_e\omega_e v_{x(e)}(2s\sqrt{a_e}-s^2 a_e)
+ \le cX+z+\alpha s^2Y\,\mathbb E v_x .
+$$
+
+For nonnegative parameters $H,q,\alpha,X,Y,z$ this implies
+
+$$
+ \alpha L^2\le (cX+z)(\sqrt{1-m}\,Y+L).
+$$
+
+The proof uses [the choice](Erdos917/ProfileRootWeight.lean) $v_x=\sqrt{1-f_x}$ and [a lower bound for the sum of requests](Erdos917/ProfileRootMass.lean). The rational inequality $c\le 77/200$ is also verified. This is a conditional estimate on finite sums.
+
 ## An outside color count for a four-clique
 
 This is a version of [Theorem R in Daniel Seijo's argument](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#5-an-inequality-at-a-k4-with-one-arbitrary-edge). The bound below has additive loss five. Only the three edges at the center must survive in the narrow subgraph.

@@ -5827,3 +5827,11 @@ import Erdos917.ProfileSpineRows
 import Erdos917.ProfileSpineCharge
 import Erdos917.ProfileSpineTotals
 import Erdos917.ProfileSpineBound
+import Erdos917.ProfileWider
+import Erdos917.ProfileWideCores
+import Erdos917.ProfileSpineMargin
+import Erdos917.ProfileUnrestricted
+import Erdos917.ProfileAllContacts
+import Erdos917.ProfileSpineRoom
+import Erdos917.ProfileUniformCharge
+import Erdos917.ProfileMatchingCharge

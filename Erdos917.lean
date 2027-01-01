@@ -5887,3 +5887,7 @@ import Erdos917.ProfileInnerPayment
 import Erdos917.ProfileInnerSingle
 import Erdos917.ProfileCrossing
 import Erdos917.ProfileThird
+import Erdos917.ProfileTwoSides
+import Erdos917.ProfileThinNeighbor
+import Erdos917.ProfileContactRoom
+import Erdos917.ProfileContactSum

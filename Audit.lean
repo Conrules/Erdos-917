@@ -8916,3 +8916,14 @@ import Erdos917
 #print axioms Erdos917.Profile.Parts.window_third
 #print axioms Erdos917.Profile.Parts.joint_sets
 #print axioms Erdos917.Profile.Parts.uniform_sets_third
+#print axioms Erdos917.Profile.TwoSides.swap
+#print axioms Erdos917.Profile.Parts.both_sides
+#print axioms Erdos917.Profile.TwoSides.contact_total
+#print axioms Erdos917.Profile.TwoSides.thin_neighbor
+#print axioms Erdos917.Profile.TwoSides.thin_cost
+#print axioms Erdos917.Profile.TwoSides.all_exceptional
+#print axioms Erdos917.Profile.TwoSides.single_bound
+#print axioms Erdos917.Profile.TwoSides.pay_one
+#print axioms Erdos917.Profile.TwoSides.pay_two
+#print axioms Erdos917.Profile.TwoSides.pay_accepted
+#print axioms Erdos917.Profile.TwoSides.pay_first

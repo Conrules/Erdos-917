@@ -5900,3 +5900,11 @@ import Erdos917.ProfilePassageLimit
 import Erdos917.ProfileHighContact
 import Erdos917.ProfileContactRowsHigh
 import Erdos917.ProfileSideTest
+import Erdos917.ProfileAcceptedPrice
+import Erdos917.ProfileSinglePrice
+import Erdos917.ProfileDualPrice
+import Erdos917.ProfileThirdSizes
+import Erdos917.ProfileThirdChoice
+import Erdos917.ProfileThirdSum
+import Erdos917.ProfileThirdUniform
+import Erdos917.ProfileThirdMatching

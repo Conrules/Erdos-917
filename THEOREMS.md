@@ -840,6 +840,14 @@ $$
 
 With $r=t$, [Variation.refined_large](Erdos917/VariationRefined.lean) recovers the independent set estimate with $t^2\log(1+t)\le40B$, in addition to the basic cost, size and exceptional triangle hypotheses.
 
+## Separating single contacts in a three-part core
+
+Let $a=|A|$ and $T=B\cup C$. In [Profile.Parts](Erdos917/ProfileParts.lean) the parts are independent, $|B|=a(1+q-\beta)$, $|C|=a(q+\beta)$ and each internal degree exceeds $a(1+q)+r$. Here $0<q\le\min(\beta,1-\beta)$. Take the deletion and retained set assumptions of [Profile.Probe](Erdos917/ProfileProbe.lean). Also assume [Profile.WideReady](Erdos917/ProfileManyTests.lean) with $kaq\ge2|T|$. For any set of up to $k$ retained vertices, at most $r^2$ targets across $A,T$ fail the simultaneous color test. [Profile.Parts.wide_ready](Erdos917/ProfileManyTests.lean) derives this from uniform bounds on exceptional edges and individual test failures.
+
+If a retained vertex $p$ has $d_A(p)\ge a(1-q)$, then **no path in $G[T]$ joins a neighbor of $p$ in $B$ to a neighbor of $p$ in $C$**. This is [Profile.Probe.separate_contacts](Erdos917/ProfilePathSeparation.lean). In particular, if the number of missing $B,C$ pairs is at most $a^2q$, [Profile.Probe.single_shore](Erdos917/ProfileShoreJoined.lean) forces one of the two neighborhoods to be empty.
+
+The proof permits a single neighbor in each part. On a shortest path with $m$ positions, each vertex of $T$ sees at most two positions. For each position, at most $r$ neighbors of $p$ in $A$ see every other position. A successful deletion test would force alternation with incompatible endpoint colors. Combining the two counts gives $2d_A(p)+(m-4)aq<2a$, which excludes $m\ge6$. For $m=2,4$, [Profile.Probe.endpoint_pair](Erdos917/ProfilePathShort.lean) supplies the stronger endpoint degree sum. The missing pair criterion follows by counting two disjoint empty rectangles in [Profile.Parts.split_cost](Erdos917/ProfileTwoBlocks.lean).
+
 ## An outside color count for a four-clique
 
 This is a version of [Theorem R in Daniel Seijo's argument](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#5-an-inequality-at-a-k4-with-one-arbitrary-edge). The bound below has additive loss five. Only the three edges at the center must survive in the narrow subgraph.

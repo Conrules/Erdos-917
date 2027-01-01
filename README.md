@@ -974,6 +974,10 @@ Write $m$ for the induced matching number after deleting $o(n)$ vertices. When $
 
 The [finite bound](Erdos917/VariationFinite.lean) uses the induced matching numbers before and after deleting a small set of vertices. A [two-set inequality](Erdos917/VariationTrade.lean) lowers the logarithmic threshold. See [the exact test and its hypotheses](THEOREMS.md#a-smaller-finite-threshold-for-matching-bounds).
 
+## Two contacts in a three-part core
+
+Under the [simultaneous deletion tests and degree assumptions](THEOREMS.md#separating-single-contacts-in-a-three-part-core), a vertex with enough neighbors in the largest part [cannot touch both smaller parts](Erdos917/ProfileShoreJoined.lean) if the number of missing pairs between them is small enough.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

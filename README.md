@@ -966,6 +966,10 @@ The [degree estimates](Erdos917/ProfileGoodPayment.lean) use rows on which delet
 
 In the separate problem of counting marked bridges, two columns can share a coordinate when they agree on every relevant cut. The [count after removing marks](Erdos917/ColumnActual.lean) and [row estimate](Erdos917/ColumnCutRows.lean) explain how such agreement limits the number of marks. See [the two bounds](THEOREMS.md#counting-classes-of-columns-separated-by-cuts).
 
+## Conflict patterns on both shores
+
+Write $m$ for the induced matching number after deleting $o(n)$ vertices. When $m^2=o(n\log n)$, a fixed positive excess over one quarter forces [large directed graphs of conflicts](Erdos917/ColumnTwinLimit.lean) on both shores of a single rectangle. See [the size bounds and the extra hypothesis needed for the upper bound](THEOREMS.md#a-forced-pattern-when-the-matching-number-squared-is-small).
+
 ## A smaller finite threshold for induced matchings
 
 The [finite bound](Erdos917/VariationFinite.lean) uses the induced matching numbers before and after deleting a small set of vertices. A [two-set inequality](Erdos917/VariationTrade.lean) lowers the logarithmic threshold. See [the exact test and its hypotheses](THEOREMS.md#a-smaller-finite-threshold-for-matching-bounds).

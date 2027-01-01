@@ -756,6 +756,47 @@ $$
 
 Applying these bounds to rule out a positive density of marks still requires control of the final sums.
 
+## A forced pattern when the matching number squared is small
+
+Let $G_n$ be six-chromatic and edge-critical for all sufficiently large $n$. Take a set $B_n$ of $o(n)$ vertices and a bound $\mu(G_n-B_n)\le m_n$, where $\mu$ denotes induced matching number. Suppose
+
+$$
+ m_n^2=o(n\log n).
+$$
+
+Fix $\varepsilon,\eta>0$, put $\delta=(\varepsilon/18)^3/6$ and $L=\max(1,3/\delta)$. [`ColumnElim.twin_limit`](Erdos917/ColumnTwinLimit.lean) gives the following conclusion for every sufficiently large $n$ for which $|E(G_n)|\ge(1/4+\varepsilon)n^2$.
+
+There are disjoint sets $X,Y$ outside $B_n$. Every edge between them has a bridge certificate. An edge $xy$ is eligible when it has such a certificate using two witnesses $p,q$ outside $B_n$. This means $p$ is adjacent to $x$, $q$ to $y$, and $xy$ is a bridge in the bipartite graph of $G_n$ between $X\cap N(p)$ and $Y\cap N(q)$. More than $\delta n^2$ edges are eligible.
+
+For more than $n/L$ centers $u\in Y$, there is a directed graph $D_u$ on $X$ with the following properties.
+
+* It has more than $2n^{3/2-\eta}$ arcs.
+* For every arc $(x,z)$, the ends are distinct and $xu,zu$ are eligible. Some $q\notin B_n$ satisfies $Y\cap N(x)\cap N(z)\cap N(q)=\{u\}$. This witness may depend on the arc.
+* For each arc $(x,z)$ there are at least $n^{1/2-\eta}$ choices of a third vertex $v$ with $(z,v),(v,x)\in D_u$.
+
+The assertion also holds with the shores exchanged, on the same rectangle. All neighborhoods and bridge tests use the original graph. The powers in the two size bounds use $\sqrt n$ and $\exp(\eta\log n)$ in Lean.
+
+The matching hypothesis alone gives a necessary structure. [`ColumnElim.upper_of_absent`](Erdos917/ColumnTwinLimit.lean) gives the eventual upper bound $(1/4+\varepsilon)n^2$ under the additional assumption that this pattern is eventually absent for some fixed $\eta>0$. The earlier [fourth power criterion](#the-fourth-power-condition-after-vertex-deletion) requires no such assumption.
+
+### Where the directed graphs come from
+
+In a table of $n$ rows and $n$ columns let $M$ be the private selection bound and let each pair of distinct rows have at most $K$ conflict columns. Take $K\ge\sqrt n$, $L\ge1$ and put
+
+$$
+ E=\exp\!\left((310+5\log L)(1+35840 L^2 MK/n)\right).
+$$
+
+Assume $EK\le n$. Within each column retain eligible rows with at most $LK$ conflicts there. Include a loop at every retained row for the first triangle count. In the last two table bounds only triples of distinct rows are used.
+
+| Lean theorem | Statement |
+| --- | --- |
+| [`Variation.conflict_column`](Erdos917/VariationConflict.lean) | With at least $2n^2/L$ eligible cells, some column has more than $16LnK^2/E$ ordered triangles including repeats. [The proof](Erdos917/VariationColumn.lean) counts the sampled indices of a triangle with just one charge. |
+| [`Variation.many_columns`](Erdos917/VariationMany.lean) | At density at least $3/L$, more than $n/L$ columns have over $10LnK^2/E$ ordered triangles on distinct rows. [Removing the repeated rows](Erdos917/VariationDistinct.lean) costs at most $6LKn$ per column. |
+| [`Variation.supports`](Erdos917/VariationClusters.lean) | In each of these columns, more than $2nK/E$ arcs can be retained with at least $K/E$ directed returns at every arc. [The choice](Erdos917/VariationSupport.lean) maximizes $E$ times the ordered triangle count minus $3K$ times the arc count. |
+| [`ColumnElim.after_excess`](Erdos917/ColumnAfter.lean) | A dense residual rectangle exists with both witnesses outside the deleted set. [Transposition](Erdos917/ColumnDenseBare.lean) preserves the count. |
+| [`ColumnElim.forced_centers`](Erdos917/ColumnTwin.lean) | The finite theorem applies the table bound twice, with $M=30m$ and $K\ge\max(\sqrt n,30m)$. The source gives the full deletion and size conditions. |
+| [`ColumnElim.SquareLog.scale`](Erdos917/ColumnSquareLog.lean) | Taking $K=\max(\sqrt n,30m_n)$ gives $EK\le n$ and $E\le n^\eta$ eventually under the second power assumption. |
+
 ## A smaller finite threshold for matching bounds
 
 Let $G$ be an $n$-vertex six-chromatic edge-critical graph. Fix $\varepsilon>0$ and put $\delta=(\varepsilon/18)^3/6$. Assume $\delta n>1$. Delete a vertex set $D$ of size at most $\delta n/2$ and write $m,k$ for upper bounds on the induced matching numbers of $G-D,G$, respectively. Choose $K\ge\max(30k,\sqrt n)$, $L\ge1$, $L\delta\ge4$. Define

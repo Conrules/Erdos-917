@@ -5772,3 +5772,11 @@ import Erdos917.ColumnCutSplit
 import Erdos917.ColumnCutRows
 import Erdos917.ColumnFragmentCost
 import Erdos917.ColumnActual
+import Erdos917.VariationBid
+import Erdos917.VariationBilinear
+import Erdos917.VariationTrade
+import Erdos917.VariationArms
+import Erdos917.VariationOverlap
+import Erdos917.VariationPure
+import Erdos917.VariationLedger
+import Erdos917.VariationRefined

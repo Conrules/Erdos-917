@@ -5758,3 +5758,17 @@ import Erdos917.ProfileGoodAdjacent
 import Erdos917.ProfileGoodOverlap
 import Erdos917.ProfileGoodSeparate
 import Erdos917.ProfileGoodAverage
+import Erdos917.ColumnRowMass
+import Erdos917.ColumnRowSpace
+import Erdos917.ColumnRowRank
+import Erdos917.ColumnRowCollect
+import Erdos917.ColumnRowLaw
+import Erdos917.ColumnActive
+import Erdos917.ColumnPalette
+import Erdos917.ColumnPaletteCost
+import Erdos917.ColumnCutClass
+import Erdos917.ColumnFragments
+import Erdos917.ColumnCutSplit
+import Erdos917.ColumnCutRows
+import Erdos917.ColumnFragmentCost
+import Erdos917.ColumnActual

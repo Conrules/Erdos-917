@@ -5816,3 +5816,14 @@ import Erdos917.ProfilePathShort
 import Erdos917.ProfilePathSeparation
 import Erdos917.ProfileTwoBlocks
 import Erdos917.ProfileShoreJoined
+import Erdos917.ProfileSpine
+import Erdos917.ProfileSpineStart
+import Erdos917.ProfileSpineVisits
+import Erdos917.ProfileTerminalChoice
+import Erdos917.ProfileSpineShore
+import Erdos917.ProfileSpineColumn
+import Erdos917.ProfileSpineColors
+import Erdos917.ProfileSpineRows
+import Erdos917.ProfileSpineCharge
+import Erdos917.ProfileSpineTotals
+import Erdos917.ProfileSpineBound

@@ -5855,3 +5855,14 @@ import Erdos917.ProfileCaptureRoot
 import Erdos917.ProfileCaptureMass
 import Erdos917.ProfileCaptureProduct
 import Erdos917.ProfileCaptureColumn
+import Erdos917.ProfileJointCost
+import Erdos917.ProfileVacantRemainder
+import Erdos917.ProfileReversal
+import Erdos917.ProfileReversalUnion
+import Erdos917.ProfileMaximalPair
+import Erdos917.ProfileOutsidePair
+import Erdos917.ProfileCommonPair
+import Erdos917.ProfileShiftedColor
+import Erdos917.ProfileCommonColors
+import Erdos917.ProfileCommonRecover
+import Erdos917.ProfileCommonRange

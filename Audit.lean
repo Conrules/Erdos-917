@@ -8637,3 +8637,13 @@ import Erdos917
 #print axioms Erdos917.ColumnElim.centers_mono
 #print axioms Erdos917.ColumnElim.DenseBare.twin
 #print axioms Erdos917.ColumnElim.forced_centers
+#print axioms Erdos917.ColumnElim.log_bound_sqrt
+#print axioms Erdos917.ColumnElim.exp_times_width
+#print axioms Erdos917.ColumnElim.allowance_pos
+#print axioms Erdos917.ColumnElim.linear_stage
+#print axioms Erdos917.ColumnElim.SquareLog.sublinear
+#print axioms Erdos917.ColumnElim.SquareLog.wide
+#print axioms Erdos917.ColumnElim.width_low
+#print axioms Erdos917.ColumnElim.SquareLog.scale
+#print axioms Erdos917.ColumnElim.twin_limit
+#print axioms Erdos917.ColumnElim.upper_of_absent

@@ -5803,3 +5803,6 @@ import Erdos917.ColumnDenseBare
 import Erdos917.ColumnAfter
 import Erdos917.ColumnCrowded
 import Erdos917.ColumnTwin
+import Erdos917.ColumnRootLog
+import Erdos917.ColumnSquareLog
+import Erdos917.ColumnTwinLimit

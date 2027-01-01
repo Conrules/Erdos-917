@@ -5844,3 +5844,9 @@ import Erdos917.ProfileSplitCost
 import Erdos917.ProfileRecover
 import Erdos917.ProfileSplitFloor
 import Erdos917.ProfileSplitAll
+import Erdos917.ProfileChordSlope
+import Erdos917.ProfileChordTangent
+import Erdos917.ProfileChordAverage
+import Erdos917.ProfileChordProduct
+import Erdos917.ProfileEntryCap
+import Erdos917.ProfileEntryTail

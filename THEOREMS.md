@@ -756,6 +756,49 @@ $$
 
 Applying these bounds to rule out a positive density of marks still requires control of the final sums.
 
+## A smaller finite threshold for matching bounds
+
+Let $G$ be an $n$-vertex six-chromatic edge-critical graph. Fix $\varepsilon>0$ and put $\delta=(\varepsilon/18)^3/6$. Assume $\delta n>1$. Delete a vertex set $D$ of size at most $\delta n/2$ and write $m,k$ for upper bounds on the induced matching numbers of $G-D,G$, respectively. Choose $K\ge\max(30k,\sqrt n)$, $L\ge1$, $L\delta\ge4$. Define
+
+$$
+F_L(u)=(310+5\log L)u+\frac{3}{40}u^2(1+\log u).
+$$
+
+[**Variation.sharp_edge**](Erdos917/VariationFinite.lean) proves
+
+$$
+ F_L\left(1+\frac{35840L^2(30m)K}{n}\right)\le\log(n/K)
+ \quad\Longrightarrow\quad |E(G)|<(1/4+\varepsilon)n^2.
+$$
+
+This improves the finite test with $(10000+5L)u^2(1+\log u)$. The order of growth for fixed $L$ is unchanged. The [table extraction](Erdos917/VariationTable.lean) holds independently of the displayed logarithmic condition.
+
+| Lean theorem | Role |
+| --- | --- |
+| [Variation.dense_table](Erdos917/VariationTable.lean) | An excess of edges forces disjoint shores with bridge certificates and at least $2n^2/L$ eligible cells. The residual private-set and opposite trace bounds are $30m$ and $30k$. |
+| [Variation.sharp_necessary](Erdos917/VariationSharp.lean) | For a general table with capacity $M$, at most $K$ conflict columns per pair of distinct rows and at least $2n^2/L$ eligible cells, $\log(n/K)<F_L(1+35840L^2MK/n)$. |
+| [Variation.compact_selection](Erdos917/VariationCompact.lean) | For $t\ge1$ sample indices, $4t^7 L^{5t}e^{3B}K\le n$ implies $tn\le35840L^2MK$. The [integer choice](Erdos917/VariationShort.lean) is $B=100t+\lfloor t^2\log(1+t)/40\rfloor+1$. |
+| [Variation.failed_sample](Erdos917/VariationFailed.lean) | Under the sample hypotheses, failure of the bound on $tn$ forces optimizing weights of total mass more than $tsa/28$ on the graph of copies, with $s$ common rows and $a=n/(256L^2Ks)$. |
+
+### The two weight changes
+
+For a charged graph use the price $1$ within classes and $1/t$ between classes. Let $P(X,Y)$ sum the prices of ordered edges from $X$ to $Y$, weighted by $w_xw_y$. At an optimum let $Z=\sum w_x$, and let $R_w,I_w$ count ordered triangles with multiple charges and triangles within a single class, respectively, weighted by $w_xw_yw_z$.
+
+For $r\ge1$ with $(1+r)w_x\le1$, increase weights by $rw$ on $X$ and remove the weights on $Y$. Compare with the opposite change divided by $r$. For disjoint sets [Variation.two_prices](Erdos917/VariationTrade.lean) gives
+
+$$
+2rP(X,Y)\le r^2P(X,X)+P(Y,Y)+
+ \frac rB\left(\log(1+r)w(X)+\log(1+1/r)w(Y)\right).
+$$
+
+[Variation.high_mass](Erdos917/VariationOverlap.lean) applies this to the incoming neighbors of a pivot that have enough weight in a chosen part of its class. Summing over pivots gives [Variation.needed_triangles](Erdos917/VariationLedger.lean),
+
+$$
+(90r-t^2r\log(1+r)/B-t/B)Z\le(2r+tr^2)R_w+t I_w.
+$$
+
+With $r=t$, [Variation.refined_large](Erdos917/VariationRefined.lean) recovers the independent set estimate with $t^2\log(1+t)\le40B$, in addition to the basic cost, size and exceptional triangle hypotheses.
+
 ## An outside color count for a four-clique
 
 This is a version of [Theorem R in Daniel Seijo's argument](https://github.com/palmentropyc/erdos-917-c/blob/eb0a75e96b09997c2720422cadaa88c180f680ef/PROOF.md#5-an-inequality-at-a-k4-with-one-arbitrary-edge). The bound below has additive loss five. Only the three edges at the center must survive in the narrow subgraph.

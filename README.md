@@ -966,6 +966,10 @@ The [degree estimates](Erdos917/ProfileGoodPayment.lean) use rows on which delet
 
 In the separate problem of counting marked bridges, two columns can share a coordinate when they agree on every relevant cut. The [count after removing marks](Erdos917/ColumnActual.lean) and [row estimate](Erdos917/ColumnCutRows.lean) explain how such agreement limits the number of marks. See [the two bounds](THEOREMS.md#counting-classes-of-columns-separated-by-cuts).
 
+## A smaller finite threshold for induced matchings
+
+The [finite bound](Erdos917/VariationFinite.lean) uses the induced matching numbers before and after deleting a small set of vertices. A [two-set inequality](Erdos917/VariationTrade.lean) lowers the logarithmic threshold. See [the exact test and its hypotheses](THEOREMS.md#a-smaller-finite-threshold-for-matching-bounds).
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

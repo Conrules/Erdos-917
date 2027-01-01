@@ -5806,3 +5806,11 @@ import Erdos917.ColumnTwin
 import Erdos917.ColumnRootLog
 import Erdos917.ColumnSquareLog
 import Erdos917.ColumnTwinLimit
+import Erdos917.ProfileGeodesic
+import Erdos917.ProfileManyTests
+import Erdos917.ProfileAlternating
+import Erdos917.ProfilePathRows
+import Erdos917.ProfilePathDegrees
+import Erdos917.ProfilePathCount
+import Erdos917.ProfilePathShort
+import Erdos917.ProfilePathSeparation

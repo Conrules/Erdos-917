@@ -5881,3 +5881,7 @@ import Erdos917.ProfileColumnSubrect
 import Erdos917.ProfileThinCert
 import Erdos917.ProfileThinBound
 import Erdos917.ProfileThinMark
+import Erdos917.ProfileInnerCost
+import Erdos917.ProfileInnerCap
+import Erdos917.ProfileInnerPayment
+import Erdos917.ProfileInnerSingle

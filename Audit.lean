@@ -8885,3 +8885,16 @@ import Erdos917
 #print axioms Erdos917.Profile.ThinCert.charges
 #print axioms Erdos917.Profile.thin_bound
 #print axioms Erdos917.Profile.Ballots.thin_mark
+#print axioms Erdos917.Profile.SparsePair.inner_cost
+#print axioms Erdos917.Profile.Probe.contacts_inner
+#print axioms Erdos917.Profile.Probe.inner_cost
+#print axioms Erdos917.Profile.contacts_sum
+#print axioms Erdos917.Profile.Probe.inner_sum
+#print axioms Erdos917.Profile.Probe.kept_contact
+#print axioms Erdos917.Profile.Probe.kept_small
+#print axioms Erdos917.Profile.Probe.kept_total
+#print axioms Erdos917.Profile.Probe.inner_allowance
+#print axioms Erdos917.Profile.hits_partition
+#print axioms Erdos917.Profile.Probe.kept_payment
+#print axioms Erdos917.Profile.Probe.kept_mixed
+#print axioms Erdos917.Profile.Probe.kept_at_rate

@@ -5786,3 +5786,9 @@ import Erdos917.VariationCompact
 import Erdos917.VariationSharp
 import Erdos917.VariationTable
 import Erdos917.VariationFinite
+import Erdos917.VariationLinks
+import Erdos917.VariationFibers
+import Erdos917.VariationColumn
+import Erdos917.VariationLinear
+import Erdos917.VariationScarce
+import Erdos917.VariationConflict

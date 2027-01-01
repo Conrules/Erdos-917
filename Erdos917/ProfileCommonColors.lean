@@ -25,8 +25,8 @@ abbrev CommonSets (G : SimpleGraph V) (A B C : Finset V)
     (q θ : ℝ) (r : ℕ) (P Q : Finset V) :=
   CommonPair G B C (A.card*q) (A.card*q-r) (A.card*(1-θ)) (A.card*θ) P Q
 
-theorem Parts.common_classes (s : Parts G A B C O q θ r) (ax : x ∈ A)
-    (range : SplitRange G A B C q θ r) (sets : CommonSets G A B C q θ r P Q)
+theorem Parts.window_groups (s : Parts G A B C O q θ r) (ax : x ∈ A)
+    (range : ShiftWindow G A B C q θ r Ω) (sets : CommonPair G B C (A.card*q) Ω (A.card*(1-θ)) (A.card*θ) P Q)
     (c : Dye G x y r f) (pair : Tints G x f r {i,j})
     (di : i ≠ 4) (dj : j ≠ 4) (ij : i ≠ j)
     (order : (group B f j).card ≤ (group B f i).card) :
@@ -39,9 +39,9 @@ theorem Parts.common_classes (s : Parts G A B C O q θ r) (ax : x ∈ A)
   · exact empty (s.clear_one ax c pair di dj le)
   rcases le_or_gt ((group C f i).card:ℝ) (rowGap G A C x q) with le|hiC
   · exact empty (s.flip.clear_one ax c (tints_exchange pair) dj di le).symm
-  obtain ⟨lo,hi,sub⟩ := s.shift_bounds ax
+  obtain ⟨lo,hi,sub⟩ := range.row x ax
   have v := s.open_view ax c
-  obtain ⟨a,b⟩ := s.shifted_classes ax range c pair di dj ij order rfl
+  obtain ⟨a,b⟩ := s.window_classes ax range c pair di dj ij order rfl
   refine sets.includeAll _ _ (rowGap G A B x q-r)
     ⟨group_sub,group_sub,lo,hi,?_,v.shade_sparse pair di,?_,?_,a,b⟩
   · intro z zm
@@ -51,8 +51,8 @@ theorem Parts.common_classes (s : Parts G A B C O q θ r) (ax : x ∈ A)
   · linarith only [hiB,Nat.cast_nonneg (α := ℝ) r]
   · linarith only [hiC,sub,Nat.cast_nonneg (α := ℝ) r]
 
-theorem Parts.common_dichotomy (s : Parts G A B C O q θ r)
-    (range : SplitRange G A B C q θ r) (sets : CommonSets G A B C q θ r P Q)
+theorem Parts.window_choice (s : Parts G A B C O q θ r)
+    (range : ShiftWindow G A B C q θ r Ω) (sets : CommonPair G B C (A.card*q) Ω (A.card*(1-θ)) (A.card*θ) P Q)
     (ax : x ∈ A) (c : Dye G x y r f) :
     ((∀ v ∈ B \ P, f v ≠ 2) ∧ ∀ w ∈ C \ Q, f w ≠ 1) ∨
     ((∀ v ∈ B \ P, f v ≠ 1) ∧ ∀ w ∈ C \ Q, f w ≠ 2) := by
@@ -61,30 +61,50 @@ theorem Parts.common_dichotomy (s : Parts G A B C O q θ r)
     intro z hz e
     exact (mem_sdiff.mp hz).2 (sub (group_eq.mpr ⟨(mem_sdiff.mp hz).1,e⟩))
   rcases le_total (group B f 2).card (group B f 1).card with less|more
-  · obtain ⟨a,b⟩ := s.common_classes ax range sets c c.left
+  · obtain ⟨a,b⟩ := s.window_groups ax range sets c c.left
       (by decide) (by decide) (by decide) less
     exact .inl ⟨avoid a,avoid b⟩
-  · obtain ⟨a,b⟩ := s.common_classes ax range sets c (tints_exchange c.left)
+  · obtain ⟨a,b⟩ := s.window_groups ax range sets c (tints_exchange c.left)
       (by decide) (by decide) (by decide) more
     exact .inr ⟨avoid a,avoid b⟩
 
-theorem Parts.uniform_sets (s : Parts G A B C O q θ r)
-    (range : SplitRange G A B C q θ r) :
-    ∃ P Q, CommonSets G A B C q θ r P Q ∧ Anchors G A (B \ P) (C \ Q) r := by
-  obtain ⟨P,Q,h⟩ := s.common_pair range
+theorem Parts.window_sets (s : Parts G A B C O q θ r)
+    (range : ShiftWindow G A B C q θ r Ω) :
+    ∃ P Q, CommonPair G B C (A.card*q) Ω (A.card*(1-θ)) (A.card*θ) P Q ∧ Anchors G A (B \ P) (C \ Q) r := by
+  obtain ⟨P,Q,h⟩ := s.common_pair range.cut
   refine ⟨P,Q,h,?_,?_,?_⟩
-  · exact fun ax _ c => s.common_dichotomy range h ax c
+  · exact fun ax _ c => s.window_choice range h ax c
   · intro x y f ax yb c
     have v := s.spoke_view ax c (by
       linarith only [s.BA_degree (mem_sdiff.mp yb).1,Nat.cast_nonneg (α := ℝ) r])
     obtain ⟨z,zc,e⟩ := v.sees_third (show C \ Q ⊆ C from sdiff_subset)
       (by linarith only [h.outsideB y yb,s.margin_q,Nat.cast_nonneg (α := ℝ) r])
-    exact (s.common_dichotomy range h ax c).resolve_right fun w => w.2 z zc e
+    exact (s.window_choice range h ax c).resolve_right fun w => w.2 z zc e
   · intro x y f ax yc c
     have v := s.flip.spoke_view ax c (by
       linarith only [s.flip.BA_degree (mem_sdiff.mp yc).1,Nat.cast_nonneg (α := ℝ) r])
     obtain ⟨z,zb,e⟩ := v.sees_third (show B \ P ⊆ B from sdiff_subset)
       (by linarith only [h.outsideC y yc,s.margin_q,Nat.cast_nonneg (α := ℝ) r])
-    exact (s.common_dichotomy range h ax c).resolve_left fun w => w.1 z zb e
+    exact (s.window_choice range h ax c).resolve_left fun w => w.1 z zb e
+
+theorem Parts.common_classes (s : Parts G A B C O q θ r) (ax : x ∈ A)
+    (range : SplitRange G A B C q θ r) (sets : CommonSets G A B C q θ r P Q)
+    (c : Dye G x y r f) (pair : Tints G x f r {i,j})
+    (di : i ≠ 4) (dj : j ≠ 4) (ij : i ≠ j)
+    (order : (group B f j).card ≤ (group B f i).card) :
+    group B f j ⊆ P ∧ group C f i ⊆ Q :=
+  s.window_groups ax (s.standard_window range) sets c pair di dj ij order
+
+theorem Parts.common_dichotomy (s : Parts G A B C O q θ r)
+    (range : SplitRange G A B C q θ r) (sets : CommonSets G A B C q θ r P Q)
+    (ax : x ∈ A) (c : Dye G x y r f) :
+    ((∀ v ∈ B \ P, f v ≠ 2) ∧ ∀ w ∈ C \ Q, f w ≠ 1) ∨
+    ((∀ v ∈ B \ P, f v ≠ 1) ∧ ∀ w ∈ C \ Q, f w ≠ 2) :=
+  s.window_choice (s.standard_window range) sets ax c
+
+theorem Parts.uniform_sets (s : Parts G A B C O q θ r)
+    (range : SplitRange G A B C q θ r) :
+    ∃ P Q, CommonSets G A B C q θ r P Q ∧ Anchors G A (B \ P) (C \ Q) r :=
+  s.window_sets (s.standard_window range)
 
 end Erdos917.Profile

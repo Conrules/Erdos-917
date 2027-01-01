@@ -47,7 +47,7 @@ structure CutRange (G : SimpleGraph V) (B C : Finset V) (τ Ω g t : ℝ) : Prop
   side : (B.card:ℝ) = τ+g
   other : (C.card:ℝ) = τ+t
   order : t ≤ g
-  few : 4*vacancies G B C < 2*(g+Ω)*t-Ω^2
+  few : 2*vacancies G B C < (g+Ω)*t
 
 theorem Reversal.sparse (s : Reversal G B C τ Ω δ X Y) : SparsePair G B C τ X Y := by
   exact ⟨s.left,s.right,fun x m => (s.fromX x m).trans
@@ -68,7 +68,7 @@ theorem SparsePair.union (s : SparsePair G B C τ P Q) (d : SparsePair G B C τ 
 
 theorem CutRange.gap (c : CutRange G B C τ Ω g t) (lo : 0 ≤ δ) (hi : δ ≤ Ω) :
     2*vacancies G B C < (g+δ)*(t+Ω-δ) := by
-  linarith only [shifted_product c.order lo hi,c.few,sq_nonneg Ω]
+  linarith only [shifted_product c.order lo hi,c.few]
 
 theorem Reversal.reserve (d : Reversal G B C τ Ω δ X Y) (c : CutRange G B C τ Ω g t)
     (s : SparsePair G B C τ P Q) (xp : X ⊆ P) (yq : Y ⊆ Q) :

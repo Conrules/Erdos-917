@@ -44,35 +44,47 @@ theorem SparsePair.recover (h : SparsePair G B C (A.card*q) P Q)
   unfold splitCost at few
   linarith only [d,few]
 
-theorem Parts.common_full (s : Parts G A B C O q θ r)
-    (range : SplitRange G A B C q θ r) (h : CommonSets G A B C q θ r P Q)
+theorem Parts.window_full (s : Parts G A B C O q θ r)
+    (range : ShiftWindow G A B C q θ r Ω) (h : CommonPair G B C (A.card*q) Ω (A.card*(1-θ)) (A.card*θ) P Q)
     (ax : x ∈ A) (good : Recover G A B C P Q q θ r x) (c : Dye G x y r f) :
     ((∀ v ∈ B, f v ≠ 2) ∧ ∀ w ∈ C, f w ≠ 1) ∨
     ((∀ v ∈ B, f v ≠ 1) ∧ ∀ w ∈ C, f w ≠ 2) := by
   rcases le_total (group B f 2).card (group B f 1).card with less|more
-  · obtain ⟨a,b⟩ := s.common_classes ax range h c c.left (by decide) (by decide) (by decide) less
+  · obtain ⟨a,b⟩ := s.window_groups ax range h c c.left (by decide) (by decide) (by decide) less
     exact .inl (h.sparse.recover s ax good c c.left (by decide) (by decide) a b)
-  · obtain ⟨a,b⟩ := s.common_classes ax range h c (tints_exchange c.left)
+  · obtain ⟨a,b⟩ := s.window_groups ax range h c (tints_exchange c.left)
       (by decide) (by decide) (by decide) more
     exact .inr (h.sparse.recover s ax good c (tints_exchange c.left) (by decide) (by decide) a b)
 
-theorem Parts.common_recovered (s : Parts G A B C O q θ r)
-    (range : SplitRange G A B C q θ r) (h : CommonSets G A B C q θ r P Q) :
+theorem Parts.window_recovered (s : Parts G A B C O q θ r)
+    (range : ShiftWindow G A B C q θ r Ω) (h : CommonPair G B C (A.card*q) Ω (A.card*(1-θ)) (A.card*θ) P Q) :
     Anchors G (recovered G A B C P Q q θ r) B C r := by
-  refine ⟨fun ax _ c => s.common_full range h (recovered_iff.mp ax).1 (recovered_iff.mp ax).2 c,?_,?_⟩
+  refine ⟨fun ax _ c => s.window_full range h (recovered_iff.mp ax).1 (recovered_iff.mp ax).2 c,?_,?_⟩
   · intro x y f xm yb c
     obtain ⟨ax,good⟩ := recovered_iff.mp xm
     have v := s.spoke_view ax c (by
       linarith only [s.BA_degree yb,Nat.cast_nonneg (α := ℝ) r])
     obtain ⟨z,zc,e⟩ := v.sees_third (Subset.refl C) (by
       linarith only [s.BC_degree yb,s.margin_q,Nat.cast_nonneg (α := ℝ) r])
-    exact (s.common_full range h ax good c).resolve_right fun w => w.2 z zc e
+    exact (s.window_full range h ax good c).resolve_right fun w => w.2 z zc e
   · intro x y f xm yc c
     obtain ⟨ax,good⟩ := recovered_iff.mp xm
     have v := s.flip.spoke_view ax c (by
       linarith only [s.flip.BA_degree yc,Nat.cast_nonneg (α := ℝ) r])
     obtain ⟨z,zb,e⟩ := v.sees_third (Subset.refl B) (by
       linarith only [s.flip.BC_degree yc,s.margin_q,Nat.cast_nonneg (α := ℝ) r])
-    exact (s.common_full range h ax good c).resolve_left fun w => w.1 z zb e
+    exact (s.window_full range h ax good c).resolve_left fun w => w.1 z zb e
+
+theorem Parts.common_full (s : Parts G A B C O q θ r)
+    (range : SplitRange G A B C q θ r) (h : CommonSets G A B C q θ r P Q)
+    (ax : x ∈ A) (good : Recover G A B C P Q q θ r x) (c : Dye G x y r f) :
+    ((∀ v ∈ B, f v ≠ 2) ∧ ∀ w ∈ C, f w ≠ 1) ∨
+    ((∀ v ∈ B, f v ≠ 1) ∧ ∀ w ∈ C, f w ≠ 2) :=
+  s.window_full (s.standard_window range) h ax good c
+
+theorem Parts.common_recovered (s : Parts G A B C O q θ r)
+    (range : SplitRange G A B C q θ r) (h : CommonSets G A B C q θ r P Q) :
+    Anchors G (recovered G A B C P Q q θ r) B C r :=
+  s.window_recovered (s.standard_window range) h
 
 end Erdos917.Profile

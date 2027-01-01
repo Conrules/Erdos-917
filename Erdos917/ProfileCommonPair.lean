@@ -29,6 +29,28 @@ structure CommonPair (G : SimpleGraph V) (B C : Finset V) (τ Ω g t : ℝ)
   first : P.card*t ≤ vacancies G B C
   second : Q.card*g ≤ vacancies G B C
   both : P.card*(t-Q.card)+Q.card*(g-P.card)+min (P.card:ℝ) Q.card*Ω ≤ vacancies G B C
+  seed : (P = ∅ ∧ Q = ∅) ∨
+    ∃ δ X Y, Reversal G B C τ Ω δ X Y ∧ SmallPair G B C τ Ω g t δ X Y P Q
+
+theorem CommonPair.caps (s : CommonPair G B C τ Ω g t P Q)
+    (gp : 0 ≤ g) (tp : 0 ≤ t) (op : 0 ≤ Ω) :
+    2*(P.card:ℝ) ≤ g+Ω ∧ 2*(Q.card:ℝ) ≤ t+Ω ∧
+      2*((P.card:ℝ)+Q.card) ≤ g+t+Ω := by
+  rcases s.seed with ⟨rfl,rfl⟩ | ⟨δ,X,Y,h,m⟩
+  · simp only [card_empty,Nat.cast_zero]
+    exact ⟨by linarith only [gp,op],by linarith only [tp,op],by linarith only [gp,tp,op]⟩
+  · exact ⟨by linarith only [m.sizeP,h.high],by linarith only [m.sizeQ,h.low],
+      by linarith only [m.sizeP,m.sizeQ]⟩
+
+theorem CommonPair.kept_cost (s : CommonPair G B C τ Ω g t P Q) (c : CutRange G B C τ Ω g t) :
+    P.card*(t-Q.card)+Q.card*(g-P.card)+min (P.card:ℝ) Q.card*Ω +
+    vacancies G (B \ P) (C \ Q) ≤ vacancies G B C := by
+  rcases s.seed with ⟨rfl,rfl⟩ | ⟨δ,X,Y,h,m⟩
+  · simp
+  · have a := h.reserve c m.sparse m.first m.second
+    linarith only [a,
+      mul_le_mul_of_nonneg_right (min_le_left (P.card:ℝ) Q.card) (sub_nonneg.mpr h.high),
+      mul_le_mul_of_nonneg_right (min_le_right (P.card:ℝ) Q.card) h.low]
 
 theorem CutRange.common_pair (c : CutRange G B C τ Ω g t)
     (posB : ∀ y ∈ B, τ < ((hits G C y).card:ℝ))
@@ -39,9 +61,9 @@ theorem CutRange.common_pair (c : CutRange G B C τ Ω g t)
     obtain ⟨P,Q,m⟩ := d.maximal c
     obtain ⟨a,b,e⟩ := m.costs d c
     exact ⟨P,Q,m.small.sparse,fun _ => m.outside_B d c,fun _ => m.outside_C d c,
-      fun _ _ _ => m.closed d c,a,b,e⟩
+      fun _ _ _ => m.closed d c,a,b,e,.inr ⟨δ,X,Y,d,m.small⟩⟩
   have nn := vacancies_nonneg G B C
-  refine ⟨∅,∅,⟨empty_subset _,empty_subset _,?_,?_⟩,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨∅,∅,⟨empty_subset _,empty_subset _,?_,?_⟩,?_,?_,?_,?_,?_,?_,.inl ⟨rfl,rfl⟩⟩
   · exact fun _ x => False.elim (notMem_empty _ x)
   · exact fun _ x => False.elim (notMem_empty _ x)
   · simpa using posB

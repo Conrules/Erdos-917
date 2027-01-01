@@ -956,6 +956,26 @@ Put $X=B\setminus P$ and $Y=C\setminus Q$. [Profile.Parts.both_sides](Erdos917/P
 * A contact in each of $A,X,Y$ gives $d_B+d_C\le2aq$ by [Profile.TwoSides.contact_total](Erdos917/ProfileTwoSides.lean). The [simultaneous payment](Erdos917/ProfileContactSum.lean) then covers all three positive parts at cutoffs $a\theta,aq,aq$ on $A,X,Y$ if $\theta+3q\le1$ and the stated degree test holds on $Y$.
 * With contacts in $A,Y$ and $d_B>aq$, [Profile.TwoSides.thin_neighbor](Erdos917/ProfileThinNeighbor.lean) gives a neighbor in $B$ with at most $r$ neighbors in $Y$. If $d_B+d_C>2aq$, then $d_B\le p$ and $d_Q+aq<z$. Consequently [Profile.TwoSides.single_bound](Erdos917/ProfileContactRoom.lean) gives $d_B+d_Q\le\max(2aq,aq+z,p+z-aq)$. The [one-sided payments](Erdos917/ProfileContactRoom.lean) use this estimate when the first charge is positive.
 
+## Three prices on one pair of sets
+
+[Profile.matching_third](Erdos917/ProfileThirdMatching.lean) gives the following result. For any $\delta,\varepsilon>0$ there exist $c>0$ and $N$ such that every graph with `EdgeCritical G 5`, order $n\ge N$ and induced matching number at most $cn$ has one retained set $R$ satisfying [Profile.ThirdCharges](Erdos917/ProfileThirdUniform.lean) and the earlier [Profile.FullCharges](Erdos917/ProfileUniformCharge.lean) estimate. In particular $|V\setminus R|\le\varepsilon n$.
+
+Use any admissible [core](Erdos917/ProfileParts.lean) in $R$ with $a=|A|$, $|B|=a(1+q-\theta)$, $|C|=a(q+\theta)$, $3q\le\theta\le1/2$, $aq\ge\delta n$, at most $a^2q$ missing pairs across $B,C$ and every internal degree greater than $a(1+q)+e$ for an integer $e\ge\delta n$. For the entire core [Profile.SpineTests.choose_third](Erdos917/ProfileThirdChoice.lean) chooses one pair $P,Q$ and provides the two orientations of the tests on that pair. It also gives the color restrictions on the recovered rows. The estimates use the following [prices](Erdos917/ProfileAcceptedPrice.lean) at a vertex $v$. Write $I_0=B\setminus P$ for $I=B$ and $I_0=C\setminus Q$ for $I=C$.
+
+* $X=(a\theta-d_A(v))_+$ if $v$ has a neighbor in $A$, and zero otherwise.
+* If $v$ has a neighbor $y\in I_0$ with $d_A(y)\ge a(1-\theta)$, set $Y_I=\max\{0,\min\{aq-d_{I_0}(v),a(1+q)-d_A(v)-d_I(v)\}\}$. In all other cases set $Y_I=0$.
+* Put $D=(a(1+q)-d_A(v)-d_B(v)-d_C(v))_+$.
+
+There is an integer $r$ with $2r\le\varepsilon n$ for which [Profile.SideTest.payment](Erdos917/ProfileDualPrice.lean) gives $X+Y_B+Y_C\le D+2r$ at every point in $R$. Over the outside set $O$, including any discarded points, the estimate is
+
+$$
+  \sum_{v\in O}(X(v)+Y_B(v)+Y_C(v))\le \sum_{v\in O}D(v)+\varepsilon n^2.
+$$
+
+The [sum](Erdos917/ProfileThirdSum.lean) uses the bound $a$ once per discarded point. In the [single-price case](Erdos917/ProfileSinglePrice.lean) the difficult situation is $d_A(v)>a\theta+r$. If $y\in B\setminus P$ as above and $d_C(v)>r$, [Profile.SideTest.high_degree](Erdos917/ProfileSideTest.lean) forces $d_A(v)+d_P(v)+d_C(v)\le a$. The proof counts [two sets of sparse columns](Erdos917/ProfileLowColumns.lean). A violation would give [more than $a^2q+aqk/4$ missing pairs](Erdos917/ProfilePassageLimit.lean), with $k$ the extra degree margin. The same argument works with $B,C$ exchanged.
+
+These are upper bounds on prices. Applying them to the extremal problem still requires appropriate cores, lower bounds on the prices and control of the remaining graphs.
+
 ## Two estimates for weighted entries
 
 The next estimates require hypotheses on the weights and entry prices. Use a probability distribution on rows, a fraction $0\le f\le1$ on each row and entry fractions between zero and $1-f$. The row contribution, with the allowed loss added back, must cover $(H-qf)(1-f)$. Write $HE$ for the allowance on average.

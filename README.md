@@ -998,6 +998,10 @@ A [degree test](Erdos917/ProfileColumnVacancy.lean) gives full color restriction
 
 With a positive extra margin in the row degrees, [the selection theorem](Erdos917/ProfileThird.lean) now includes $q/\theta=1/3$ when there are at most $a^2q$ missing pairs between the two smaller parts. The [contact estimates](THEOREMS.md#opposite-exclusions-at-all-targets) explain how opposite color exclusions limit the cost of the three charges. The ratio concerns the dimensions of the core.
 
+## A uniform bound for three prices
+
+For sufficiently small induced matching ratio and the [specified core hypotheses](THEOREMS.md#three-prices-on-one-pair-of-sets), [one retained set](Erdos917/ProfileThirdMatching.lean) works for every eligible core. The same exceptional sets serve both smaller parts at every outside vertex. The sum of the three prices is at most the total degree deficit plus an arbitrarily small quadratic error.
+
 ## Verification
 
 Use Lean and mathlib v4.33.1. Run these commands from the repository root.

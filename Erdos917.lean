@@ -5792,3 +5792,10 @@ import Erdos917.VariationColumn
 import Erdos917.VariationLinear
 import Erdos917.VariationScarce
 import Erdos917.VariationConflict
+import Erdos917.VariationDistinct
+import Erdos917.VariationRestrict
+import Erdos917.VariationMany
+import Erdos917.VariationCircuits
+import Erdos917.VariationSupport
+import Erdos917.VariationBookArcs
+import Erdos917.VariationClusters

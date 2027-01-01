@@ -5891,3 +5891,12 @@ import Erdos917.ProfileTwoSides
 import Erdos917.ProfileThinNeighbor
 import Erdos917.ProfileContactRoom
 import Erdos917.ProfileContactSum
+import Erdos917.ProfileLowColumns
+import Erdos917.ProfilePassage
+import Erdos917.ProfilePassageRight
+import Erdos917.ProfilePassageLeft
+import Erdos917.ProfilePassageCost
+import Erdos917.ProfilePassageLimit
+import Erdos917.ProfileHighContact
+import Erdos917.ProfileContactRowsHigh
+import Erdos917.ProfileSideTest

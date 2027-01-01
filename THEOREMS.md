@@ -840,6 +840,32 @@ $$
 
 With $r=t$, [Variation.refined_large](Erdos917/VariationRefined.lean) recovers the independent set estimate with $t^2\log(1+t)\le40B$, in addition to the basic cost, size and exceptional triangle hypotheses.
 
+## Paying for all three sets of contacts
+
+[Profile.matching_charge](Erdos917/ProfileMatchingCharge.lean) and [Profile.FullCharges.unit](Erdos917/ProfileUniformCharge.lean) give the following uniform estimate. Fix $\delta,\varepsilon>0$. There are $c>0$ and $N$ such that any six-critical graph on $n\ge N$ vertices with induced matching number at most $cn$ admits a set $R$ missing at most $\varepsilon n$ vertices. This same set works for **every** three-part core as below.
+
+Use the independent sets in [Profile.Parts](Erdos917/ProfileParts.lean), with $A,B,C\subseteq R$, $a=|A|$, $|B|=a(1+q-\beta)$ and $|C|=a(q+\beta)$. Let $O$ be the outside set. Assume $0<q\le\beta\le1/2$, $2q+\beta\le1$, $aq\ge\delta n$, internal degrees strictly above $a(1+q)+e$ for an integer $e\ge\delta n$, and at most $a^2q$ missing pairs between $B$ and $C$. Define
+
+$$
+ H(I,j)=\sum_{p\in O,\ d_I(p)>0}(j-d_I(p))_+,\qquad
+ D=\sum_{p\in O}(a(1+q)-d_A(p)-d_B(p)-d_C(p))_+ .
+$$
+
+Then
+
+$$
+ H(A,\lfloor a\beta\rfloor)+H(B,\lfloor aq\rfloor)+H(C,\lfloor aq\rfloor)
+ \le D+\varepsilon n^2 .
+$$
+
+A single edge counts as a contact. The price lists use the whole of each part. [Profile.FullCharges.pays](Erdos917/ProfileUniformCharge.lean) gives a version for different thresholds and cost coefficients.
+
+The main new degree test is [Profile.SpineTests.contact_cap](Erdos917/ProfileSpineBound.lean). Under its explicit degree margins, vacancy bound and simultaneous tests, if $p$ has even one neighbor in $B$, then $d_A(p)+d_C(p)\le a+r$. [Profile.Reaches.descend](Erdos917/ProfileSpine.lean) selects an even path to a vertex with many possible final edges. [Profile.Terminal.choose](Erdos917/ProfileTerminalChoice.lean) chooses one endpoint $z$ with few earlier neighbors and few failed tests. Now the deletion of $xz$ tests even a row $x$ that misses $p$. The [incidence sums](Erdos917/ProfileSpineTotals.lean) use this extra information.
+
+[Profile.SpineTests.margin_sq](Erdos917/ProfileSpineMargin.lean) handles the exact vacancy threshold. The [pointwise payment](Erdos917/ProfileUnrestricted.lean) is then summed over the outside set. [Profile.wide_cores](Erdos917/ProfileWideCores.lean) supplies a common retained set from the induced matching bound.
+
+This controls the available prices. A matching lower estimate on required prices in all cases would be an additional step toward the density problem.
+
 ## Separating single contacts in a three-part core
 
 Let $a=|A|$ and $T=B\cup C$. In [Profile.Parts](Erdos917/ProfileParts.lean) the parts are independent, $|B|=a(1+q-\beta)$, $|C|=a(q+\beta)$ and each internal degree exceeds $a(1+q)+r$. Here $0<q\le\min(\beta,1-\beta)$. Take the deletion and retained set assumptions of [Profile.Probe](Erdos917/ProfileProbe.lean). Also assume [Profile.WideReady](Erdos917/ProfileManyTests.lean) with $kaq\ge2|T|$. For any set of up to $k$ retained vertices, at most $r^2$ targets across $A,T$ fail the simultaneous color test. [Profile.Parts.wide_ready](Erdos917/ProfileManyTests.lean) derives this from uniform bounds on exceptional edges and individual test failures.
